@@ -48,6 +48,7 @@ window.SIMULADOS = [
     nome: "Azure Fundamentals",
     resumo: "Conceitos de nuvem, serviços do Azure, governança e custos.",
     nivel: "Iniciante", status: "disponivel",
+    simuladoGratis: "/simulado-az-900/", /* página gerada por ferramentas/simulados_gratis.py */
     /* Cupom GRATUITO segmentado criado em 03/12/2026: 100 resgates, termina 03/01/2027 05:22 PST (10:22 de Brasília).
        "nota" aparece embaixo do cupom. Cupom gratuito anterior (até 24/12): AZ-900-GRATIS */
     cupom: { codigo: "AF22A541999B22B965B9", validade: "2027-01-03T10:22:00-03:00", preco: "Grátis",

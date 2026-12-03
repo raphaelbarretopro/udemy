@@ -22,6 +22,7 @@ SITE = os.path.join(RAIZ, "site")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from conteudo_pt import C, TRILHAS
 from conteudo_extra import EXTRA
+from simulados_gratis import SIMULADOS_GRATIS
 
 BASE = json.load(open(os.path.join(RAIZ, "ferramentas", "base_learn.json"), encoding="utf-8"))
 DOMINIO = "https://raphaelbarreto.com.br"
@@ -634,6 +635,7 @@ def pagina_cert(c):
           <p class="lead reveal">{e(c['resumo'])}</p>
           <div class="ig reveal" data-social></div>
           {alerta}
+          {f'<p class="sq-chamada reveal"><a class="btn btn-ghost" href="/simulado-{c["id"]}/">📝 Fazer o simulado grátis de {len(SIMULADOS_GRATIS[c["codigo"]])} questões</a></p>' if c["codigo"] in SIMULADOS_GRATIS else ''}
         </div>
         <aside class="sim-box glass reveal" id="simBox" aria-live="polite"></aside>
       </div>
@@ -705,6 +707,55 @@ def pagina_cert(c):
     html += rodape(["cert.js", "grafo.js", "social.js"])
     return html
 
+# ---------------------------------------------------------------- simulado grátis
+def pagina_simulado(cod):
+    c, qs = POR[cod], SIMULADOS_GRATIS[cod]
+    n, cid = len(qs), c["id"]
+    url = f"{DOMINIO}/simulado-{cid}/"
+    titulo = f"Simulado {cod} grátis em português: {n} questões"
+    desc = f"Faça o simulado {cod} grátis e online: {n} questões em português, com a resposta na hora e a explicação de cada alternativa. Sem cadastro."
+    ld = {"@type": ["WebPage", "LearningResource"], "@id": url + "#simulado", "url": url, "name": titulo, "description": desc, "inLanguage": "pt-BR",
+          "learningResourceType": "Simulado", "isAccessibleForFree": True, "author": {"@id": f"{DOMINIO}/#raphael"}, "isPartOf": {"@id": f"{DOMINIO}/#site"},
+          "dateModified": date.today().isoformat()}
+    bc = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Início", "item": DOMINIO + "/"},
+        {"@type": "ListItem", "position": 2, "name": f"Guia da {cod}", "item": f"{DOMINIO}/certificacoes/{cid}/"},
+        {"@type": "ListItem", "position": 3, "name": f"Simulado {cod} grátis", "item": url}]}
+    blocos = ""
+    for i, (assunto, pergunta, ops, certa, expl, porques) in enumerate(qs, 1):
+        botoes = "".join(f'<li><button type="button" class="sq-op" data-i="{j}"><i>{"ABCD"[j]}</i><span>{e(o)}</span></button></li>' for j, o in enumerate(ops))
+        motivos = "".join(f'<li><b>{"ABCD"[j]}.</b> {e(m)}</li>' for j, m in enumerate(porques))
+        blocos += f"""
+      <article class="sq" id="q{i}" data-certa="{certa}" data-assunto="{e(assunto)}">
+        <small>Questão {i} de {n} · {e(assunto)}</small>
+        <h2>{e(pergunta)}</h2>
+        <ul class="sq-ops">{botoes}</ul>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: {"ABCD"[certa]}.</b> {e(expl)}</p><ul>{motivos}</ul></details>
+      </article>"""
+    html = head(titulo, desc, f"/simulado-{cid}/", '<link rel="stylesheet" href="/assets/simulado.css">\n  ' + ld_script(PESSOA, SITE_LD, ld, bc), imagem=f"/assets/og/{cid}.jpg")
+    html += f"""
+  <main id="topo" data-simulado="{cid}">
+    <section class="hero hero-guide">
+      <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span>/</span><a href="/certificacoes/{cid}/">{cod}</a><span>/</span><b>Simulado grátis</b></nav>
+      <h1>Simulado {cod} <span class="grad">grátis</span></h1>
+      <p class="lead">{n} questões em português sobre {e(c["nomePt"])}. Toque na resposta e veja a explicação na hora. Sem cadastro.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="#q1">Começar →</a><a class="btn btn-ghost" href="/certificacoes/{cid}/">Ler o guia da {cod}</a></div>
+    </section>
+    <div class="sq-wrap">
+      <div class="sq-placar"><p><span>Respondidas: <b><span id="sqFeitas">0</span> de {n}</b></span><span>Acertos: <b id="sqCertas">0</b></span></p><div class="sq-trilho" aria-hidden="true"><i id="sqBarra"></i></div></div>
+      {blocos}
+      <section class="sq-res" id="sqResultado" tabindex="-1" hidden></section>
+      <section class="block">
+        <h2>Sobre este simulado</h2>
+        <p>As {n} questões são inéditas e foram escritas para este site. Elas seguem os assuntos do guia oficial da <a href="/certificacoes/{cid}/">{cod}</a>, mas não são questões da prova da Microsoft.</p>
+        <p>Quer treinar mais? O simulado completo na Udemy tem mais questões, também com explicação. <a href="/#{cid}">Veja o cupom atual</a>.</p>
+      </section>
+    </div>
+{lead_form(f'Receba os cupons da <span class="grad">{cod}</span>.', 'Entre na lista para receber cupons e avisos de novos simulados.', codigo=cod)}
+  </main>"""
+    return html + rodape(["simulado.js"])
+
 # ---------------------------------------------------------------- escrita
 def grava(rel, conteudo):
     p = os.path.join(SITE, rel)
@@ -738,6 +789,7 @@ def pagina_inicial():
     for x in ms:
         pronto = x["status"] == "disponivel"
         meta = vols = ""
+        livre = f'<a class="guide-link" href="{x["simuladoGratis"]}">📝 Fazer o simulado grátis →</a>' if x.get("simuladoGratis") else ""
         if pronto:
             meta = f'<div class="meta"><span><b>{mil(sum(c.get("questoes", 0) for c in x["cursos"]))}</b> questões</span></div>'
             vols = "".join(f'<a class="vol{" main" if i == 0 else ""}" href="{e(c["url"])}" target="_blank" rel="noopener"><span>{e(c["rotulo"])}</span></a>' for i, c in enumerate(x["cursos"]))
@@ -745,7 +797,7 @@ def pagina_inicial():
         cards += (f'<article class="card{"" if pronto else " soon"}" id="{x["id"]}"><div class="card-top"><span class="code">{x["codigo"]}</span>'
                   f'{"" if pronto else "<span class=" + chr(34) + "tag soon" + chr(34) + ">Em breve na Udemy</span>"}</div>'
                   f'<div><h3>{e(x["nome"])}</h3><p class="desc">{e(x["resumo"])}</p></div>{meta}'
-                  f'<a class="guide-link" href="/certificacoes/{x["id"]}/">Ver o guia da {x["codigo"]} →</a>{vols}</article>')
+                  f'<a class="guide-link" href="/certificacoes/{x["id"]}/">Ver o guia da {x["codigo"]} →</a>{livre}{vols}</article>')
     reviews = "".join(f'<article class="review"><blockquote>“{e(r["texto"])}”</blockquote><footer>{e(r["nome"])} · {e(r["exame"])}</footer></article>'
                       for r in d["d"] if r.get("trilha") != "aws")
     p = os.path.join(SITE, "index.html")
@@ -776,8 +828,10 @@ if __name__ == "__main__":
     for c in TODAS:
         grava(f"certificacoes/{c['id']}/index.html", pagina_cert(c))
         grava(f"{c['id']}/index.html", atalho(f"/certificacoes/{c['id']}/"))
+    for cod in SIMULADOS_GRATIS:
+        grava(f"simulado-{cod.lower()}/index.html", pagina_simulado(cod))
     hoje = date.today().isoformat()
-    urls = ["/", "/certificacoes/"] + [f"/certificacoes/{c['id']}/" for c in TODAS]
+    urls = ["/", "/certificacoes/"] + [f"/simulado-{cod.lower()}/" for cod in SIMULADOS_GRATIS] + [f"/certificacoes/{c['id']}/" for c in TODAS]
     grava("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"  <url><loc>{DOMINIO}{u}</loc><lastmod>{hoje}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     grava("robots.txt", "# raphaelbarreto.com.br\nUser-agent: *\nAllow: /\n\n# Parâmetros que só mudam a visão da mesma página\n"

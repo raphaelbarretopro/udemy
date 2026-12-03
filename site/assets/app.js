@@ -7,7 +7,8 @@
   /* ---------------- Cards ---------------- */
   function card(s) {
     const isAws = s.trilha === "aws";
-    const guia = isAws ? "" : `<a class="guide-link" href="/certificacoes/${esc(s.id)}/">Ver o guia da ${esc(s.codigo)} →</a>`;
+    const guia = isAws ? "" : `<a class="guide-link" href="/certificacoes/${esc(s.id)}/">Ver o guia da ${esc(s.codigo)} →</a>`
+      + (s.simuladoGratis ? `<a class="guide-link" href="${esc(s.simuladoGratis)}">📝 Fazer o simulado grátis →</a>` : "");
     const barra = isAws ? "" : `<div class="ig ig-card" data-social="${esc(s.id)}" data-nome="${esc(s.nome)}"></div>`;
     if (s.status !== "disponivel") {
       return `<article class="card soon ${isAws ? "aws" : ""} reveal" id="${esc(s.id)}" data-tilt>
