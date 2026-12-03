@@ -82,8 +82,9 @@ ANO = ATUALIZADO.split()[-1]
 _DADOS = open(os.path.join(SITE, "assets", "dados.js"), encoding="utf-8").read()
 COM_SIMULADO = {m.group(1).upper() for m in re.finditer(r'id: "([a-z]{2}-\d{3})", trilha: "microsoft".*?status: "([a-z-]+)"', _DADOS, re.S) if m.group(2) == "disponivel"}
 PERFIS = [u for u in re.findall(r'^\s*(?:instagram|linkedin|youtube|udemyPerfil): "(https?://[^"]+)"', _DADOS, re.M)]
-PESSOA = {"@type": "Person", "@id": f"{DOMINIO}/#raphael", "name": "Raphael Barreto", "url": f"{DOMINIO}/",
-          "image": f"{DOMINIO}/assets/raphael.webp", "jobTitle": "Microsoft Certified Educator"}
+PESSOA = {"@type": "Person", "@id": f"{DOMINIO}/#raphael", "name": "Raphael Barreto", "url": f"{DOMINIO}/sobre/",
+          "image": f"{DOMINIO}/assets/raphael.webp", "jobTitle": "Microsoft Certified Educator",
+          "description": "Profissional de TI há 21 anos, instrutor no SENAI-RJ (FIRJAN), Microsoft Certified Educator e AWS Academy Educator."}
 if PERFIS: PESSOA["sameAs"] = PERFIS
 SITE_LD = {"@type": "WebSite", "@id": f"{DOMINIO}/#site", "name": "Raphael Barreto · Simulados Microsoft", "url": f"{DOMINIO}/",
            "inLanguage": "pt-BR", "publisher": {"@id": f"{DOMINIO}/#raphael"}}
@@ -187,7 +188,7 @@ def rodape(scripts):
   <footer class="footer">
     <div class="social" id="social"></div>
     <p>Conteúdo independente baseado no Microsoft Learn, atualizado em {ATUALIZADO}. Não afiliado à Microsoft.<br>Os selos exibidos são os selos oficiais das certificações e pertencem à Microsoft Corporation.<br>Nomes de exames, datas, idiomas e preços podem mudar: confirme no Microsoft Learn antes de agendar.</p>
-    <p><a href="/certificacoes/">Certificações</a> · <a href="/artigos/">Artigos</a></p>
+    <p><a href="/certificacoes/">Certificações</a> · <a href="/artigos/">Artigos</a> · <a href="/sobre/">Sobre</a></p>
     <p>© <span id="ano"></span> Raphael Barreto</p>
   </footer>
   <div class="dock" id="dock"><a class="btn btn-primary btn-block" href="/certificacoes/#quiz">🎯 Descobrir minha certificação</a></div>
@@ -702,7 +703,7 @@ def pagina_cert(c):
             <a class="olink" href="{c['guia']}" target="_blank" rel="noopener"><b>Guia de estudo {c['codigo']}</b><span>Habilidades medidas ↗</span></a>
             <a class="olink" href="{c['exame']}" target="_blank" rel="noopener"><b>Agendar o exame</b><span>Preço e datas ↗</span></a>
           </div>
-          <p class="muted small">Guia independente, atualizado em {ATUALIZADO}. Datas, idiomas, preços e regras podem mudar: confirme no Microsoft Learn antes de se inscrever.</p>
+          <p class="muted small">Guia independente de <a href="/sobre/" rel="author">Raphael Barreto</a>, atualizado em {ATUALIZADO}. Datas, idiomas, preços e regras podem mudar: confirme no Microsoft Learn antes de se inscrever.</p>
         </section>
 {artigos_da_cert(c)}
         <section id="comentarios" class="block" data-comentarios hidden></section>
@@ -818,7 +819,7 @@ def pagina_artigo(a):
     <section class="hero hero-guide">
       <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span>/</span><a href="/artigos/">Artigos</a></nav>
       <h1>{e(a['h1'])}</h1>
-      <p class="muted">Por <a href="/#sobre">Raphael Barreto</a> · Atualizado em <time datetime="{a.get('revisado', a['data'])}">{data_br(a.get('revisado', a['data']))}</time></p>
+      <p class="muted">Por <a href="/sobre/" rel="author">Raphael Barreto</a> · Atualizado em <time datetime="{a.get('revisado', a['data'])}">{data_br(a.get('revisado', a['data']))}</time></p>
     </section>
     <div class="art-corpo">
       <section class="block art-resposta"><h2>Resposta rápida</h2><p>{linka_codigos(preenche(e(a['resposta'])))}</p></section>
@@ -846,6 +847,37 @@ def pagina_artigos():
       <p class="lead">Respostas simples para escolher a prova, estudar e manter sua certificação.</p>
     </section>
     <div class="art-corpo">{lista}</div>
+{lead_form('Receba os próximos <span class="grad">cupons</span>.', 'Entre na lista para receber cupons dos simulados e avisos de novidades.')}
+  </main>""" + rodape([])
+
+# ---------------------------------------------------------------- sobre
+def pagina_sobre():
+    url = f"{DOMINIO}/sobre/"
+    tit = "Quem é Raphael Barreto: simulados Microsoft"
+    desc = "Conheça Raphael Barreto: 21 anos de TI, instrutor no SENAI-RJ, Microsoft Certified Educator e autor de simulados Microsoft em português."
+    ld = {"@type": "ProfilePage", "@id": url + "#pagina", "url": url, "name": tit, "description": desc, "inLanguage": "pt-BR",
+          "isPartOf": {"@id": f"{DOMINIO}/#site"}, "mainEntity": {"@id": f"{DOMINIO}/#raphael"}}
+    bc = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": DOMINIO + "/"}, {"@type": "ListItem", "position": 2, "name": "Sobre", "item": url}]}
+    nomes = {"instagram": "Instagram", "linkedin": "LinkedIn", "youtube": "YouTube", "udemy": "Udemy"}
+    perfis = "".join(f'<a class="olink" href="{u}" target="_blank" rel="me noopener"><b>{next((n for k, n in nomes.items() if k in u), "Perfil")}</b><span>Abrir perfil ↗</span></a>' for u in PERFIS)
+    livres = "".join(f'<a class="olink" href="/simulado-{c.lower()}/"><b>Simulado grátis {c}</b><span>{len(q)} questões com explicação →</span></a>' for c, q in SIMULADOS_GRATIS.items())
+    return head(tit, desc, "/sobre/", '<link rel="stylesheet" href="/assets/artigos.css">\n  ' + ld_script(PESSOA, SITE_LD, ld, bc), imagem="/assets/raphael-og.jpg").replace('property="og:type" content="article"', 'property="og:type" content="profile"') + f"""
+  <main id="topo" class="artigo">
+    <section class="hero hero-guide">
+      <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span>/</span><b>Sobre</b></nav>
+      <img class="sobre-foto" src="/assets/raphael.webp" alt="Foto de Raphael Barreto" width="150" height="150">
+      <h1>Raphael Barreto</h1>
+      <p class="lead">Ajudo você a estudar para certificações Microsoft em português.</p>
+      <div class="chips"><span class="chip"><i class="dot ms"></i>Microsoft Certified Educator</span><span class="chip"><i class="dot aws"></i>AWS Academy Educator</span><span class="chip">21 anos de TI</span></div>
+    </section>
+    <div class="art-corpo">
+      <section class="block"><h2>Minha história</h2><p>Trabalho com TI há 21 anos e sou instrutor no SENAI-RJ (FIRJAN). Sou formado em Sistemas de Informação e tenho pós-graduação em Educação a Distância pela UFF.</p><p>Tenho 20+ certificações. Uso essa experiência para ajudar quem quer passar em uma prova.</p></section>
+      <section class="block"><h2>O que eu faço aqui</h2><ul><li><b>Simulados:</b> questões em português, com a explicação de cada alternativa.</li><li><b>Guias:</b> {len(CERTS)} certificações Microsoft, com o que cai e um plano de estudo.</li><li><b>Artigos:</b> respostas simples sobre provas, notas e renovação.</li></ul><p>A meta é ter simulados em português para todas as certificações Microsoft. <a href="/certificacoes/">Ver as certificações</a>.</p></section>
+      <section class="block"><h2>Como eu ensino</h2><p>Você não precisa decorar o gabarito. A ideia é entender por que cada alternativa está certa ou errada.</p></section>
+      <section class="block"><h2>De onde vêm as informações</h2><p>Os assuntos e os pesos das provas vêm dos guias oficiais da Microsoft. Cada guia tem os links para você conferir.</p><p>Este site é independente e não é da Microsoft. Datas, idiomas e regras podem mudar.</p><p>Achou um erro? Me avise por uma das redes abaixo.</p></section>
+      <section class="block"><h2>Treine de graça</h2><div class="links">{livres}</div></section>
+      <section class="block"><h2>Onde me encontrar</h2><div class="links sobre-redes">{perfis}</div></section>
+    </div>
 {lead_form('Receba os próximos <span class="grad">cupons</span>.', 'Entre na lista para receber cupons dos simulados e avisos de novidades.')}
   </main>""" + rodape([])
 
@@ -924,11 +956,12 @@ if __name__ == "__main__":
         grava(f"{c['id']}/index.html", atalho(f"/certificacoes/{c['id']}/"))
     for cod in SIMULADOS_GRATIS:
         grava(f"simulado-{cod.lower()}/index.html", pagina_simulado(cod))
+    grava("sobre/index.html", pagina_sobre())
     grava("artigos/index.html", pagina_artigos())
     for a in ARTIGOS:
         grava(f"artigos/{a['slug']}/index.html", pagina_artigo(a))
     hoje = date.today().isoformat()
-    urls = ["/", "/certificacoes/", "/artigos/"] + [f"/artigos/{a['slug']}/" for a in ARTIGOS] + [f"/simulado-{cod.lower()}/" for cod in SIMULADOS_GRATIS] + [f"/certificacoes/{c['id']}/" for c in TODAS]
+    urls = ["/", "/certificacoes/", "/artigos/", "/sobre/"] + [f"/artigos/{a['slug']}/" for a in ARTIGOS] + [f"/simulado-{cod.lower()}/" for cod in SIMULADOS_GRATIS] + [f"/certificacoes/{c['id']}/" for c in TODAS]
     grava("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"  <url><loc>{DOMINIO}{u}</loc><lastmod>{hoje}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     grava("robots.txt", "# raphaelbarreto.com.br\nUser-agent: *\nAllow: /\n\n# Parâmetros que só mudam a visão da mesma página\n"

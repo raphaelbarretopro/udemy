@@ -12,3 +12,7 @@
   .art-corpo .tbl{min-width:0;width:100%;font-size:13.5px}
   .art-corpo .tbl th,.art-corpo .tbl td{padding:9px 7px;white-space:normal;overflow-wrap:break-word}
 }
+/* Sobre */
+.sobre-foto{display:block;width:150px;height:150px;margin:18px auto;border-radius:50%;object-fit:cover;border:3px solid #4f8cff}
+.sobre-redes{grid-template-columns:repeat(2,1fr)}
+@media (max-width:640px){.sobre-redes{grid-template-columns:1fr}}
