@@ -44,7 +44,7 @@
     if ($("#avisoCookies")) return;
     const el = document.createElement("section");
     el.id = "avisoCookies"; el.className = "aviso-cookies"; el.setAttribute("aria-label", "Aviso de cookies");
-    el.innerHTML = `<p><b>Posso contar a sua visita?</b> Com a sua permissão, o Google Analytics usa cookies para mostrar quais páginas ajudam mais. Se recusar, o site funciona igual.</p>
+    el.innerHTML = `<p><b>Posso contar a sua visita?</b> Com a sua permissão, o Google Analytics usa cookies para mostrar quais páginas ajudam mais. Se recusar, o site funciona igual. <a href="/privacidade/">Saiba mais</a></p>
       <div><button type="button" class="btn" data-med="nao">Recusar</button><button type="button" class="btn" data-med="sim">Aceitar</button></div>`;
     el.addEventListener("click", (e) => {
       const b = e.target.closest("[data-med]"); if (!b) return;

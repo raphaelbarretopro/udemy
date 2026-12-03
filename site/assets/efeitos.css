@@ -318,3 +318,5 @@
 .offers-dots i{display:block;width:10px;height:10px;border-radius:999px;background:rgba(255,255,255,.28);transition:width .3s,background .3s}
 .offers-dots button:hover i{background:rgba(255,255,255,.55)}
 .offers-dots .on i{width:28px;background:linear-gradient(90deg,#4f8cff,#7c5cff)}
+
+.aviso-cookies p a,.consent a,.cm-novo small a,small.muted a{color:#9dbcff;text-decoration:underline;text-underline-offset:3px}

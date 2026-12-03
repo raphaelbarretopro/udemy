@@ -305,7 +305,7 @@
           <textarea name="texto" maxlength="600" rows="3" required placeholder="Escreva um comentário…" aria-label="Comentário"></textarea>
           <input name="site" class="cm-hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="cm-foot">
-            <small class="muted">Os comentários aparecem depois de aprovados. Guardamos só o nome e o texto que você enviar.</small>
+            <small class="muted">Os comentários aparecem depois de aprovados. Guardamos seu nome, o texto e um código do aparelho. <a href="/privacidade/">Privacidade</a></small>
             <span class="cm-cont">0/600</span>
             <button class="btn btn-primary btn-sm" type="submit">Publicar</button>
           </div>

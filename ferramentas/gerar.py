@@ -174,7 +174,7 @@ def lead_form(titulo, texto, codigo=None, opcoes=False):
         <label>Seu nome<input name="nome" autocomplete="given-name" required placeholder="Como posso te chamar?"></label>
         <label>WhatsApp ou e-mail<input name="contato" required placeholder="(21) 99999-9999 ou voce@email.com"></label>
         {seletor}{oculto}
-        <label class="consent"><input type="checkbox" name="consent" required><span>Aceito receber cupons e novidades de Raphael Barreto.</span></label>
+        <label class="consent"><input type="checkbox" name="consent" required><span>Aceito receber cupons e novidades de Raphael Barreto. Veja a <a href="/privacidade/" target="_blank">política de privacidade</a>.</span></label>
         <input type="text" name="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn-primary btn-block" type="submit">Quero ser avisado</button>
         <p class="form-msg" role="status"></p>
@@ -188,7 +188,7 @@ def rodape(scripts):
   <footer class="footer">
     <div class="social" id="social"></div>
     <p>Conteúdo independente baseado no Microsoft Learn, atualizado em {ATUALIZADO}. Não afiliado à Microsoft.<br>Os selos exibidos são os selos oficiais das certificações e pertencem à Microsoft Corporation.<br>Nomes de exames, datas, idiomas e preços podem mudar: confirme no Microsoft Learn antes de agendar.</p>
-    <p><a href="/certificacoes/">Certificações</a> · <a href="/artigos/">Artigos</a> · <a href="/sobre/">Sobre</a></p>
+    <p><a href="/certificacoes/">Certificações</a> · <a href="/artigos/">Artigos</a> · <a href="/sobre/">Sobre</a> · <a href="/privacidade/">Privacidade</a></p>
     <p>© <span id="ano"></span> Raphael Barreto</p>
   </footer>
   <div class="dock" id="dock"><a class="btn btn-primary btn-block" href="/certificacoes/#quiz">🎯 Descobrir minha certificação</a></div>
@@ -881,6 +881,42 @@ def pagina_sobre():
 {lead_form('Receba os próximos <span class="grad">cupons</span>.', 'Entre na lista para receber cupons dos simulados e avisos de novidades.')}
   </main>""" + rodape([])
 
+# ---------------------------------------------------------------- privacidade
+PRIVACIDADE_DATA = "2026-12-03"   # troque quando mudar o texto abaixo
+def pagina_privacidade():
+    url = f"{DOMINIO}/privacidade/"
+    tit, desc = "Política de privacidade · Raphael Barreto", "Veja quais dados este site guarda, para que servem, quem ajuda a guardá-los e como pedir para ver, corrigir ou apagar os seus."
+    ld = {"@type": "WebPage", "@id": url + "#pagina", "url": url, "name": tit, "description": desc, "inLanguage": "pt-BR", "dateModified": PRIVACIDADE_DATA, "isPartOf": {"@id": f"{DOMINIO}/#site"}}
+    bc = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": DOMINIO + "/"}, {"@type": "ListItem", "position": 2, "name": "Privacidade", "item": url}]}
+    canais = " ou ".join(f'<a href="{u}" target="_blank" rel="noopener">{n}</a>' for k, n in (("instagram", "Instagram"), ("linkedin", "LinkedIn")) for u in PERFIS if k in u)
+    secoes = [
+        ("Em resumo", "<ul><li>Você pode usar o site sem se cadastrar.</li><li>Seu contato só é guardado se você entrar na lista de cupons.</li><li>O Google Analytics só liga se você aceitar.</li><li>Eu não vendo seus dados.</li></ul>"),
+        ("Quem cuida dos dados", f"<p>Raphael Barreto, autor deste site. Para falar sobre privacidade, mande uma mensagem pelo {canais}.</p>"),
+        ("Quais dados são guardados", """<div class="table-wrap"><table class="tbl"><thead><tr><th>Quando você…</th><th>O site guarda</th><th>Para quê</th></tr></thead><tbody>
+<tr><th>Entra na lista de cupons</th><td>Nome, WhatsApp ou e-mail, provas de interesse, página usada, de onde você veio, data e código do aparelho</td><td>Enviar cupons e novidades</td></tr>
+<tr><th>Comenta</th><td>Nome, comentário, data e código do aparelho</td><td>Mostrar o comentário depois de aprovado e evitar abuso</td></tr>
+<tr><th>Curte, salva ou compartilha</th><td>A certificação, a ação, a rede escolhida, a data e o código do aparelho</td><td>Contar as ações e evitar abuso</td></tr>
+<tr><th>Aceita a medição</th><td>Páginas vistas, cliques e dados do navegador, no Google Analytics</td><td>Saber quais páginas ajudam mais</td></tr>
+</tbody></table></div><p>O código do aparelho é um número sorteado pelo site. Ele não mostra seu nome, mas pode ligar ações feitas no mesmo navegador. Se você entrar na lista ou comentar, ele fica junto do nome que você informou.</p><p>O simulado grátis não pede cadastro.</p>"""),
+        ("Por que o site pode usar esses dados", "<p><b>Lista de cupons e medição:</b> porque você autorizou. Você pode voltar atrás quando quiser.</p><p><b>Comentários, curtidas e proteção contra abuso:</b> para fazer funcionar o que você pediu e manter o site seguro.</p>"),
+        ("O que fica no seu navegador", "<p>O site guarda no seu navegador: sua escolha sobre a medição, o código do aparelho, curtidas, certificações salvas, seu nome e seus comentários, e os stories que você já viu.</p><p>Os cookies do Google Analytics só são criados se você aceitar. Para mudar sua escolha, use <b>Preferências de cookies</b>, no fim da página.</p><p>Você também pode apagar tudo isso nas configurações do seu navegador.</p>"),
+        ("Quem ajuda a manter o site", """<ul><li><b>GitHub:</b> hospeda as páginas.</li><li><b>Supabase:</b> guarda a lista, os comentários e as contagens.</li><li><b>Google Fonts:</b> envia as letras usadas no site.</li><li><b>Google Analytics:</b> mede as visitas, só com sua permissão.</li></ul><p>Esses serviços podem receber dados técnicos, como o endereço IP, e guardar dados fora do Brasil. Cada um segue a própria política de privacidade.</p><p>Os links da Udemy, da Microsoft e das redes sociais abrem outros sites, com regras próprias.</p>"""),
+        ("Por quanto tempo", "<p><b>Lista de cupons:</b> até você pedir para sair e apagar seus dados.</p><p><b>Comentários, curtidas e outras ações:</b> enquanto forem úteis para o site ou até você pedir para apagar.</p>"),
+        ("Seus direitos", f"<p>Pela Lei Geral de Proteção de Dados (LGPD), você pode pedir para:</p><ul><li>saber se seus dados estão aqui e ver quais são;</li><li>corrigir dados errados;</li><li>apagar seus dados;</li><li>receber seus dados para levar a outro serviço;</li><li>sair da lista e retirar sua autorização;</li><li>saber com quem os dados foram compartilhados.</li></ul><p>Mande uma mensagem pelo {canais}. Para achar seus dados, vou precisar do contato que você cadastrou. Você também pode reclamar na <a href=\"https://www.gov.br/anpd/pt-br\" target=\"_blank\" rel=\"noopener\">ANPD</a>, o órgão que cuida da proteção de dados no Brasil.</p>"),
+        ("Mudanças nesta página", "<p>Se algo mudar no site, atualizo este texto e a data no topo.</p>"),
+    ]
+    corpo = "".join(f'<section class="block"><h2>{t}</h2>{h}</section>' for t, h in secoes)
+    return head(tit, desc, "/privacidade/", '<link rel="stylesheet" href="/assets/artigos.css">\n  ' + ld_script(PESSOA, SITE_LD, ld, bc)).replace('property="og:type" content="article"', 'property="og:type" content="website"').replace('href="#alerta"', 'href="/#alerta"') + f"""
+  <main id="topo" class="artigo">
+    <section class="hero hero-guide">
+      <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span>/</span><b>Privacidade</b></nav>
+      <h1>Política de privacidade</h1>
+      <p class="lead">Quais dados este site guarda, para que servem e como apagar os seus.</p>
+      <p class="muted">Atualizado em <time datetime="{PRIVACIDADE_DATA}">{data_br(PRIVACIDADE_DATA)}</time></p>
+    </section>
+    <div class="art-corpo">{corpo}</div>
+  </main>""" + rodape([])
+
 # ---------------------------------------------------------------- escrita
 PACOTES = {"home": ["style", "guia", "efeitos", "stories", "social"], "guia": ["style", "guia", "efeitos", "social"],
            "artigos": ["style", "guia", "efeitos", "social", "artigos"], "simulado": ["style", "guia", "efeitos", "social", "simulado"]}
@@ -990,11 +1026,12 @@ if __name__ == "__main__":
     for cod in SIMULADOS_GRATIS:
         grava(f"simulado-{cod.lower()}/index.html", pagina_simulado(cod))
     grava("sobre/index.html", pagina_sobre())
+    grava("privacidade/index.html", pagina_privacidade())
     grava("artigos/index.html", pagina_artigos())
     for a in ARTIGOS:
         grava(f"artigos/{a['slug']}/index.html", pagina_artigo(a))
     hoje = date.today().isoformat()
-    urls = ["/", "/certificacoes/", "/artigos/", "/sobre/"] + [f"/artigos/{a['slug']}/" for a in ARTIGOS] + [f"/simulado-{cod.lower()}/" for cod in SIMULADOS_GRATIS] + [f"/certificacoes/{c['id']}/" for c in TODAS]
+    urls = ["/", "/certificacoes/", "/artigos/", "/sobre/", "/privacidade/"] + [f"/artigos/{a['slug']}/" for a in ARTIGOS] + [f"/simulado-{cod.lower()}/" for cod in SIMULADOS_GRATIS] + [f"/certificacoes/{c['id']}/" for c in TODAS]
     grava("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"  <url><loc>{DOMINIO}{u}</loc><lastmod>{hoje}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     grava("robots.txt", "# raphaelbarreto.com.br\nUser-agent: *\nAllow: /\n\n# Parâmetros que só mudam a visão da mesma página\n"
