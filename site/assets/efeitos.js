@@ -42,7 +42,7 @@
     document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running) requestAnimationFrame(tick); });
     function tick(t) {
       if (!running) return;
-      if (t - last < 16) { requestAnimationFrame(tick); return; }
+      if (t - last < (mobile ? 32 : 16)) { requestAnimationFrame(tick); return; }
       last = t;
       ctx.clearRect(0, 0, W, H);
       // regras de enxame (alinhamento, coesão, separação) + atração pelo mouse
@@ -76,7 +76,7 @@
           ctx.beginPath(); ctx.moveTo(tr[k - 2], tr[k - 1]); ctx.lineTo(tr[k], tr[k + 1]); ctx.stroke();
         }
         ctx.globalAlpha = 1;
-        ctx.fillStyle = a.c; ctx.shadowColor = a.c; ctx.shadowBlur = 10;
+        ctx.fillStyle = a.c; ctx.shadowColor = a.c; ctx.shadowBlur = mobile ? 0 : 10;
         ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
         if (a.label) {
           ctx.font = "600 10px Inter, sans-serif"; const w = ctx.measureText(a.label).width + 10;
@@ -87,7 +87,15 @@
       }
       requestAnimationFrame(tick);
     }
-    requestAnimationFrame(tick);
+    // Só começa depois que a página carregou, para não atrasar o conteúdo
+    const comeca = () => setTimeout(() => requestAnimationFrame(tick), mobile ? 2500 : 600);
+    if (document.readyState === "complete") comeca(); else addEventListener("load", comeca, { once: true });
+  }
+
+  /* ---------- Animações fora da tela ficam paradas ---------- */
+  if ("IntersectionObserver" in window) {
+    const pausa = new IntersectionObserver(es => es.forEach(x => x.target.classList.toggle("fora", !x.isIntersecting)), { rootMargin: "150px" });
+    $$("main > *").forEach(x => pausa.observe(x));
   }
 
   /* ---------- 2. Título com palavras surgindo ---------- */

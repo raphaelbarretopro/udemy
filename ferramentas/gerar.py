@@ -649,7 +649,7 @@ def pagina_cert(c):
           {alerta}
           {f'<p class="sq-chamada reveal"><a class="btn btn-ghost" href="/simulado-{c["id"]}/">📝 Fazer o simulado grátis de {len(SIMULADOS_GRATIS[c["codigo"]])} questões</a></p>' if c["codigo"] in SIMULADOS_GRATIS else ''}
         </div>
-        <aside class="sim-box glass reveal" id="simBox" aria-live="polite"></aside>
+        <aside class="sim-box glass reveal{" com-simulado" if c["codigo"] in COM_SIMULADO else ""}" id="simBox" aria-live="polite"></aside>
       </div>
     </section>
 
@@ -865,7 +865,7 @@ def pagina_sobre():
   <main id="topo" class="artigo">
     <section class="hero hero-guide">
       <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span>/</span><b>Sobre</b></nav>
-      <img class="sobre-foto" src="/assets/raphael.webp" alt="Foto de Raphael Barreto" width="150" height="150">
+      <img class="sobre-foto" src="/assets/raphael-300.webp" alt="Foto de Raphael Barreto" width="150" height="150">
       <h1>Raphael Barreto</h1>
       <p class="lead">Ajudo você a estudar para certificações Microsoft em português.</p>
       <div class="chips"><span class="chip"><i class="dot ms"></i>Microsoft Certified Educator</span><span class="chip"><i class="dot aws"></i>AWS Academy Educator</span><span class="chip">21 anos de TI</span></div>
@@ -882,7 +882,34 @@ def pagina_sobre():
   </main>""" + rodape([])
 
 # ---------------------------------------------------------------- escrita
+import hashlib
+PACOTES = {"home": ["style", "guia", "efeitos", "stories", "social"], "guia": ["style", "guia", "efeitos", "social"],
+           "artigos": ["style", "guia", "efeitos", "social", "artigos"], "simulado": ["style", "guia", "efeitos", "social", "simulado"]}
+_FONTES = re.compile(r'<link href="(https://fonts\.googleapis\.com/css2[^"]+)" rel="stylesheet">')
+_UM = r'<link rel="stylesheet" href="/assets/[\w-]+\.css(?:\?v=\w+)?">'
+_CSS = re.compile(_UM + r'(?:\s*' + _UM + ')*')
+_versoes = {}
+
+def pacote(nome):
+    """Junta os estilos da página em um arquivo só (menos pedidos ao abrir) e devolve o endereço com a versão."""
+    if nome not in _versoes:
+        t = "\n".join(open(os.path.join(SITE, "assets", n + ".css"), encoding="utf-8").read() for n in PACOTES[nome])
+        t = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
+        t = re.sub(r"\n\s*", "\n", t).strip() + "\n"
+        _versoes[nome] = hashlib.md5(t.encode()).hexdigest()[:8]
+        open(os.path.join(SITE, "assets", f"pacote-{nome}.css"), "w", encoding="utf-8", newline="\n").write(t)
+    return f"/assets/pacote-{nome}.css?v={_versoes[nome]}"
+
+def acelera(html, nome=None):
+    """Um só arquivo de estilo, fontes que não travam a página e scripts adiados."""
+    nome = nome or next((n for n in ("artigos", "simulado") if f"/assets/{n}.css" in html), "guia")
+    html = _CSS.sub(lambda m: f'<link rel="stylesheet" href="{pacote(nome)}">', html, count=1)
+    if "/assets/pacote-" not in html: return html
+    html = _FONTES.sub(lambda m: f'<link href="{m[1]}" rel="stylesheet" media="print" onload="this.media=\'all\'">', html)
+    return re.sub(r'<script src="(/assets/[\w-]+\.js)"></script>', r'<script defer src="\1"></script>', html)
+
 def grava(rel, conteudo):
+    if rel.endswith(".html"): conteudo = acelera(conteudo)
     p = os.path.join(SITE, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8", newline="\n").write(conteudo)
@@ -941,6 +968,7 @@ def pagina_inicial():
     h = re.sub(r"(nav-badge\">)\d+", rf"\g<1>{total}", h)
     h = re.sub(r"\b(as|das) \d+ certificações", rf"\1 {total} certificações", h)
     h = re.sub(r"ativas em [a-zç]+ de \d{4}", f"ativas em {ATUALIZADO}", h)
+    h = acelera(h, "home")
     open(p, "w", encoding="utf-8", newline="").write(h)
     q = os.path.join(SITE, "assets", "dados.js")
     s = open(q, encoding="utf-8", newline="").read()

@@ -4,7 +4,7 @@
   --bg2:#0d1020;
   --ink:#eef1ff;
   --ink2:#a9b0cc;
-  --ink3:#6f7695;
+  --ink3:#858cab;
   --line:rgba(255,255,255,.09);
   --glass:rgba(255,255,255,.045);
   --glass2:rgba(255,255,255,.075);
@@ -15,8 +15,8 @@
   --ok:#34d399;
   --radius:22px;
   --maxw:1120px;
-  --display:"Space Grotesk",system-ui,sans-serif;
-  --body:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  --display:"Space Grotesk","Grotesk reserva",system-ui,sans-serif;
+  --body:"Inter","Inter reserva",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   --ease:cubic-bezier(.2,.8,.2,1);
 }
 *{box-sizing:border-box}
@@ -312,3 +312,10 @@ legend{font-size:13.5px;font-weight:500;color:var(--ink2);margin-bottom:8px}
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+/* Letras do sistema com o mesmo tamanho das fontes do site, para nada pular quando elas chegam */
+@font-face{font-family:"Inter reserva";src:local("Arial"),local("Roboto");size-adjust:107.12%;ascent-override:90.44%;descent-override:22.52%;line-gap-override:0%}
+@font-face{font-family:"Grotesk reserva";src:local("Arial"),local("Roboto");size-adjust:109.69%;ascent-override:89.71%;descent-override:26.62%;line-gap-override:0%}
+/* Animações fora da tela ficam paradas */
+.fora,.fora *,.fora::before,.fora::after,.fora *::before,.fora *::after{animation-play-state:paused!important}
+@media (max-width:640px){.blob{filter:none;animation:none;will-change:auto}}

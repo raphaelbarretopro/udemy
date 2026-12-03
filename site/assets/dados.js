@@ -19,7 +19,7 @@ window.SITE = {
   instagram: "https://www.instagram.com/raphaelbarretopro/",
   linkedin: "https://www.linkedin.com/in/raphaelbarretopro/",
   youtube: "https://www.youtube.com/@Raphaelbarretopro",
-  foto: "/assets/raphael.webp",  // quadrada. Vazio = monograma RB
+  foto: "/assets/raphael-300.webp",  // quadrada. Vazio = monograma RB
 
   /* false = esconde tudo da AWS (seção, quiz, faixa, depoimentos). true = mostra de novo. */
   mostrarAWS: false,

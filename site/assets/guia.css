@@ -232,3 +232,7 @@
   .tbl th,.tbl td{padding:12px}
   .kv th{width:40%}
 }
+/* Guarda o lugar do que chega depois, para a página não pular */
+.sim-box:empty{min-height:363px}
+.sim-box.com-simulado:empty{min-height:420px}
+.ig[data-social]:empty{min-height:57px}
