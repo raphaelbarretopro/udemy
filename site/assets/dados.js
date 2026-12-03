@@ -63,6 +63,7 @@ window.SIMULADOS = [
     nome: "Security, Compliance & Identity",
     resumo: "Zero Trust, Microsoft Entra, Defender e Purview.",
     nivel: "Iniciante", status: "disponivel", maisVendido: true,
+    simuladoGratis: "/simulado-sc-900/",
     nota: 4.8, avaliacoes: 45, alunos: 352,
     /* Cupom GRATUITO criado em 03/12/2026: 100 resgates, termina 03/01/2027 05:00 PST (10:00 de Brasília).
        Cupom pago anterior (até 28/11): SIMULADO-SC-900 */
