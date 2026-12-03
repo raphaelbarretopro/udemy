@@ -82,6 +82,7 @@ window.SIMULADOS = [
     nome: "Azure AI Fundamentals",
     resumo: "IA no Azure com Microsoft Foundry, alinhado ao novo guia do exame.",
     nivel: "Iniciante", status: "disponivel", novo: true,
+    simuladoGratis: "/simulado-ai-901/",
     /* Cupom GRATUITO segmentado criado em 03/12/2026: 100 resgates, termina 03/01/2027 05:21 PST (10:21 de Brasília).
        Cupom gratuito anterior (23/11): 87C4F93DA6FAB1E2E769 */
     cupom: { codigo: "ACDB546804B8E6EF2B1C", validade: "2027-01-03T10:21:00-03:00", preco: "Grátis",
