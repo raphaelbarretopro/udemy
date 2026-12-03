@@ -24,5 +24,12 @@
 .sq-res{margin:0 0 28px;padding:clamp(22px,4vw,36px);border-radius:24px;border:1px solid rgba(79,140,255,.5);background:rgba(79,140,255,.08);outline:none}
 .sq-assuntos{margin:16px 0;padding:0;list-style:none;display:grid;gap:8px}
 .sq-assuntos li{display:flex;justify-content:space-between;gap:14px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.05)}
+/* uma pergunta por vez (a classe entra pelo JavaScript) */
+.um-por-vez .sq:not(.atual){display:none}
+.um-por-vez .sq details{display:none}
+.um-por-vez .sq.respondida details{display:block}
+.sq h2:focus{outline:none}
+.sq-prox{margin:4px 0 14px}
+.sq-prox[hidden],.sq-placar[hidden]{display:none}
 .sq-assuntos b{white-space:nowrap}
 .sq-chamada{margin:0 0 16px}

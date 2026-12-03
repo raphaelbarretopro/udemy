@@ -1,4 +1,5 @@
-/* Simulado grátis: marca a resposta na hora, conta os acertos e mostra o resultado por assunto. */
+/* Simulado grátis: uma pergunta por vez, resposta na hora, botão para a próxima e resultado por assunto.
+   Sem JavaScript, as perguntas aparecem todas na página. */
 (() => {
   "use strict";
   const { $, $$, esc, simFor, couponActive, courseUrl, track } = window.RB;
@@ -6,6 +7,24 @@
   if (!raiz) return;
   const exame = raiz.dataset.simulado, questoes = $$(".sq", raiz), total = questoes.length;
   let feitas = 0, certas = 0;
+  const placar = $(".sq-placar", raiz), lista = $(".sq-wrap", raiz);
+
+  const mostrar = (i, rolar) => {
+    questoes.forEach((q, j) => q.classList.toggle("atual", j === i));
+    if (!rolar) return;
+    const topo = lista.getBoundingClientRect().top + scrollY - 76;
+    scrollTo({ top: topo, behavior: "instant" });
+    const t = $("h2", questoes[i]); t.tabIndex = -1; t.focus({ preventScroll: true });
+  };
+  questoes.forEach((q, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn btn-primary btn-block sq-prox"; b.hidden = true;
+    b.textContent = i === total - 1 ? "Ver meu resultado →" : "Próxima pergunta →";
+    b.addEventListener("click", () => i === total - 1 ? resultado() : mostrar(i + 1, true));
+    $(".sq-aviso", q).after(b);
+  });
+  lista.classList.add("um-por-vez");
+  mostrar(0);
 
   const pintarPlacar = () => {
     $("#sqFeitas").textContent = feitas; $("#sqCertas").textContent = certas;
@@ -29,12 +48,25 @@
         <a class="btn btn-ghost" href="/certificacoes/${esc(exame)}/">Ler o guia da ${esc(exame.toUpperCase())}</a>
         <button type="button" class="btn btn-ghost" id="sqDeNovo">Refazer</button>
       </div>`;
-    r.hidden = false;
-    $("#sqDeNovo").addEventListener("click", () => { location.hash = ""; scrollTo(0, 0); location.reload(); });
-    r.scrollIntoView({ behavior: "smooth", block: "center" });
+    questoes.forEach(q => q.classList.remove("atual"));
+    placar.hidden = true; r.hidden = false;
+    $("#sqDeNovo").addEventListener("click", deNovo);
+    scrollTo({ top: lista.getBoundingClientRect().top + scrollY - 90, behavior: "instant" });
     r.focus({ preventScroll: true });
     track("simulado_fim", { exame: exame.toUpperCase(), acertos: certas });
   };
+
+  function deNovo() {
+    feitas = certas = 0;
+    questoes.forEach(q => {
+      delete q.dataset.feita; delete q.dataset.acertou;
+      $$(".sq-op", q).forEach(x => { x.classList.remove("ok", "erro"); x.removeAttribute("aria-disabled"); });
+      $(".sq-aviso", q).textContent = ""; $("details", q).open = false; $(".sq-prox", q).hidden = true;
+      q.classList.remove("respondida");
+    });
+    $("#sqResultado").hidden = true; placar.hidden = false;
+    pintarPlacar(); mostrar(0, true);
+  }
 
   raiz.addEventListener("click", (e) => {
     const b = e.target.closest(".sq-op"); if (!b) return;
@@ -48,9 +80,10 @@
     });
     $(".sq-aviso", q).textContent = escolha === certa ? "✓ Você acertou." : `✗ Não foi dessa vez. A certa é a ${"ABCD"[certa]}.`;
     $("details", q).open = true;
+    q.classList.add("respondida");
+    $(".sq-prox", q).hidden = false;
     if (++feitas === 1) track("simulado_inicio", { exame: exame.toUpperCase() });
     pintarPlacar();
-    if (feitas === total) setTimeout(resultado, 900);
   });
   pintarPlacar();
 })();
