@@ -39,7 +39,7 @@
       }
       function show(aba) {
         const cs = lista(aba);
-        rack.classList.remove("in"); void rack.offsetWidth;
+        if (rack.classList.contains("in")) { rack.classList.remove("in"); void rack.offsetWidth; }
         rack.innerHTML = cs.map((c, i) => badge(c, i, cs.length)).join("");
         rack.style.setProperty("--n", cs.length);
         rack.classList.add("in");

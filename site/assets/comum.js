@@ -246,9 +246,9 @@
   // Barra fixa no celular: aparece depois do topo, some no formulário
   const dock = $("#dock"), topo = $(".hero") || $(".cert-hero");
   if (dock && topo) {
-    let heroOut = false, formIn = false;
+    let heroOut = false, formIn = false, posiciona = () => {};
     const upd = () => dock.classList.toggle("show", heroOut && !formIn);
-    new IntersectionObserver(([en]) => { heroOut = !en.isIntersecting; upd(); }).observe(topo);
+    new IntersectionObserver(([en]) => { heroOut = !en.isIntersecting; if (heroOut) posiciona(); upd(); }).observe(topo);
     const al = $("#alerta"); if (al) new IntersectionObserver(([en]) => { formIn = en.isIntersecting; upd(); }, { threshold: .1 }).observe(al);
     /* iPhone (Safari/Chrome): quando a barra do navegador encolhe, a área "fixa" pode passar da
        borda da tela. Posiciona a barra pelo TOPO, a partir da altura realmente visível. */
@@ -257,9 +257,10 @@
       const sonda = document.createElement("div");
       sonda.style.cssText = "position:fixed;left:0;bottom:0;width:0;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none";
       document.body.appendChild(sonda);
-      let pedido = 0;
+      let pedido = 0, diag = null;
       const ajusta = () => {
         pedido = 0;
+        if (!heroOut && !diag) return;   // barra escondida: não precisa medir a tela
         const seguro = sonda.offsetHeight || 0;
         const fundoVisivel = vv.offsetTop + vv.height;              // borda de baixo do que a pessoa vê
         const topo = Math.round(fundoVisivel - dock.offsetHeight - 14 - seguro);
@@ -273,7 +274,6 @@
       addEventListener("orientationchange", () => setTimeout(agenda, 300));
       setInterval(agenda, 1000);   // garante o acerto quando o navegador termina de esconder a barra
       /* Diagnóstico: abra o site com ?diag=1 para ver as medidas da tela */
-      let diag = null;
       if (params.get("diag") === "1") {
         const box = document.createElement("pre");
         box.style.cssText = "position:fixed;left:8px;top:70px;z-index:9999;margin:0;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.85);color:#7CFC9A;font:11px/1.35 monospace;pointer-events:none;white-space:pre";
@@ -289,7 +289,8 @@
           ].join("\n");
         };
       }
-      ajusta();
+      posiciona = ajusta;
+      if (diag) ajusta();
     }
   }
 

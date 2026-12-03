@@ -882,29 +882,27 @@ def pagina_sobre():
   </main>""" + rodape([])
 
 # ---------------------------------------------------------------- escrita
-import hashlib
 PACOTES = {"home": ["style", "guia", "efeitos", "stories", "social"], "guia": ["style", "guia", "efeitos", "social"],
            "artigos": ["style", "guia", "efeitos", "social", "artigos"], "simulado": ["style", "guia", "efeitos", "social", "simulado"]}
 _FONTES = re.compile(r'<link href="(https://fonts\.googleapis\.com/css2[^"]+)" rel="stylesheet">')
 _UM = r'<link rel="stylesheet" href="/assets/[\w-]+\.css(?:\?v=\w+)?">'
 _CSS = re.compile(_UM + r'(?:\s*' + _UM + ')*')
-_versoes = {}
+_DENTRO = re.compile(r'<style id="pacote">.*?</style>', re.S)
+_pacotes = {}
 
 def pacote(nome):
-    """Junta os estilos da página em um arquivo só (menos pedidos ao abrir) e devolve o endereço com a versão."""
-    if nome not in _versoes:
+    """Junta os estilos que a página usa, sem comentários, para ir dentro do próprio HTML."""
+    if nome not in _pacotes:
         t = "\n".join(open(os.path.join(SITE, "assets", n + ".css"), encoding="utf-8").read() for n in PACOTES[nome])
         t = re.sub(r"/\*.*?\*/", "", t, flags=re.S)
-        t = re.sub(r"\n\s*", "\n", t).strip() + "\n"
-        _versoes[nome] = hashlib.md5(t.encode()).hexdigest()[:8]
-        open(os.path.join(SITE, "assets", f"pacote-{nome}.css"), "w", encoding="utf-8", newline="\n").write(t)
-    return f"/assets/pacote-{nome}.css?v={_versoes[nome]}"
+        _pacotes[nome] = re.sub(r"\n\s*", "\n", t).strip()
+    return f'<style id="pacote">{_pacotes[nome]}</style>'
 
 def acelera(html, nome=None):
-    """Um só arquivo de estilo, fontes que não travam a página e scripts adiados."""
+    """Estilo dentro da página, fontes que não travam a página e scripts adiados."""
     nome = nome or next((n for n in ("artigos", "simulado") if f"/assets/{n}.css" in html), "guia")
-    html = _CSS.sub(lambda m: f'<link rel="stylesheet" href="{pacote(nome)}">', html, count=1)
-    if "/assets/pacote-" not in html: return html
+    html = (_DENTRO if _DENTRO.search(html) else _CSS).sub(lambda m: pacote(nome), html, count=1)
+    if '<style id="pacote">' not in html: return html
     html = _FONTES.sub(lambda m: f'<link href="{m[1]}" rel="stylesheet" media="print" onload="this.media=\'all\'">', html)
     return re.sub(r'<script src="(/assets/[\w-]+\.js)"></script>', r'<script defer src="\1"></script>', html)
 

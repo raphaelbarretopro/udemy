@@ -119,7 +119,7 @@
       if (parado || !vista || document.hidden || Date.now() < quieto || (box.contains(foco) && foco.matches(":focus-visible"))) return;
       ir((atual() + 1) % lista.length);
     }, 6000);
-    marcar();
+    dots.forEach((d, i) => { d.classList.toggle("on", !i); d.setAttribute("aria-current", i ? "false" : "true"); });
   })();
 
   /* ---------------- Marquee ---------------- */

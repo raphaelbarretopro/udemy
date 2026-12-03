@@ -38,10 +38,10 @@
         c: CORES[i % CORES.length], r: 1.6 + Math.random() * 1.6, trail: [],
         label: i < (mobile ? 4 : 10) ? ROTULOS[i % ROTULOS.length] : null };
     }
-    resize(); agents = Array.from({ length: N }, (_, i) => make(i));
     // Forte no topo, discreto atrás do conteúdo
     const fade = () => { cv.style.opacity = scrollY < innerHeight * .6 ? ".85" : ".28"; };
-    cv.style.transition = "opacity .8s ease"; fade();
+    cv.style.transition = "opacity .8s ease";
+    const inicia = () => { resize(); agents = Array.from({ length: N }, (_, i) => make(i)); fade(); requestAnimationFrame(tick); };
     addEventListener("scroll", fade, { passive: true });
     addEventListener("resize", resize);
     addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; }, { passive: true });
@@ -98,9 +98,9 @@
       requestAnimationFrame(tick);
     }
     // Computador: começa depois que a página carregou. Celular: só no primeiro toque ou rolagem.
-    if (mobile) RB.aoInteragir(() => requestAnimationFrame(tick));
+    if (mobile) RB.aoInteragir(inicia);
     else {
-      const comeca = () => setTimeout(() => requestAnimationFrame(tick), 600);
+      const comeca = () => setTimeout(inicia, 600);
       if (document.readyState === "complete") comeca(); else addEventListener("load", comeca, { once: true });
     }
   }
