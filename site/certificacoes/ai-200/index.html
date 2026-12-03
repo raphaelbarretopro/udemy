@@ -65,7 +65,7 @@
     </section>
 
     <div class="cert-layout">
-      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
+      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#plano">Plano de estudo</a><a href="#confunde">O que mais confunde</a><a href="#vale">Vale a pena?</a><a href="#compara">AI-200 x AI-103</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
       <article class="cert-body">
         <section id="oque" class="block reveal">
           <h2>O que é a AI-200</h2>
@@ -115,6 +115,24 @@
           </ol>
         </section>
 
+        <section id="plano" class="block reveal">
+          <h2>Plano de estudo da AI-200 em 4 semanas</h2>
+          <p class="muted">Ritmo pensado para cerca de 1 hora por dia. Se você já trabalha com o assunto, junte semanas; se está começando do zero, estique.</p>
+          <div class="table-wrap"><table class="tbl plano"><thead><tr><th>Semana</th><th>O que estudar</th><th>Como praticar</th></tr></thead><tbody><tr><th>Semana 1<small>Contêineres</small></th><td>Azure Container Registry, contêineres no App Service, Azure Container Apps, revisões, escala com KEDA e implantação no AKS.</td><td>Crie uma imagem, envie ao Container Registry e publique no Container Apps. Apague tudo no fim.</td></tr><tr><th>Semana 2<small>Dados para IA</small></th><td>Azure Cosmos DB for NoSQL, índices, consistência, embeddings e change feed. PostgreSQL com pgvector e RAG. Azure Managed Redis com cache e busca vetorial.</td><td>Guarde dez textos com embeddings e busque o mais parecido com uma pergunta.</td></tr><tr><th>Semana 3<small>Mensagens, eventos e Functions</small></th><td>Service Bus, filas, tópicos e mensagens com erro. Event Grid, filtros e novas tentativas. Azure Functions, gatilhos e vínculos.</td><td>Faça uma Function ler uma fila e veja o que acontece quando a mensagem falha várias vezes.</td></tr><tr><th>Semana 4<small>Segurança, monitoramento e simulados</small></th><td>Key Vault, App Configuration, OpenTelemetry e consultas KQL.</td><td>Troque uma senha no código por um segredo do Key Vault e siga uma chamada do começo ao fim com rastreamento.</td></tr></tbody></table></div>
+        </section>
+        <section id="confunde" class="block reveal">
+          <h2>O que mais confunde na prova AI-200</h2>
+          <div class="confs"><div class="conf"><b>Service Bus x Event Grid</b><p>O Service Bus guarda mensagens para processamento confiável. O Event Grid avisa que um evento aconteceu.</p></div><div class="conf"><b>Fila x tópico</b><p>Na fila, cada mensagem é processada por um consumidor. No tópico, várias assinaturas podem receber uma cópia.</p></div><div class="conf"><b>Container Apps x AKS</b><p>O Container Apps reduz o trabalho de operação. O AKS dá mais controle sobre o Kubernetes.</p></div><div class="conf"><b>Key Vault x App Configuration</b><p>O Key Vault guarda segredos, chaves e certificados. O App Configuration guarda configurações do aplicativo.</p></div><div class="conf"><b>Cache x banco vetorial</b><p>O cache entrega rápido um dado já usado. A busca vetorial acha conteúdo de significado parecido.</p></div></div>
+          <p class="dica-prova"><b>Dica para o dia da prova:</b> Nas questões de mensagens, veja se o cenário pede uma tarefa garantida ou só o aviso de um evento.</p>
+        </section>
+        <section id="vale" class="block reveal">
+          <h2>A AI-200 vale a pena?</h2>
+          <p>Vale a pena para desenvolvedores que criam aplicativos na nuvem e querem usar IA neles. É preciso ter prática com programação, contêineres e bancos de dados. Se a nuvem ainda é novidade, comece pela <a href="/certificacoes/az-900/">AZ-900</a>.</p>
+        </section>
+        <section id="compara" class="block reveal">
+          <h2>AI-200 ou <a href="/certificacoes/ai-103/">AI-103</a>: qual escolher?</h2>
+          <p>A AI-200 foca na base técnica do aplicativo: contêineres, dados, mensagens, Functions, segurança e monitoramento.</p><p>A <a href="/certificacoes/ai-103/">AI-103</a> foca nas soluções de IA: Foundry, modelos, agentes, visão, texto e extração de informações.</p><p>Quem programa a aplicação inteira pode começar pela AI-200. Quem cria agentes e apps no Foundry pode começar pela <a href="/certificacoes/ai-103/">AI-103</a>.</p>
+        </section>
         <section id="rota" class="block reveal">
           <h2>Onde ela se encaixa</h2>
           <div class="path graph" data-graph data-edges="AZ-900>AI-200;AI-901>AI-200;AI-200>AZ-400;AI-200>AZ-401;AI-200>AI-103">

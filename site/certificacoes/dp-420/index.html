@@ -65,7 +65,7 @@
     </section>
 
     <div class="cert-layout">
-      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
+      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#plano">Plano de estudo</a><a href="#confunde">O que mais confunde</a><a href="#vale">Vale a pena?</a><a href="#compara">DP-420 x DP-800</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
       <article class="cert-body">
         <section id="oque" class="block reveal">
           <h2>O que é a DP-420</h2>
@@ -110,6 +110,24 @@
           </ol>
         </section>
 
+        <section id="plano" class="block reveal">
+          <h2>Plano de estudo da DP-420 em 4 semanas</h2>
+          <p class="muted">Ritmo pensado para cerca de 1 hora por dia. Se você já trabalha com o assunto, junte semanas; se está começando do zero, estique.</p>
+          <div class="table-wrap"><table class="tbl plano"><thead><tr><th>Semana</th><th>O que estudar</th><th>Como praticar</th></tr></thead><tbody><tr><th>Semana 1<small>Modelos e partições</small></th><td>Consistência, RUs, throughput, contêineres, chaves de partição, chaves hierárquicas, incorporar ou referenciar dados e estimativa de custo.</td><td>Escolha a chave de partição de uma loja virtual e teste a escolha com três consultas reais.</td></tr><tr><th>Semana 2<small>Operações e change feed</small></th><td>SDK, leitura pontual, consultas, paginação, TTL, concorrência, operações em lote e change feed.</td><td>Compare o consumo de RUs de uma leitura pontual e de uma consulta.</td></tr><tr><th>Semana 3<small>Segurança, operação e desempenho</small></th><td>Autenticação, rede, mascaramento, backup, várias regiões, failover, métricas, índices, alertas e frotas.</td><td>Mude a política de índices de um contêiner de teste e compare o custo de gravação e leitura.</td></tr><tr><th>Semana 4<small>IA, análise e simulados</small></th><td>Busca textual, vetorial e híbrida, DiskANN, RAG, memória de agentes e espelhamento no Microsoft Fabric.</td><td>Guarde textos com vetores, faça uma busca híbrida e termine com simulados.</td></tr></tbody></table></div>
+        </section>
+        <section id="confunde" class="block reveal">
+          <h2>O que mais confunde na prova DP-420</h2>
+          <div class="confs"><div class="conf"><b>Leitura pontual x consulta</b><p>A leitura pontual usa o id e a chave de partição e tende a gastar menos. A consulta procura por condições.</p></div><div class="conf"><b>Incorporar x referenciar</b><p>Incorporar guarda dados juntos, bom quando são lidos juntos. Referenciar separa dados que crescem ou mudam muito.</p></div><div class="conf"><b>Processador x modo pull do change feed</b><p>O processador divide e acompanha o trabalho para você. No pull, o seu código controla a leitura.</p></div><div class="conf"><b>Throughput manual x autoescala</b><p>O manual reserva um valor fixo. O autoescala varia até o máximo definido.</p></div><div class="conf"><b>Chave sintética x hierárquica</b><p>A sintética junta valores em uma chave. A hierárquica usa níveis de chave, como cliente e usuário.</p></div></div>
+          <p class="dica-prova"><b>Dica para o dia da prova:</b> Comece pela pergunta: como os dados serão lidos? A chave de partição e o modelo saem dessa resposta.</p>
+        </section>
+        <section id="vale" class="block reveal">
+          <h2>A DP-420 vale a pena?</h2>
+          <p>Vale a pena para desenvolvedores que criam aplicativos com o Azure Cosmos DB. É uma prova profunda em um só produto, com modelagem e desempenho no centro. Se o seu banco é relacional, veja a <a href="/certificacoes/dp-300/">DP-300</a> ou a <a href="/certificacoes/dp-800/">DP-800</a>.</p>
+        </section>
+        <section id="compara" class="block reveal">
+          <h2>DP-420 ou <a href="/certificacoes/dp-800/">DP-800</a>: qual escolher?</h2>
+          <p>A DP-420 trata do Azure Cosmos DB, um banco NoSQL: partições, RUs, change feed, distribuição e busca vetorial.</p><p>A <a href="/certificacoes/dp-800/">DP-800</a> trata de SQL: tabelas, T-SQL, projetos de banco, CI/CD e IA sobre dados relacionais.</p><p>Escolha pelo banco do seu projeto. Os temas de embeddings, busca híbrida e RAG aparecem nas duas.</p>
+        </section>
         <section id="rota" class="block reveal">
           <h2>Onde ela se encaixa</h2>
           <div class="path graph" data-graph data-edges="DP-900>DP-420;AI-200>DP-420">

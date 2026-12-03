@@ -131,3 +131,6 @@
 .meta-atalho b{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#fbbf24;color:#1a1300;font-size:12px;display:grid;place-items:center}
 .meta-atalho:hover{background:rgba(251,191,36,.2);border-color:#fbbf24}
 @media (max-width:640px){ .meta-atalho{padding:0 10px} .meta-atalho .ma-txt{display:none} }
+
+/* No celular não há mouse: sem a dica flutuante, que alargava a página */
+@media (hover:none),(max-width:700px){.ig-b[data-dica]::after{display:none}}

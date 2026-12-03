@@ -65,7 +65,7 @@
     </section>
 
     <div class="cert-layout">
-      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
+      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#plano">Plano de estudo</a><a href="#confunde">O que mais confunde</a><a href="#vale">Vale a pena?</a><a href="#compara">SC-500 x SC-200</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
       <article class="cert-body">
         <section id="oque" class="block reveal">
           <h2>O que é a SC-500</h2>
@@ -115,6 +115,24 @@
           </ol>
         </section>
 
+        <section id="plano" class="block reveal">
+          <h2>Plano de estudo da SC-500 em 4 semanas</h2>
+          <p class="muted">Ritmo pensado para cerca de 1 hora por dia. Se você já trabalha com o assunto, junte semanas; se está começando do zero, estique.</p>
+          <div class="table-wrap"><table class="tbl plano"><thead><tr><th>Semana</th><th>O que estudar</th><th>Como praticar</th></tr></thead><tbody><tr><th>Semana 1<small>Identidade, segredos e governança</small></th><td>PIM, Acesso Condicional, MFA, aplicativos, identidades gerenciadas, Key Vault, Azure Policy, bloqueios, funções e proteção de backup.</td><td>Dê a uma identidade gerenciada acesso a um segredo do Key Vault com a menor permissão possível.</td></tr><tr><th>Semana 2<small>Armazenamento, bancos e rede</small></th><td>Firewall do armazenamento, Defender for Storage, auditoria do Azure SQL, NSG, Virtual WAN, VPN, Private Link e Azure Firewall.</td><td>Feche o acesso público de um armazenamento de teste e conecte-o por ponto de extremidade privado.</td></tr><tr><th>Semana 3<small>Computação e IA</small></th><td>Criptografia de discos, Bastion, JIT, Azure Arc, contêineres, App Service, WAF, APIs, agentes, Copilot, Foundry e DSPM.</td><td>Liste os riscos de um agente de IA e escolha um controle para dados, identidade e ações.</td></tr><tr><th>Semana 4<small>Postura, Sentinel e simulados</small></th><td>Defender for Cloud, CSPM, várias nuvens, vulnerabilidades, EASM, conectores, regras de automação e Security Copilot.</td><td>Veja as recomendações do Defender for Cloud em um ambiente de teste e explique três. Depois, faça simulados.</td></tr></tbody></table></div>
+        </section>
+        <section id="confunde" class="block reveal">
+          <h2>O que mais confunde na prova SC-500</h2>
+          <div class="confs"><div class="conf"><b>Defender CSPM x planos de proteção</b><p>O CSPM procura riscos e erros de configuração. Os planos de proteção detectam ameaças em serviços, como servidores e bancos.</p></div><div class="conf"><b>Bastion x JIT</b><p>O Bastion oferece o caminho de conexão à máquina. O JIT abre o acesso só por um tempo.</p></div><div class="conf"><b>Azure Policy x RBAC</b><p>O Policy controla como os recursos devem ser. O RBAC controla quem pode agir.</p></div><div class="conf"><b>Private Link x ponto de extremidade de serviço</b><p>O Private Link dá um IP privado ao serviço. O outro autoriza uma sub-rede, mas o serviço mantém o IP público.</p></div><div class="conf"><b>Regra de automação x playbook</b><p>A regra define quando agir no Sentinel. O playbook executa os passos da resposta.</p></div></div>
+          <p class="dica-prova"><b>Dica para o dia da prova:</b> Separe o que o cenário pede: evitar, detectar ou responder. Depois, escolha a opção com a menor permissão.</p>
+        </section>
+        <section id="vale" class="block reveal">
+          <h2>A SC-500 vale a pena?</h2>
+          <p>Vale a pena para quem protege recursos no Azure e soluções de IA. É bom ter prática com administração do Azure, rede e identidade. Ela também conta como pré-requisito para a <a href="/certificacoes/sc-100/">SC-100</a>.</p>
+        </section>
+        <section id="compara" class="block reveal">
+          <h2>SC-500 ou <a href="/certificacoes/sc-200/">SC-200</a>: qual escolher?</h2>
+          <p>A SC-500 foca em proteger: configurar identidade, rede, dados, computação, IA e postura de segurança.</p><p>A <a href="/certificacoes/sc-200/">SC-200</a> foca em detectar e responder: alertas, investigação e caça a ameaças.</p><p>Quem monta e protege o ambiente combina com a SC-500. Quem trabalha no monitoramento e em incidentes combina com a <a href="/certificacoes/sc-200/">SC-200</a>.</p>
+        </section>
         <section id="rota" class="block reveal">
           <h2>Onde ela se encaixa</h2>
           <div class="path graph" data-graph data-edges="SC-900>SC-500;AZ-104>SC-500;SC-500>SC-100">

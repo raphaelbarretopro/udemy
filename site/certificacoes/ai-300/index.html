@@ -65,7 +65,7 @@
     </section>
 
     <div class="cert-layout">
-      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
+      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#plano">Plano de estudo</a><a href="#confunde">O que mais confunde</a><a href="#vale">Vale a pena?</a><a href="#compara">AI-300 x AI-103</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
       <article class="cert-body">
         <section id="oque" class="block reveal">
           <h2>O que é a AI-300</h2>
@@ -120,6 +120,24 @@
           </ol>
         </section>
 
+        <section id="plano" class="block reveal">
+          <h2>Plano de estudo da AI-300 em 4 semanas</h2>
+          <p class="muted">Ritmo pensado para cerca de 1 hora por dia. Se você já trabalha com o assunto, junte semanas; se está começando do zero, estique.</p>
+          <div class="table-wrap"><table class="tbl plano"><thead><tr><th>Semana</th><th>O que estudar</th><th>Como praticar</th></tr></thead><tbody><tr><th>Semana 1<small>Base de MLOps</small></th><td>Workspace do Azure Machine Learning, armazenamentos, computação, ambientes, componentes, registros, identidade, Bicep e GitHub Actions.</td><td>Crie um workspace de teste com Bicep e guarde o código no Git.</td></tr><tr><th>Semana 2<small>Ciclo de vida do modelo</small></th><td>MLflow, AutoML, ajuste de hiperparâmetros, pipelines de treino, registro, endpoints, publicação gradual, desvio de dados e novo treino. É a área de maior peso.</td><td>Treine dois modelos simples, compare no MLflow e registre o melhor.</td></tr><tr><th>Semana 3<small>Base de GenAIOps</small></th><td>Recursos e projetos do Foundry, rede privada, identidade, implantação de modelos, throughput provisionado e versões de prompts no Git.</td><td>Guarde duas versões do mesmo prompt no Git e compare as respostas com as mesmas perguntas.</td></tr><tr><th>Semana 4<small>Qualidade, otimização e simulados</small></th><td>Dados de teste, fundamentação, relevância, coerência, segurança, custo, latência, rastreamento, otimização de RAG e ajuste fino.</td><td>Monte um conjunto de dez perguntas e avalie a fundamentação das respostas. Depois, faça simulados.</td></tr></tbody></table></div>
+        </section>
+        <section id="confunde" class="block reveal">
+          <h2>O que mais confunde na prova AI-300</h2>
+          <div class="confs"><div class="conf"><b>Endpoint em tempo real x em lote</b><p>O de tempo real responde na hora a cada pedido. O de lote processa muitos dados de uma vez.</p></div><div class="conf"><b>MLOps x GenAIOps</b><p>MLOps cuida de modelos treinados com dados. GenAIOps cuida também de prompts, RAG, agentes e qualidade das respostas.</p></div><div class="conf"><b>Fundamentação x relevância</b><p>Fundamentação mede se a resposta se apoia na fonte. Relevância mede se ela responde à pergunta.</p></div><div class="conf"><b>Desvio de dados x queda de desempenho</b><p>No desvio, os dados de entrada mudam. A queda aparece nos resultados do modelo.</p></div><div class="conf"><b>Registro x workspace</b><p>O workspace é o local de trabalho. O registro (registry) permite dividir modelos e componentes entre workspaces.</p></div></div>
+          <p class="dica-prova"><b>Dica para o dia da prova:</b> Ache a etapa do ciclo: treinar, registrar, publicar, medir ou corrigir. A resposta costuma estar na etapa seguinte.</p>
+        </section>
+        <section id="vale" class="block reveal">
+          <h2>A AI-300 vale a pena?</h2>
+          <p>Vale a pena para cientistas de dados e engenheiros que colocam modelos e IA generativa em produção. Não é uma prova de introdução: é bom conhecer Python, Git e automação. Para conceitos de IA, comece pela <a href="/certificacoes/ai-901/">AI-901</a>.</p>
+        </section>
+        <section id="compara" class="block reveal">
+          <h2>AI-300 ou <a href="/certificacoes/ai-103/">AI-103</a>: qual a diferença?</h2>
+          <p>A AI-300 cuida da operação: automatizar, publicar, avaliar, monitorar e melhorar modelos e sistemas generativos.</p><p>A <a href="/certificacoes/ai-103/">AI-103</a> cuida da construção: criar apps e agentes e usar visão, texto, fala e extração.</p><p>Se você constrói a solução, veja a <a href="/certificacoes/ai-103/">AI-103</a>. Se mantém modelos funcionando em produção, veja a AI-300.</p>
+        </section>
         <section id="rota" class="block reveal">
           <h2>Onde ela se encaixa</h2>
           <div class="path graph" data-graph data-edges="AI-901>AI-300;AI-103>AI-300;AI-300>AI-500">

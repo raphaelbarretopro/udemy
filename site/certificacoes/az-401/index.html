@@ -65,7 +65,7 @@
     </section>
 
     <div class="cert-layout">
-      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
+      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#plano">Plano de estudo</a><a href="#confunde">O que mais confunde</a><a href="#vale">Vale a pena?</a><a href="#compara">AZ-401 x AZ-400</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
       <article class="cert-body">
         <section id="oque" class="block reveal">
           <h2>O que é a AZ-401</h2>
@@ -120,6 +120,24 @@
           </ol>
         </section>
 
+        <section id="plano" class="block reveal">
+          <h2>Plano de estudo da AZ-401 em 4 semanas</h2>
+          <p class="muted">Ritmo pensado para cerca de 1 hora por dia. Se você já trabalha com o assunto, junte semanas; se está começando do zero, estique.</p>
+          <div class="table-wrap"><table class="tbl plano"><thead><tr><th>Semana</th><th>O que estudar</th><th>Como praticar</th></tr></thead><tbody><tr><th>Semana 1<small>Processos, métricas e colaboração</small></th><td>Fluxo de planejar a operar, Azure Boards, rastreabilidade, métricas, documentação com IA, agentes, skills e servidores MCP do Azure DevOps e do GitHub.</td><td>Escreva as regras de um agente de desenvolvimento: o que pode fazer, o que não pode e quando deve parar.</td></tr><tr><th>Semana 2<small>Código-fonte</small></th><td>Trunk-based, GitHub Flow, Git Worktree, políticas de branch, regras para o GitHub Copilot, Git hooks, permissões e migração do Azure DevOps para o GitHub.</td><td>Crie um hook que verifique o código e uma regra que exija revisão antes do merge.</td></tr><tr><th>Semana 3<small>Pipelines e implantação</small></th><td>Azure Pipelines, GitHub Actions, YAML, testes, portões de qualidade, pacotes, versões, agentes de execução, ambientes e infraestrutura como código. É a área de maior peso.</td><td>Peça ao GitHub Copilot um pipeline simples, revise cada linha e corrija o que estiver errado.</td></tr><tr><th>Semana 4<small>Segurança, observação e simulados</small></th><td>Identidades, segredos, conformidade, verificação de código e dependências, monitoramento e consultas KQL.</td><td>Adicione uma verificação de segredos ao pipeline e escreva uma consulta KQL que mostre falhas.</td></tr></tbody></table></div>
+        </section>
+        <section id="confunde" class="block reveal">
+          <h2>O que mais confunde na prova AZ-401</h2>
+          <div class="confs"><div class="conf"><b>Servidor MCP x webhook</b><p>O servidor MCP oferece ferramentas e dados a um agente de IA. O webhook avisa outro sistema quando algo acontece.</p></div><div class="conf"><b>Azure Pipelines x GitHub Actions</b><p>Os dois automatizam compilação e publicação. O primeiro faz parte do Azure DevOps; o segundo, do GitHub.</p></div><div class="conf"><b>Git Worktree x branch</b><p>O branch é uma linha de trabalho. O worktree abre outra pasta do mesmo repositório, para usar dois branches ao mesmo tempo.</p></div><div class="conf"><b>Portão de qualidade x aprovação</b><p>O portão verifica regras de forma automática. A aprovação depende de uma pessoa.</p></div><div class="conf"><b>Trunk-based x branch de versão</b><p>No trunk-based, todos juntam o código com frequência na linha principal. O branch de versão separa o que será publicado.</p></div></div>
+          <p class="dica-prova"><b>Dica para o dia da prova:</b> Quando a questão falar de IA, pense também em controle: permissão mínima, revisão humana e testes.</p>
+        </section>
+        <section id="vale" class="block reveal">
+          <h2>A AZ-401 vale a pena?</h2>
+          <p>Vale a pena para quem já trabalha com DevOps e usa IA no desenvolvimento. A prova está em beta, então confira a situação na página oficial antes de agendar. Para quem já estava quase pronto para a <a href="/certificacoes/az-400/">AZ-400</a>, ainda pode compensar fazê-la antes de 01/02/2027.</p>
+        </section>
+        <section id="compara" class="block reveal">
+          <h2>AZ-401 ou <a href="/certificacoes/az-400/">AZ-400</a>: o que muda?</h2>
+          <p>As duas cobrem processos, código, pipelines, segurança e monitoramento.</p><p>A AZ-401 acrescenta o trabalho com IA: GitHub Copilot, agentes, skills e servidores MCP aparecem em várias áreas.</p><p>A <a href="/certificacoes/az-400/">AZ-400</a> se aposenta em 01/02/2027. Quem está começando agora deve olhar primeiro a AZ-401.</p>
+        </section>
         <section id="rota" class="block reveal">
           <h2>Onde ela se encaixa</h2>
           <div class="path graph" data-graph data-edges="AZ-400>AZ-401;AZ-104>AZ-401;AI-200>AZ-401">

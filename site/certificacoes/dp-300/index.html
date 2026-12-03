@@ -65,7 +65,7 @@
     </section>
 
     <div class="cert-layout">
-      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
+      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#plano">Plano de estudo</a><a href="#confunde">O que mais confunde</a><a href="#vale">Vale a pena?</a><a href="#compara">DP-300 x DP-800</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
       <article class="cert-body">
         <section id="oque" class="block reveal">
           <h2>O que é a DP-300</h2>
@@ -120,6 +120,24 @@
           </ol>
         </section>
 
+        <section id="plano" class="block reveal">
+          <h2>Plano de estudo da DP-300 em 5 semanas</h2>
+          <p class="muted">Ritmo pensado para cerca de 1 hora por dia. Se você já trabalha com o assunto, junte semanas; se está começando do zero, estique.</p>
+          <div class="table-wrap"><table class="tbl plano"><thead><tr><th>Semana</th><th>O que estudar</th><th>Como praticar</th></tr></thead><tbody><tr><th>Semana 1<small>Plataforma e migração</small></th><td>Azure SQL Database, Managed Instance e SQL Server em VM; escala, partições, compressão, Azure Arc, Fabric e migração online ou offline.</td><td>Monte uma tabela com as três opções de Azure SQL e o motivo para escolher cada uma.</td></tr><tr><th>Semana 2<small>Segurança</small></th><td>Microsoft Entra, permissões, TDE, Always Encrypted, firewall, Private Link, auditoria, mascaramento, ledger e segurança em nível de linha.</td><td>Crie um usuário do Entra com acesso só de leitura e teste um comando de alteração.</td></tr><tr><th>Semana 3<small>Monitoramento e desempenho</small></th><td>Linha de base, Query Store, Extended Events, DMVs, bloqueios, índices, estatísticas, Resource Governor e ajuste automático.</td><td>Rode uma consulta lenta, veja o plano, crie um índice e compare no Query Store.</td></tr><tr><th>Semana 4<small>Automação</small></th><td>SQL Server Agent, alertas, ARM, Bicep, PowerShell, Azure CLI, trabalhos elásticos e automação.</td><td>Crie um trabalho agendado com alerta de falha e force um erro para testar.</td></tr><tr><th>Semana 5<small>Alta disponibilidade e simulados</small></th><td>RPO e RTO, backup, restauração, replicação geográfica, grupos de failover e grupos de disponibilidade.</td><td>Escolha uma solução para RPO e RTO diferentes e explique o motivo. Depois, faça simulados.</td></tr></tbody></table></div>
+        </section>
+        <section id="confunde" class="block reveal">
+          <h2>O que mais confunde na prova DP-300</h2>
+          <div class="confs"><div class="conf"><b>SQL Database x Managed Instance x VM</b><p>SQL Database atende a bancos gerenciados. Managed Instance tem maior compatibilidade com o SQL Server. A VM dá controle do sistema operacional.</p></div><div class="conf"><b>RPO x RTO</b><p>RPO é quanto dado se aceita perder. RTO é quanto tempo se aceita ficar parado.</p></div><div class="conf"><b>TDE x Always Encrypted</b><p>O TDE protege arquivos do banco no disco. O Always Encrypted protege colunas até de quem administra o banco.</p></div><div class="conf"><b>Migração online x offline</b><p>A online mantém o sistema em uso durante quase todo o processo. A offline exige parada maior.</p></div><div class="conf"><b>Replicação geográfica x grupo de failover</b><p>A replicação copia um banco. O grupo de failover coordena bancos e oferece um endereço que acompanha a troca.</p></div></div>
+          <p class="dica-prova"><b>Dica para o dia da prova:</b> Antes de escolher a solução de recuperação, anote o RPO, o RTO e se a falha é do servidor, da zona ou da região.</p>
+        </section>
+        <section id="vale" class="block reveal">
+          <h2>A DP-300 vale a pena?</h2>
+          <p>Vale a pena para administradores de SQL Server que cuidam de bancos no Azure ou em ambientes híbridos. É uma prova ampla e prática. Quem ainda não conhece bancos de dados pode começar pela <a href="/certificacoes/dp-900/">DP-900</a>.</p>
+        </section>
+        <section id="compara" class="block reveal">
+          <h2>DP-300 ou <a href="/certificacoes/dp-800/">DP-800</a>: qual escolher?</h2>
+          <p>A DP-300 é para quem administra: segurança, desempenho, automação, backup e alta disponibilidade.</p><p>A <a href="/certificacoes/dp-800/">DP-800</a> é para quem desenvolve: T-SQL avançado, CI/CD, APIs e recursos de IA no banco.</p><p>Escolha pelo seu dia a dia. As duas se encontram em segurança e desempenho de consultas.</p>
+        </section>
         <section id="rota" class="block reveal">
           <h2>Onde ela se encaixa</h2>
           <div class="path graph" data-graph data-edges="DP-900>DP-300;DP-300>DP-800">

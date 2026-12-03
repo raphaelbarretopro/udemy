@@ -23,7 +23,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from conteudo_pt import C, TRILHAS
 from conteudo_extra import EXTRA
 from conteudo_extra2 import EXTRA2
+from conteudo_extra3 import EXTRA3
 EXTRA.update(EXTRA2)
+EXTRA.update(EXTRA3)
 from simulados_gratis import SIMULADOS_GRATIS
 
 BASE = json.load(open(os.path.join(RAIZ, "ferramentas", "base_learn.json"), encoding="utf-8"))

@@ -65,7 +65,7 @@
     </section>
 
     <div class="cert-layout">
-      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
+      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#plano">Plano de estudo</a><a href="#confunde">O que mais confunde</a><a href="#vale">Vale a pena?</a><a href="#compara">AZ-802 x AZ-104</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
       <article class="cert-body">
         <section id="oque" class="block reveal">
           <h2>O que é a AZ-802</h2>
@@ -130,6 +130,24 @@
           </ol>
         </section>
 
+        <section id="plano" class="block reveal">
+          <h2>Plano de estudo da AZ-802 em 4 semanas</h2>
+          <p class="muted">Ritmo pensado para cerca de 1 hora por dia. Se você já trabalha com o assunto, junte semanas; se está começando do zero, estique.</p>
+          <div class="table-wrap"><table class="tbl plano"><thead><tr><th>Semana</th><th>O que estudar</th><th>Como praticar</th></tr></thead><tbody><tr><th>Semana 1<small>Active Directory (AD DS)</small></th><td>Controladores de domínio locais e no Azure, RODC, funções FSMO, sites, replicação, relações de confiança, usuários, grupos, contas de serviço e Política de Grupo. É a área de maior peso.</td><td>Em máquinas virtuais de teste, crie um domínio com dois controladores e aplique uma Política de Grupo.</td></tr><tr><th>Semana 2<small>Máquinas virtuais e ambiente híbrido</small></th><td>Hyper-V, checkpoints, Hyper-V Replica, VMs do Windows Server no Azure, Windows Admin Center, PowerShell com JEA, Azure Arc, Azure Update Manager e runbooks.</td><td>Crie uma máquina no Hyper-V, faça um checkpoint, mude algo e volte ao estado anterior.</td></tr><tr><th>Semana 3<small>Rede e armazenamento</small></th><td>DNS, encaminhadores condicionais, DNSSEC, DHCP e alta disponibilidade. Azure Files, Azure File Sync, DFS, FSRM, SMB e discos do Windows Server.</td><td>Crie um escopo de DHCP com uma reserva e uma zona DNS. Depois, publique uma pasta e teste as permissões.</td></tr><tr><th>Semana 4<small>Segurança, monitoramento e simulados</small></th><td>Proteção do Windows Server, monitoramento, solução de problemas e recuperação.</td><td>Provoque uma falha simples, como DNS errado, e ache a causa pelos registros. Depois, faça simulados.</td></tr></tbody></table></div>
+        </section>
+        <section id="confunde" class="block reveal">
+          <h2>O que mais confunde na prova AZ-802</h2>
+          <div class="confs"><div class="conf"><b>RODC x controlador gravável</b><p>O RODC guarda uma cópia só de leitura do diretório e serve bem a filiais. O gravável aceita alterações.</p></div><div class="conf"><b>Azure Files x Azure File Sync</b><p>O Azure Files é a pasta compartilhada na nuvem. O File Sync mantém servidores locais sincronizados com ela.</p></div><div class="conf"><b>Checkpoint x Hyper-V Replica</b><p>O checkpoint guarda um momento da máquina no mesmo ambiente. A réplica copia a máquina para outro host, para recuperação.</p></div><div class="conf"><b>Azure Arc x Azure Bastion</b><p>O Arc traz servidores de fora do Azure para o gerenciamento do Azure. O Bastion dá acesso remoto seguro a máquinas virtuais.</p></div><div class="conf"><b>DNS com encaminhador x condicional</b><p>O encaminhador recebe qualquer nome que o servidor não resolve. O condicional só recebe nomes de um domínio definido.</p></div></div>
+          <p class="dica-prova"><b>Dica para o dia da prova:</b> Veja primeiro onde o servidor está: na empresa, no Azure ou nos dois. Isso elimina várias alternativas.</p>
+        </section>
+        <section id="vale" class="block reveal">
+          <h2>A AZ-802 vale a pena?</h2>
+          <p>Vale a pena para quem administra servidores Windows, dentro da empresa ou junto com o Azure. A AZ-802 substitui a AZ-800 e a AZ-801. Se o seu trabalho já é quase todo na nuvem, a <a href="/certificacoes/az-104/">AZ-104</a> tende a ser mais útil.</p>
+        </section>
+        <section id="compara" class="block reveal">
+          <h2>AZ-802 ou <a href="/certificacoes/az-104/">AZ-104</a>: qual escolher?</h2>
+          <p>A AZ-802 trata do Windows Server: Active Directory, Hyper-V, DNS, DHCP, arquivos e ligação com o Azure.</p><p>A <a href="/certificacoes/az-104/">AZ-104</a> trata da administração do Azure: identidade, armazenamento, máquinas, redes e monitoramento.</p><p>Quem mantém servidores na empresa começa bem pela AZ-802. Quem trabalha só com a nuvem deve preferir a <a href="/certificacoes/az-104/">AZ-104</a>.</p>
+        </section>
         <section id="rota" class="block reveal">
           <h2>Onde ela se encaixa</h2>
           <div class="path graph" data-graph data-edges="AZ-900>AZ-802;AZ-802>AZ-104">

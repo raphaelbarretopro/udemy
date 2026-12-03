@@ -65,7 +65,7 @@
     </section>
 
     <div class="cert-layout">
-      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
+      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#plano">Plano de estudo</a><a href="#confunde">O que mais confunde</a><a href="#vale">Vale a pena?</a><a href="#compara">DP-750 x DP-700</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
       <article class="cert-body">
         <section id="oque" class="block reveal">
           <h2>O que é a DP-750</h2>
@@ -115,6 +115,24 @@
           </ol>
         </section>
 
+        <section id="plano" class="block reveal">
+          <h2>Plano de estudo da DP-750 em 4 semanas</h2>
+          <p class="muted">Ritmo pensado para cerca de 1 hora por dia. Se você já trabalha com o assunto, junte semanas; se está começando do zero, estique.</p>
+          <div class="table-wrap"><table class="tbl plano"><thead><tr><th>Semana</th><th>O que estudar</th><th>Como praticar</th></tr></thead><tbody><tr><th>Semana 1<small>Ambiente e Unity Catalog</small></th><td>Tipos de computação, Photon, autoescala, bibliotecas, catálogos, esquemas, volumes, tabelas, exibições e Genie.</td><td>Crie um catálogo, um esquema e uma tabela em um ambiente de teste. Encerre a computação no fim.</td></tr><tr><th>Semana 2<small>Segurança e governança</small></th><td>Permissões, filtros de linha, máscaras de coluna, ABAC, Key Vault, identidades, linhagem, auditoria e Delta Sharing.</td><td>Esconda uma coluna sensível para um grupo e confirme o resultado com outro usuário.</td></tr><tr><th>Semana 3<small>Preparar e processar dados</small></th><td>Lakeflow Connect, notebooks, Auto Loader, CDC, streaming, formatos, SCD, limpeza, junções, qualidade e desvio de esquema.</td><td>Carregue arquivos com Auto Loader e trate linhas duplicadas e vazias.</td></tr><tr><th>Semana 4<small>Pipelines, operação e simulados</small></th><td>Lakeflow Jobs, Spark Declarative Pipelines, Git, testes, Asset Bundles, Spark UI, OPTIMIZE e VACUUM.</td><td>Crie um trabalho com duas etapas, faça a segunda falhar e use o reparo. Depois, faça simulados.</td></tr></tbody></table></div>
+        </section>
+        <section id="confunde" class="block reveal">
+          <h2>O que mais confunde na prova DP-750</h2>
+          <div class="confs"><div class="conf"><b>Tabela gerenciada x externa</b><p>Na gerenciada, o Databricks cuida dos arquivos. Na externa, os arquivos ficam em um local definido por você.</p></div><div class="conf"><b>Filtro de linha x máscara de coluna</b><p>O filtro decide quais linhas a pessoa vê. A máscara altera o valor mostrado em uma coluna.</p></div><div class="conf"><b>OPTIMIZE x VACUUM</b><p>OPTIMIZE organiza arquivos para ler melhor. VACUUM remove arquivos antigos que não são mais usados.</p></div><div class="conf"><b>Computação de trabalho x de uso geral</b><p>A de trabalho existe para executar um job. A de uso geral atende a estudos e notebooks interativos.</p></div><div class="conf"><b>Notebook x pipeline declarativo</b><p>No notebook, você define os passos em código. No declarativo, você define o resultado e as regras de qualidade.</p></div></div>
+          <p class="dica-prova"><b>Dica para o dia da prova:</b> Observe se o cenário pede governança, menor custo ou menos trabalho de operação. Essa pista separa alternativas parecidas.</p>
+        </section>
+        <section id="vale" class="block reveal">
+          <h2>A DP-750 vale a pena?</h2>
+          <p>Vale a pena para engenheiros de dados que usam o Azure Databricks. É bom conhecer SQL, Python e Spark antes. Se a sua empresa usa o Microsoft Fabric, a <a href="/certificacoes/dp-700/">DP-700</a> combina mais.</p>
+        </section>
+        <section id="compara" class="block reveal">
+          <h2>DP-750 ou <a href="/certificacoes/dp-700/">DP-700</a>: qual escolher?</h2>
+          <p>A DP-750 trata de engenharia de dados no Azure Databricks, com Unity Catalog e Lakeflow.</p><p>A <a href="/certificacoes/dp-700/">DP-700</a> trata de engenharia de dados no Microsoft Fabric, com OneLake, lakehouse, warehouse e eventstreams.</p><p>As ideias são parecidas: ingestão, transformação, governança e otimização. Escolha pela plataforma que você usa.</p>
+        </section>
         <section id="rota" class="block reveal">
           <h2>Onde ela se encaixa</h2>
           <div class="path graph" data-graph data-edges="DP-900>DP-750;DP-750>DP-700">

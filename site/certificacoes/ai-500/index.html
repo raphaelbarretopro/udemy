@@ -65,7 +65,7 @@
     </section>
 
     <div class="cert-layout">
-      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
+      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#plano">Plano de estudo</a><a href="#confunde">O que mais confunde</a><a href="#vale">Vale a pena?</a><a href="#compara">AI-500 x AI-103</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
       <article class="cert-body">
         <section id="oque" class="block reveal">
           <h2>O que é a AI-500</h2>
@@ -115,6 +115,24 @@
           </ol>
         </section>
 
+        <section id="plano" class="block reveal">
+          <h2>Plano de estudo da AI-500 em 5 semanas</h2>
+          <p class="muted">Ritmo pensado para cerca de 1 hora por dia. Se você já trabalha com o assunto, junte semanas; se está começando do zero, estique.</p>
+          <div class="table-wrap"><table class="tbl plano"><thead><tr><th>Semana</th><th>O que estudar</th><th>Como praticar</th></tr></thead><tbody><tr><th>Semana 1<small>Arquitetura</small></th><td>Divisão do objetivo em agentes e ferramentas, limites, autonomia, protocolos, memória, identidade por agente, Zero Trust e participação humana.</td><td>Desenhe um sistema com três agentes e escreva o papel, as ferramentas e os limites de cada um.</td></tr><tr><th>Semana 2<small>Prompts, memória e conhecimento</small></th><td>Técnicas de prompt, contexto, memória de curto e longo prazo, RAG para vários agentes e ajuste fino.</td><td>Decida o que cada agente precisa lembrar e quando essa informação deve ser apagada.</td></tr><tr><th>Semana 3<small>Ferramentas e orquestração</small></th><td>Servidores e clientes MCP, chamada de funções, tratamento de erros, padrões em sequência, em paralelo e com orquestrador, cache e escala. É a área de maior peso.</td><td>Compare o mesmo problema em dois padrões: em sequência e com um agente orquestrador.</td></tr><tr><th>Semana 4<small>Avaliação e monitoramento</small></th><td>Testes, rastreamento entre agentes, desvio de comportamento, qualidade, custo e correção de falhas.</td><td>Crie cinco testes, incluindo um em que uma ferramenta falha, e defina o comportamento esperado.</td></tr><tr><th>Semana 5<small>Segurança, implantação e simulados</small></th><td>Identidade, proteção contra ataques, governança, conformidade, CI/CD e publicação.</td><td>Liste três formas de um agente receber instruções maliciosas e a defesa para cada uma.</td></tr></tbody></table></div>
+        </section>
+        <section id="confunde" class="block reveal">
+          <h2>O que mais confunde na prova AI-500</h2>
+          <div class="confs"><div class="conf"><b>Orquestrador x par a par</b><p>No orquestrador, um agente coordena os outros. No par a par, os agentes conversam sem um chefe central.</p></div><div class="conf"><b>Memória curta x longa</b><p>A curta guarda o contexto da conversa atual. A longa guarda o que deve continuar disponível depois.</p></div><div class="conf"><b>Cache de prompt x semântico</b><p>O de prompt reaproveita partes iguais do pedido. O semântico reaproveita respostas de pedidos com sentido parecido.</p></div><div class="conf"><b>Humano no circuito x autonomia total</b><p>No primeiro, uma pessoa aprova ou corrige ações. Na autonomia total, o sistema segue sem essa etapa.</p></div><div class="conf"><b>Em sequência x em paralelo</b><p>Em sequência, um agente depende do anterior. Em paralelo, tarefas independentes rodam juntas.</p></div></div>
+          <p class="dica-prova"><b>Dica para o dia da prova:</b> Quanto maior o impacto da ação do agente, maior deve ser o controle: permissão menor, registro e aprovação humana.</p>
+        </section>
+        <section id="vale" class="block reveal">
+          <h2>A AI-500 vale a pena?</h2>
+          <p>Vale a pena para profissionais experientes que projetam sistemas com vários agentes. É uma prova Expert e exige a certificação da <a href="/certificacoes/ai-103/">AI-103</a>. Se você ainda está criando o primeiro agente, faça a <a href="/certificacoes/ai-103/">AI-103</a> antes.</p>
+        </section>
+        <section id="compara" class="block reveal">
+          <h2><a href="/certificacoes/ai-103/">AI-103</a> ou AI-500: qual vem antes?</h2>
+          <p>A <a href="/certificacoes/ai-103/">AI-103</a> vem antes: a certificação dela é pré-requisito da AI-500.</p><p>A <a href="/certificacoes/ai-103/">AI-103</a> cobre a construção de apps e agentes no Foundry, além de visão, texto e extração.</p><p>A AI-500 aprofunda sistemas com vários agentes: arquitetura, memória, orquestração, avaliação e segurança em produção.</p>
+        </section>
         <section id="rota" class="block reveal">
           <h2>Onde ela se encaixa</h2>
           <div class="path graph" data-graph data-edges="AI-103>AI-500">
