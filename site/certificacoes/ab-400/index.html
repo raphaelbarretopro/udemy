@@ -65,7 +65,7 @@
     </section>
 
     <div class="cert-layout">
-      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
+      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#plano">Plano de estudo</a><a href="#confunde">O que mais confunde</a><a href="#vale">Vale a pena?</a><a href="#compara">AB-400 x AB-410</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
       <article class="cert-body">
         <section id="oque" class="block reveal">
           <h2>O que é a AB-400</h2>
@@ -115,6 +115,24 @@
           </ol>
         </section>
 
+        <section id="plano" class="block reveal">
+          <h2>Plano de estudo da AB-400 em 4 semanas</h2>
+          <p class="muted">Ritmo pensado para cerca de 1 hora por dia. Se você já trabalha com o assunto, junte semanas; se está começando do zero, estique.</p>
+          <div class="table-wrap"><table class="tbl plano"><thead><tr><th>Semana</th><th>O que estudar</th><th>Como praticar</th></tr></thead><tbody><tr><th>Semana 1<small>Arquitetura e ALM</small></th><td>Autenticação, segurança, tipos de tabela, onde colocar a lógica, soluções, camadas, variáveis de ambiente, pipelines e CI/CD.</td><td>Para três requisitos, decida entre regra de negócio, fluxo, script e plug-in. Explique cada escolha.</td></tr><tr><th>Semana 2<small>Experiência do usuário</small></th><td>Scripts de cliente, API do cliente, comandos, componentes PCF, apps em código, conexões, segurança e desempenho.</td><td>Crie um componente PCF simples e use-o em um app de teste.</td></tr><tr><th>Semana 3<small>Extensão da plataforma</small></th><td>Plug-ins, imagens, APIs personalizadas, Web API, serviço da organização, limites, conectores, servidores MCP e agentes. É a área de maior peso.</td><td>Escreva um plug-in que valide um registro e teste em duas etapas do processamento.</td></tr><tr><th>Semana 4<small>Integrações e simulados</small></th><td>Eventos, Azure, Service Bus, Functions, webhooks, sincronização e monitoramento.</td><td>Envie um evento do Dataverse para uma Function. Depois, faça simulados.</td></tr></tbody></table></div>
+        </section>
+        <section id="confunde" class="block reveal">
+          <h2>O que mais confunde na prova AB-400</h2>
+          <div class="confs"><div class="conf"><b>Plug-in x script de cliente</b><p>O plug-in roda no servidor. O script roda na tela da pessoa.</p></div><div class="conf"><b>PCF x recurso da web</b><p>O PCF é um componente reutilizável feito para a plataforma. O recurso da web é um arquivo usado pelos formulários e páginas.</p></div><div class="conf"><b>Tabela virtual x elástica</b><p>A virtual mostra dados que ficam fora do Dataverse. A elástica guarda grandes volumes no Dataverse.</p></div><div class="conf"><b>API personalizada x conector personalizado</b><p>A API cria uma operação no Dataverse. O conector permite que apps e fluxos usem um serviço.</p></div><div class="conf"><b>Imagem anterior x posterior</b><p>A anterior mostra os dados antes da mudança. A posterior mostra os dados depois.</p></div></div>
+          <p class="dica-prova"><b>Dica para o dia da prova:</b> Veja onde a regra precisa valer. Se deve valer sempre, mesmo fora da tela, pense no servidor.</p>
+        </section>
+        <section id="vale" class="block reveal">
+          <h2>A AB-400 vale a pena?</h2>
+          <p>Vale a pena para programadores que estendem o Power Platform e o Dataverse. É bom conhecer C#, JavaScript e APIs. Quem cria soluções com pouco código aproveita mais a <a href="/certificacoes/ab-410/">AB-410</a>.</p>
+        </section>
+        <section id="compara" class="block reveal">
+          <h2>AB-400 ou <a href="/certificacoes/ab-410/">AB-410</a>: qual a diferença?</h2>
+          <p>A AB-400 cobra programação: plug-ins, scripts, componentes, APIs e integrações.</p><p>A <a href="/certificacoes/ab-410/">AB-410</a> cobra construção com pouco código: apps, dados, fluxos e prompts.</p><p>Fazer a <a href="/certificacoes/ab-410/">AB-410</a> antes ajuda a entender o que já vem pronto. Assim, você só programa quando é preciso.</p>
+        </section>
         <section id="rota" class="block reveal">
           <h2>Onde ela se encaixa</h2>
           <div class="path graph" data-graph data-edges="AB-410>AB-400;PL-900>AB-400;AB-400>AB-100">

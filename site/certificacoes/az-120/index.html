@@ -65,7 +65,7 @@
     </section>
 
     <div class="cert-layout">
-      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
+      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#plano">Plano de estudo</a><a href="#confunde">O que mais confunde</a><a href="#vale">Vale a pena?</a><a href="#compara">AZ-120 x AZ-305</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
       <article class="cert-body">
         <section id="oque" class="block reveal">
           <h2>O que é a AZ-120</h2>
@@ -115,6 +115,24 @@
           </ol>
         </section>
 
+        <section id="plano" class="block reveal">
+          <h2>Plano de estudo da AZ-120 em 4 semanas</h2>
+          <p class="muted">Ritmo pensado para cerca de 1 hora por dia. Se você já trabalha com o assunto, junte semanas; se está começando do zero, estique.</p>
+          <div class="table-wrap"><table class="tbl plano"><thead><tr><th>Semana</th><th>O que estudar</th><th>Como praticar</th></tr></thead><tbody><tr><th>Semana 1<small>Planejar a migração do SAP</small></th><td>Tamanho das máquinas, cenários aceitos, cotas, licenças, custos, estratégias de migração, zonas de destino (landing zones) e integração com o RISE with SAP.</td><td>Escolha um sistema SAP imaginário e liste os requisitos de computação, disco, rede e licença.</td></tr><tr><th>Semana 2<small>Infraestrutura</small></th><td>Máquinas certificadas para SAP, rede acelerada, grupos de posicionamento por proximidade, ExpressRoute, DNS, discos, Azure NetApp Files e automação da implantação.</td><td>Desenhe uma arquitetura com servidor de aplicação e banco HANA e explique a escolha de cada disco.</td></tr><tr><th>Semana 3<small>Alta disponibilidade e recuperação</small></th><td>Zonas, balanceamento, cluster para HANA e SCS, Pacemaker, STONITH, backup, snapshots e Azure Site Recovery.</td><td>Para uma falha de máquina, de zona e de região, escreva o que continua funcionando no seu desenho.</td></tr><tr><th>Semana 4<small>Manutenção e simulados</small></th><td>Azure Advisor, desempenho de rede, custos, reservas, armazenamento, arquivamento, atualizações e monitoramento.</td><td>Encontre três formas de reduzir custo no seu desenho sem perder disponibilidade. Depois, faça simulados.</td></tr></tbody></table></div>
+        </section>
+        <section id="confunde" class="block reveal">
+          <h2>O que mais confunde na prova AZ-120</h2>
+          <div class="confs"><div class="conf"><b>Alta disponibilidade x recuperação de desastres</b><p>A alta disponibilidade trata de falhas próximas, como uma máquina ou zona. A recuperação de desastres trata da perda de uma região.</p></div><div class="conf"><b>Zona de disponibilidade x grupo de proximidade</b><p>A zona separa recursos para resistir a falhas. O grupo de proximidade aproxima recursos para reduzir a demora da rede.</p></div><div class="conf"><b>Pacemaker x STONITH</b><p>O Pacemaker coordena o cluster. O STONITH isola a máquina com problema para evitar danos aos dados.</p></div><div class="conf"><b>Lift and shift x migração para HANA</b><p>O lift and shift muda o lugar e quase nada do sistema. A migração para HANA também troca o banco de dados.</p></div><div class="conf"><b>Backup x snapshot</b><p>O backup é uma cópia para recuperação, com regras de retenção. O snapshot guarda o estado do disco em um momento.</p></div></div>
+          <p class="dica-prova"><b>Dica para o dia da prova:</b> Antes de responder, marque o banco, o sistema operacional e o tempo máximo de parada. Eles limitam as opções.</p>
+        </section>
+        <section id="vale" class="block reveal">
+          <h2>A AZ-120 vale a pena?</h2>
+          <p>Vale a pena para quem já trabalha com SAP e vai levar ou manter esses sistemas no Azure. É uma prova bem específica: sem experiência com SAP, o retorno é pequeno. Se falta base de Azure, faça a <a href="/certificacoes/az-104/">AZ-104</a> antes.</p>
+        </section>
+        <section id="compara" class="block reveal">
+          <h2>AZ-120 ou <a href="/certificacoes/az-305/">AZ-305</a>: qual escolher?</h2>
+          <p>A AZ-120 trata só de SAP no Azure: migração, infraestrutura, disponibilidade e manutenção.</p><p>A <a href="/certificacoes/az-305/">AZ-305</a> trata de arquitetura geral: identidade, dados, continuidade e infraestrutura para vários tipos de sistema.</p><p>Trabalha com SAP todo dia? Vá de AZ-120. Quer atuar como arquiteto de soluções variadas? Vá de <a href="/certificacoes/az-305/">AZ-305</a>.</p>
+        </section>
         <section id="rota" class="block reveal">
           <h2>Onde ela se encaixa</h2>
           <div class="path graph" data-graph data-edges="AZ-104>AZ-120;AZ-120>AZ-305">

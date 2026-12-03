@@ -26,6 +26,10 @@ from conteudo_extra2 import EXTRA2
 from conteudo_extra3 import EXTRA3
 EXTRA.update(EXTRA2)
 EXTRA.update(EXTRA3)
+from conteudo_extra4 import EXTRA4
+from conteudo_extra5 import EXTRA5
+EXTRA.update(EXTRA4)
+EXTRA.update(EXTRA5)
 from simulados_gratis import SIMULADOS_GRATIS
 
 BASE = json.load(open(os.path.join(RAIZ, "ferramentas", "base_learn.json"), encoding="utf-8"))
