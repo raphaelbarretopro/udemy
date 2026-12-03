@@ -20,7 +20,7 @@
 .kinetic .kw{display:inline-block;transform:translateY(.3em) rotateX(-30deg);
   transition:transform .7s var(--ease);transition-delay:calc(var(--i) * 45ms)}
 .kinetic.go .kw{opacity:1;transform:none;filter:none}
-.kinetic .grad{background:none;animation:none}
+.kinetic.go .grad{background:none;animation:none}
 .kinetic .grad .kw{background:linear-gradient(100deg,var(--ms) 0%,#a78bfa 50%,var(--aws) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* Botão do guia (destaque) */

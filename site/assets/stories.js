@@ -23,7 +23,7 @@
     el.classList.add("has-stories");
     el.setAttribute("role", "button"); el.tabIndex = 0;
     el.setAttribute("aria-label", `Ver stories de ${S.nome}`);
-    if (el.id === "avatar") { const tag = document.createElement("span"); tag.className = "story-tag"; tag.textContent = "Story"; el.appendChild(tag); }
+    if (el.id === "avatar" && !el.querySelector(".story-tag")) { const tag = document.createElement("span"); tag.className = "story-tag"; tag.textContent = "Story"; el.appendChild(tag); }
     el.addEventListener("click", () => abrir());
     el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrir(); } });
   });

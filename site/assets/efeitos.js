@@ -8,6 +8,16 @@
   let _certs;
   RB.loadCerts = () => _certs || (_certs = fetch("/assets/certificacoes.json").then(r => r.json()));
 
+  /* ---------- Primeira interação (toque, rolagem ou tecla) ---------- */
+  const fila = []; let vivo = false;
+  RB.aoInteragir = (f) => { if (vivo) f(); else fila.push(f); };
+  const acorda = () => {
+    if (vivo) return; vivo = true;
+    document.documentElement.classList.add("vivo");
+    fila.splice(0).forEach(f => f());
+  };
+  ["pointerdown", "touchstart", "keydown", "scroll"].forEach(ev => addEventListener(ev, acorda, { once: true, passive: true }));
+
   /* ---------- 1. Enxame de agentes (canvas) ---------- */
   const cv = $("#agentes");
   if (cv && !reduced) {
@@ -39,7 +49,7 @@
 
     const MAXV = 1.6, VIEW = 70, SEP = 22, LINK = mobile ? 80 : 110;
     let running = true, last = 0;
-    document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running) requestAnimationFrame(tick); });
+    document.addEventListener("visibilitychange", () => { running = !document.hidden; if (running && last) requestAnimationFrame(tick); });
     function tick(t) {
       if (!running) return;
       if (t - last < (mobile ? 32 : 16)) { requestAnimationFrame(tick); return; }
@@ -87,9 +97,12 @@
       }
       requestAnimationFrame(tick);
     }
-    // Só começa depois que a página carregou, para não atrasar o conteúdo
-    const comeca = () => setTimeout(() => requestAnimationFrame(tick), mobile ? 2500 : 600);
-    if (document.readyState === "complete") comeca(); else addEventListener("load", comeca, { once: true });
+    // Computador: começa depois que a página carregou. Celular: só no primeiro toque ou rolagem.
+    if (mobile) RB.aoInteragir(() => requestAnimationFrame(tick));
+    else {
+      const comeca = () => setTimeout(() => requestAnimationFrame(tick), 600);
+      if (document.readyState === "complete") comeca(); else addEventListener("load", comeca, { once: true });
+    }
   }
 
   /* ---------- Animações fora da tela ficam paradas ---------- */
@@ -120,7 +133,7 @@
 
   /* ---------- 3. Cursor fantasma que "clica" no guia ---------- */
   const gc = $("#ghostCursor"), alvo = $("#ctaGuia");
-  if (gc && alvo && !reduced && !sessionStorage.getItem("rb_cursor")) {
+  if (gc && alvo && !mobile && !reduced && !sessionStorage.getItem("rb_cursor")) {
     sessionStorage.setItem("rb_cursor", "1");
     setTimeout(() => {
       const r = alvo.getBoundingClientRect();

@@ -155,7 +155,7 @@
   }
 
   /* ---------------- Sobre ---------------- */
-  if (S.foto) ["#avatar", "#avatar2"].forEach(id => { const el = $(id); if (el) el.innerHTML = `<img src="${esc(S.foto)}" alt="Foto de ${esc(S.nome)}">`; });
+  if (S.foto) ["#avatar", "#avatar2"].forEach(id => { const el = $(id); if (el && !el.querySelector("img")) el.innerHTML = `<img src="${esc(S.foto)}" alt="Foto de ${esc(S.nome)}">`; });
   const up = $("#udemyProfile"); if (up) up.href = S.udemyPerfil;
 
   /* ---------------- Contadores ---------------- */

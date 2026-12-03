@@ -134,3 +134,13 @@
 
 /* No celular não há mouse: sem a dica flutuante, que alargava a página */
 @media (hover:none),(max-width:700px){.ig-b[data-dica]::after{display:none}}
+
+/* Celular: a primeira tela abre pronta; as animações começam no primeiro toque ou rolagem */
+@media (max-width:640px){
+  .hero .reveal,.cert-hero .reveal{transform:none;transition:none}
+  .kinetic .kw{transform:none;transition:none}
+  html:not(.vivo) .has-stories,html:not(.vivo) .has-stories::before{animation:none!important}
+  html:not(.vivo) .topbar *,html:not(.vivo) .topbar *::before,html:not(.vivo) .topbar *::after,
+  html:not(.vivo) .hero *,html:not(.vivo) .hero *::before,html:not(.vivo) .hero *::after,
+  html:not(.vivo) .avatar::before,html:not(.vivo) .cert-hero *,html:not(.vivo) .cert-hero *::before,html:not(.vivo) .cert-hero *::after{animation-play-state:paused!important}
+}

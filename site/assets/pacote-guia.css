@@ -499,7 +499,7 @@ background:linear-gradient(135deg,var(--acc),var(--ms2));color:#fff;font:700 14p
 .kinetic .kw{display:inline-block;transform:translateY(.3em) rotateX(-30deg);
 transition:transform .7s var(--ease);transition-delay:calc(var(--i) * 45ms)}
 .kinetic.go .kw{opacity:1;transform:none;filter:none}
-.kinetic .grad{background:none;animation:none}
+.kinetic.go .grad{background:none;animation:none}
 .kinetic .grad .kw{background:linear-gradient(100deg,var(--ms) 0%,#a78bfa 50%,var(--aws) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .btn-guide{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:linear-gradient(135deg,#16112b,#1b1636);border:0;
 box-shadow:0 10px 34px -10px rgba(255,154,60,.75),inset 0 1px 0 rgba(255,255,255,.12)}
@@ -863,3 +863,11 @@ border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.1);color:#fde68
 .meta-atalho:hover{background:rgba(251,191,36,.2);border-color:#fbbf24}
 @media (max-width:640px){ .meta-atalho{padding:0 10px} .meta-atalho .ma-txt{display:none} }
 @media (hover:none),(max-width:700px){.ig-b[data-dica]::after{display:none}}
+@media (max-width:640px){
+.hero .reveal,.cert-hero .reveal{transform:none;transition:none}
+.kinetic .kw{transform:none;transition:none}
+html:not(.vivo) .has-stories,html:not(.vivo) .has-stories::before{animation:none!important}
+html:not(.vivo) .topbar *,html:not(.vivo) .topbar *::before,html:not(.vivo) .topbar *::after,
+html:not(.vivo) .hero *,html:not(.vivo) .hero *::before,html:not(.vivo) .hero *::after,
+html:not(.vivo) .avatar::before,html:not(.vivo) .cert-hero *,html:not(.vivo) .cert-hero *::before,html:not(.vivo) .cert-hero *::after{animation-play-state:paused!important}
+}
