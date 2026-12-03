@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Simulado AZ-900 grátis em português: 20 questões</title>
-  <meta name="description" content="Faça o simulado AZ-900 grátis e online: 20 questões em português, com a resposta na hora e a explicação de cada alternativa. Sem cadastro.">
+  <meta name="description" content="Faça o simulado AZ-900 grátis e online: 20 questões em português, em 6 formatos: única, múltipla, sim ou não, listas e arrastar. Resposta explicada e sem cadastro.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="author" content="Raphael Barreto">
   <meta name="theme-color" content="#07080f">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Simulado AZ-900 grátis em português: 20 questões">
-  <meta property="og:description" content="Faça o simulado AZ-900 grátis e online: 20 questões em português, com a resposta na hora e a explicação de cada alternativa. Sem cadastro.">
+  <meta property="og:description" content="Faça o simulado AZ-900 grátis e online: 20 questões em português, em 6 formatos: única, múltipla, sim ou não, listas e arrastar. Resposta explicada e sem cadastro.">
   <meta property="og:url" content="https://raphaelbarreto.com.br/simulado-az-900/">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:image" content="https://raphaelbarreto.com.br/assets/og/az-900.jpg">
@@ -924,17 +924,72 @@ html:not(.vivo) .avatar::before,html:not(.vivo) .cert-hero *,html:not(.vivo) .ce
 .sq summary{cursor:pointer;color:var(--ms)}
 .sq details ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
 .sq-res{margin:0 0 28px;padding:clamp(22px,4vw,36px);border-radius:24px;border:1px solid rgba(79,140,255,.5);background:rgba(79,140,255,.08);outline:none}
-.sq-assuntos{margin:16px 0;padding:0;list-style:none;display:grid;gap:8px}
-.sq-assuntos li{display:flex;justify-content:space-between;gap:14px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.05)}
 .um-por-vez .sq:not(.atual){display:none}
 .um-por-vez .sq details{display:none}
 .um-por-vez .sq.respondida details{display:block}
 .sq h2:focus{outline:none}
 .sq-prox{margin:4px 0 14px}
 .sq-prox[hidden],.sq-placar[hidden]{display:none}
-.sq-assuntos b{white-space:nowrap}
-.sq-chamada{margin:0 0 16px}</style>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://raphaelbarreto.com.br/#raphael", "name": "Raphael Barreto", "url": "https://raphaelbarreto.com.br/sobre/", "image": "https://raphaelbarreto.com.br/assets/raphael.webp", "jobTitle": "Microsoft Certified Educator", "description": "Profissional de TI há 21 anos, instrutor no SENAI-RJ (FIRJAN), Microsoft Certified Educator e AWS Academy Educator.", "sameAs": ["https://www.udemy.com/user/raphael-barreto-de-oliveira-2/", "https://www.instagram.com/raphaelbarretopro/", "https://www.linkedin.com/in/raphaelbarretopro/", "https://www.youtube.com/@Raphaelbarretopro"]}, {"@type": "WebSite", "@id": "https://raphaelbarreto.com.br/#site", "name": "Raphael Barreto · Simulados Microsoft", "url": "https://raphaelbarreto.com.br/", "inLanguage": "pt-BR", "publisher": {"@id": "https://raphaelbarreto.com.br/#raphael"}}, {"@type": ["WebPage", "LearningResource"], "@id": "https://raphaelbarreto.com.br/simulado-az-900/#simulado", "url": "https://raphaelbarreto.com.br/simulado-az-900/", "name": "Simulado AZ-900 grátis em português: 20 questões", "description": "Faça o simulado AZ-900 grátis e online: 20 questões em português, com a resposta na hora e a explicação de cada alternativa. Sem cadastro.", "inLanguage": "pt-BR", "learningResourceType": "Simulado", "isAccessibleForFree": true, "author": {"@id": "https://raphaelbarreto.com.br/#raphael"}, "isPartOf": {"@id": "https://raphaelbarreto.com.br/#site"}, "dateModified": "2026-12-03"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://raphaelbarreto.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Guia da AZ-900", "item": "https://raphaelbarreto.com.br/certificacoes/az-900/"}, {"@type": "ListItem", "position": 3, "name": "Simulado AZ-900 grátis", "item": "https://raphaelbarreto.com.br/simulado-az-900/"}]}]}</script>
+.sq-chamada{margin:0 0 16px}
+.sq h2{margin-bottom:8px}
+.sq-como{margin:0 0 16px;color:var(--ink2);font-size:15px}
+.sq-como b{display:inline-block;margin-right:6px;padding:2px 10px;border-radius:99px;font-size:13px;color:var(--ink);background:rgba(79,140,255,.2);border:1px solid rgba(79,140,255,.45)}
+.sq-op[aria-pressed=true]:not(.ok):not(.erro){border-color:#4f8cff;background:rgba(79,140,255,.18)}
+.sq-op[aria-pressed=true]:not(.ok):not(.erro) i{background:#4f8cff;color:#07080f}
+.sq-conf{margin:16px 0 0}
+.sq-conf[hidden],.sq-peca[hidden]{display:none}
+.sq-conf:disabled{opacity:.45;cursor:not-allowed}
+.sq-partes{display:grid;gap:10px}
+.sq-parte{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:0;padding:12px 14px;min-width:0;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.04)}
+.sq-parte>span{flex:1}
+fieldset.sq-parte legend{float:left;flex:1;padding:0}
+.sq-sn{display:flex;gap:8px;flex:none}
+.sq-sn label{position:relative;cursor:pointer}
+.sq-sn input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sq-sn span{display:block;min-width:58px;padding:10px 12px;text-align:center;font-weight:600;border-radius:10px;border:1px solid rgba(255,255,255,.2)}
+.sq-sn input:checked+span{background:#4f8cff;border-color:#4f8cff;color:#07080f}
+.sq-sn input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.sq-sel{flex:none;width:280px;max-width:100%;padding:11px 12px;font:inherit;font-size:16px;color:var(--ink);background:#141830;border:1px solid rgba(255,255,255,.28);border-radius:10px}
+.sq-sel:disabled{opacity:1}
+.sq-sel option{background:#141830;color:#fff}
+.sq-frase{display:block;font-size:17px;line-height:2.4}
+.sq-frase .sq-sel{display:inline-block;width:auto;margin:0 4px;line-height:1.3}
+.sq-pecas{display:flex;flex-wrap:wrap;gap:10px;min-height:70px;margin:0 0 14px;padding:12px;border:1px dashed rgba(255,255,255,.25);border-radius:14px}
+.sq-peca,.sq-vaga.cheia,.sq-fantasma{padding:10px 14px;font:600 15px/1.3 var(--body,inherit);color:var(--ink);background:rgba(79,140,255,.22);border:1px solid #4f8cff;border-radius:10px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.sq-peca[aria-pressed=true]{background:#4f8cff;color:#07080f}
+.sq-vaga{flex:none;width:280px;max-width:100%;min-height:46px;padding:10px 14px;font:inherit;font-size:15px;color:var(--ink3);background:transparent;border:1px dashed rgba(255,255,255,.4);border-radius:10px;cursor:pointer}
+.sq-vaga.sobre{border-color:#fff;background:rgba(79,140,255,.3)}
+.saindo{opacity:.35}
+.sq-peca[aria-disabled=true],.sq-vaga[aria-disabled=true]{cursor:default;touch-action:auto}
+.sq-fantasma{position:fixed;left:0;top:0;z-index:999;max-width:280px;pointer-events:none;background:#23407e;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.sq-parte.ok{border-color:#34d399;background:rgba(52,211,153,.13)}
+.sq-parte.erro{border-color:#ff5f6d;background:rgba(255,95,109,.12)}
+.sq-parte.ok::after{content:"✓";color:#34d399;font-weight:700}
+.sq-parte.erro::after{content:"✗";color:#ff5f6d;font-weight:700}
+.sq-res h3{margin:18px 0 0;font-size:17px}
+@media(max-width:640px){
+.sq-parte:not(.sq-frase){flex-direction:column;align-items:stretch;gap:10px}
+.sq-sel,.sq-vaga{width:100%}
+.sq-frase{line-height:1.5}
+.sq-frase .sq-sel{display:block;width:100%;margin:10px 0 0}
+.sq-parte{position:relative}
+.sq-parte.ok,.sq-parte.erro{padding-right:40px}
+.sq-parte.ok::after,.sq-parte.erro::after{position:absolute;top:12px;right:14px}
+fieldset.sq-parte legend{float:none;width:100%;display:contents}
+.sq-sn label{flex:1}
+}
+.sq-udemy{margin:18px 0;padding:18px;border-radius:16px;border:1px solid rgba(124,92,255,.6);background:rgba(124,92,255,.14)}
+.sq-udemy h3{margin:0 0 6px}
+.sq-udemy p{margin:0 0 14px}
+.sq-nota{display:flex;gap:16px;align-items:center;margin:14px 0 6px}
+.sq-nota b{flex:none;font:700 clamp(40px,8vw,56px)/1 var(--display)}
+.sq-areas{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:18px}
+.sq-areas p{display:flex;justify-content:space-between;gap:14px;margin:0 0 6px}
+.sq-areas small{color:var(--ink3);font-size:13px}
+.sq-barra{height:18px;margin-bottom:4px;border-radius:4px;overflow:hidden;background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.35) calc(50% - 1px),rgba(255,255,255,.35) calc(50% + 1px),transparent calc(50% + 1px)),rgba(255,255,255,.12)}
+.sq-barra i{display:block;height:100%;background:#4f8cff}
+.sq-escala{display:flex;justify-content:space-between;margin:10px 0 0;color:var(--ink3);font-size:13px}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://raphaelbarreto.com.br/#raphael", "name": "Raphael Barreto", "url": "https://raphaelbarreto.com.br/sobre/", "image": "https://raphaelbarreto.com.br/assets/raphael.webp", "jobTitle": "Microsoft Certified Educator", "description": "Profissional de TI há 21 anos, instrutor no SENAI-RJ (FIRJAN), Microsoft Certified Educator e AWS Academy Educator.", "sameAs": ["https://www.udemy.com/user/raphael-barreto-de-oliveira-2/", "https://www.instagram.com/raphaelbarretopro/", "https://www.linkedin.com/in/raphaelbarretopro/", "https://www.youtube.com/@Raphaelbarretopro"]}, {"@type": "WebSite", "@id": "https://raphaelbarreto.com.br/#site", "name": "Raphael Barreto · Simulados Microsoft", "url": "https://raphaelbarreto.com.br/", "inLanguage": "pt-BR", "publisher": {"@id": "https://raphaelbarreto.com.br/#raphael"}}, {"@type": ["WebPage", "LearningResource"], "@id": "https://raphaelbarreto.com.br/simulado-az-900/#simulado", "url": "https://raphaelbarreto.com.br/simulado-az-900/", "name": "Simulado AZ-900 grátis em português: 20 questões", "description": "Faça o simulado AZ-900 grátis e online: 20 questões em português, em 6 formatos: única, múltipla, sim ou não, listas e arrastar. Resposta explicada e sem cadastro.", "inLanguage": "pt-BR", "learningResourceType": "Simulado", "isAccessibleForFree": true, "author": {"@id": "https://raphaelbarreto.com.br/#raphael"}, "isPartOf": {"@id": "https://raphaelbarreto.com.br/#site"}, "dateModified": "2026-12-03"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://raphaelbarreto.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Guia da AZ-900", "item": "https://raphaelbarreto.com.br/certificacoes/az-900/"}, {"@type": "ListItem", "position": 3, "name": "Simulado AZ-900 grátis", "item": "https://raphaelbarreto.com.br/simulado-az-900/"}]}]}</script>
 </head>
 <body>
   <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid"></div><canvas id="agentes"></canvas><div class="spot"></div></div>
@@ -954,153 +1009,178 @@ html:not(.vivo) .avatar::before,html:not(.vivo) .cert-hero *,html:not(.vivo) .ce
     <section class="hero hero-guide">
       <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span>/</span><a href="/certificacoes/az-900/">AZ-900</a><span>/</span><b>Simulado grátis</b></nav>
       <h1>Simulado AZ-900 <span class="grad">grátis</span></h1>
-      <p class="lead">20 questões em português sobre Fundamentos do Azure. Toque na resposta e veja a explicação na hora. Sem cadastro.</p>
+      <p class="lead">20 questões em português sobre Fundamentos do Azure. São 6 formatos de questão, como arrastar e soltar, e a explicação aparece na hora. Sem cadastro.</p>
       <div class="cta-row"><a class="btn btn-primary" href="#q1">Começar →</a><a class="btn btn-ghost" href="/certificacoes/az-900/">Ler o guia da AZ-900</a></div>
     </section>
     <div class="sq-wrap">
       <div class="sq-placar"><p><span>Respondidas: <b><span id="sqFeitas">0</span> de 20</b></span><span>Acertos: <b id="sqCertas">0</b></span></p><div class="sq-trilho" aria-hidden="true"><i id="sqBarra"></i></div></div>
       
-      <article class="sq" id="q1" data-certa="0" data-assunto="Conceitos de nuvem">
+      <article class="sq" id="q1" data-tipo="unica" data-area="0" data-nome="Descrever conceitos de nuvem" data-peso="25–30%" data-certa="0" data-assunto="Conceitos de nuvem">
         <small>Questão 1 de 20 · Conceitos de nuvem</small>
         <h2>Uma loja virtual recebe dez vezes mais visitas em novembro. Ela quer que os servidores aumentem nessa época e diminuam sozinhos depois. Qual característica da nuvem atende a isso?</h2>
+        <p class="sq-como"><b>Resposta única</b> Escolha uma alternativa.</p>
         <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Elasticidade</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Governança</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Latência</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Residência de dados</span></button></li></ul>
         <p class="sq-aviso" role="status"></p>
         <details><summary>Ver resposta e explicação</summary><p><b>Resposta: A.</b> Elasticidade é aumentar e diminuir recursos conforme a demanda muda.</p><ul><li><b>A.</b> Certa: acompanha a subida e a queda do uso.</li><li><b>B.</b> Governança define regras e controles.</li><li><b>C.</b> Latência é o tempo de resposta da rede.</li><li><b>D.</b> Residência de dados trata do lugar onde eles ficam guardados.</li></ul></details>
       </article>
-      <article class="sq" id="q2" data-certa="1" data-assunto="Conceitos de nuvem">
+      <article class="sq" id="q2" data-tipo="simnao" data-area="0" data-nome="Descrever conceitos de nuvem" data-peso="25–30%" data-certa="0,0,1" data-assunto="Conceitos de nuvem">
         <small>Questão 2 de 20 · Conceitos de nuvem</small>
-        <h2>Uma escola compra servidores próprios e paga tudo no início do projeto. Que tipo de gasto é esse?</h2>
-        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Despesa operacional (OpEx)</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Despesa de capital (CapEx)</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Pagamento conforme o uso</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Custo de saída de dados</span></button></li></ul>
+        <h2>Avalie as frases sobre os gastos de uma empresa com tecnologia.</h2>
+        <p class="sq-como"><b>Sim ou não</b> Marque Sim ou Não em cada frase.</p>
+        <div class="sq-partes"><fieldset class="sq-parte"><legend>Comprar servidores próprios e pagar no início é uma despesa de capital (CapEx).</legend><div class="sq-sn"><label><input type="radio" name="q2p0" value="0"><span>Sim</span></label><label><input type="radio" name="q2p0" value="1"><span>Não</span></label></div></fieldset><fieldset class="sq-parte"><legend>Pagar só pelas horas em que uma máquina virtual ficou ligada é uma despesa operacional (OpEx).</legend><div class="sq-sn"><label><input type="radio" name="q2p1" value="0"><span>Sim</span></label><label><input type="radio" name="q2p1" value="1"><span>Não</span></label></div></fieldset><fieldset class="sq-parte"><legend>No pagamento conforme o uso, a empresa precisa comprar os equipamentos antes de começar.</legend><div class="sq-sn"><label><input type="radio" name="q2p2" value="0"><span>Sim</span></label><label><input type="radio" name="q2p2" value="1"><span>Não</span></label></div></fieldset></div>
         <p class="sq-aviso" role="status"></p>
-        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: B.</b> Comprar equipamento com pagamento antecipado é despesa de capital (CapEx).</p><ul><li><b>A.</b> OpEx é pagar pelo serviço enquanto ele é usado.</li><li><b>B.</b> Certa: é um investimento inicial em bens.</li><li><b>C.</b> Pagar conforme o uso é um modelo de OpEx.</li><li><b>D.</b> Custo de saída é cobrado quando dados deixam a nuvem.</li></ul></details>
+        <details><summary>Ver resposta e explicação</summary><ul><li><b>Sim:</b> Comprar servidores próprios e pagar no início é uma despesa de capital (CapEx). É um investimento feito antes do uso, em bens da empresa.</li><li><b>Sim:</b> Pagar só pelas horas em que uma máquina virtual ficou ligada é uma despesa operacional (OpEx). O pagamento acompanha o uso do serviço.</li><li><b>Não:</b> No pagamento conforme o uso, a empresa precisa comprar os equipamentos antes de começar. Os equipamentos são do provedor. A empresa paga pelo que usa.</li></ul></details>
       </article>
-      <article class="sq" id="q3" data-certa="2" data-assunto="Conceitos de nuvem">
+      <article class="sq" id="q3" data-tipo="arrastar" data-area="0" data-nome="Descrever conceitos de nuvem" data-peso="25–30%" data-certa="1,3,0" data-assunto="Conceitos de nuvem">
         <small>Questão 3 de 20 · Conceitos de nuvem</small>
-        <h2>Uma equipe quer publicar um site sem cuidar do sistema operacional nem das atualizações do servidor, mas quer controlar o próprio código. Qual modelo é o mais indicado?</h2>
-        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>IaaS</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>SaaS</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>PaaS</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Nuvem privada</span></button></li></ul>
+        <h2>Uma empresa vai usar três serviços. Ligue cada situação ao modelo de nuvem.</h2>
+        <p class="sq-como"><b>Arrastar e soltar</b> Arraste cada peça para o lugar certo. Ou toque na peça e depois no lugar. Pode sobrar uma peça.</p>
+        <div class="sq-pecas" role="group" aria-label="Peças"><button type="button" class="sq-peca" data-i="0" aria-pressed="false">IaaS</button><button type="button" class="sq-peca" data-i="1" aria-pressed="false">SaaS</button><button type="button" class="sq-peca" data-i="2" aria-pressed="false">Nuvem privada</button><button type="button" class="sq-peca" data-i="3" aria-pressed="false">PaaS</button></div><div class="sq-partes"><div class="sq-parte sq-alvo"><span>Usar um e-mail pronto pelo navegador</span><button type="button" class="sq-vaga" data-nome="Usar um e-mail pronto pelo navegador">Solte aqui</button></div><div class="sq-parte sq-alvo"><span>Publicar o próprio código sem cuidar do sistema operacional</span><button type="button" class="sq-vaga" data-nome="Publicar o próprio código sem cuidar do sistema operacional">Solte aqui</button></div><div class="sq-parte sq-alvo"><span>Controlar o sistema operacional de uma máquina virtual</span><button type="button" class="sq-vaga" data-nome="Controlar o sistema operacional de uma máquina virtual">Solte aqui</button></div></div>
         <p class="sq-aviso" role="status"></p>
-        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: C.</b> No PaaS, o provedor cuida da plataforma e o cliente cuida do código e dos dados.</p><ul><li><b>A.</b> No IaaS, o cliente ainda cuida do sistema operacional.</li><li><b>B.</b> No SaaS, o cliente usa um programa pronto, sem publicar o próprio código.</li><li><b>C.</b> Certa: o provedor mantém a plataforma.</li><li><b>D.</b> Nuvem privada é um modelo de implantação, não de serviço.</li></ul></details>
+        <details><summary>Ver resposta e explicação</summary><ul><li>Usar um e-mail pronto pelo navegador: <b>SaaS</b>, pois o programa já vem pronto para usar.</li><li>Publicar o próprio código sem cuidar do sistema operacional: <b>PaaS</b>, pois o provedor cuida da plataforma.</li><li>Controlar o sistema operacional de uma máquina virtual: <b>IaaS</b>, pois o cliente cuida do sistema operacional.</li></ul></details>
       </article>
-      <article class="sq" id="q4" data-certa="3" data-assunto="Conceitos de nuvem">
+      <article class="sq" id="q4" data-tipo="multipla" data-area="0" data-nome="Descrever conceitos de nuvem" data-peso="25–30%" data-certa="1,3" data-assunto="Conceitos de nuvem">
         <small>Questão 4 de 20 · Conceitos de nuvem</small>
-        <h2>Uma empresa usa um e-mail pronto, contratado como SaaS. O que continua sendo responsabilidade dela?</h2>
-        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Trocar discos do datacenter</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Atualizar o sistema operacional dos servidores</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Cuidar da rede física</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Proteger as contas e os dados dos usuários</span></button></li></ul>
+        <h2>Uma empresa contratou um programa pronto, como SaaS. Quais duas tarefas continuam sendo dela?</h2>
+        <p class="sq-como"><b>Múltipla escolha</b> Escolha duas alternativas.</p>
+        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0" aria-pressed="false"><i>A</i><span>Trocar os discos do datacenter</span></button></li><li><button type="button" class="sq-op" data-i="1" aria-pressed="false"><i>B</i><span>Proteger as contas dos usuários</span></button></li><li><button type="button" class="sq-op" data-i="2" aria-pressed="false"><i>C</i><span>Atualizar o sistema operacional dos servidores</span></button></li><li><button type="button" class="sq-op" data-i="3" aria-pressed="false"><i>D</i><span>Cuidar dos próprios dados</span></button></li></ul>
         <p class="sq-aviso" role="status"></p>
-        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: D.</b> Em qualquer modelo, o cliente cuida dos seus dados, das contas e dos acessos.</p><ul><li><b>A.</b> O equipamento físico é do provedor.</li><li><b>B.</b> No SaaS, o provedor mantém o sistema operacional.</li><li><b>C.</b> A rede física é do provedor.</li><li><b>D.</b> Certa: dados e contas são sempre do cliente.</li></ul></details>
+        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: B e D.</b> Em qualquer modelo de nuvem, o cliente cuida dos seus dados, das contas e dos acessos.</p><ul><li><b>A.</b> O equipamento físico é do provedor.</li><li><b>B.</b> As contas e os acessos são sempre do cliente.</li><li><b>C.</b> No SaaS, isso é do provedor.</li><li><b>D.</b> Os dados são sempre do cliente.</li></ul></details>
       </article>
-      <article class="sq" id="q5" data-certa="1" data-assunto="Conceitos de nuvem">
+      <article class="sq" id="q5" data-tipo="unica" data-area="0" data-nome="Descrever conceitos de nuvem" data-peso="25–30%" data-certa="1" data-assunto="Conceitos de nuvem">
         <small>Questão 5 de 20 · Conceitos de nuvem</small>
         <h2>Um hospital mantém um sistema antigo no próprio prédio e o conecta a serviços do Azure. Qual é o modelo de nuvem?</h2>
+        <p class="sq-como"><b>Resposta única</b> Escolha uma alternativa.</p>
         <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Nuvem pública</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Nuvem híbrida</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Nuvem privada</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Nuvem comunitária</span></button></li></ul>
         <p class="sq-aviso" role="status"></p>
         <details><summary>Ver resposta e explicação</summary><p><b>Resposta: B.</b> A nuvem híbrida une recursos locais (ou nuvem privada) com a nuvem pública.</p><ul><li><b>A.</b> Na pública pura, não haveria ligação com o ambiente local.</li><li><b>B.</b> Certa: combina o ambiente local e o Azure.</li><li><b>C.</b> Na privada, os recursos são de uso exclusivo da organização.</li><li><b>D.</b> Na comunitária, várias organizações dividem o mesmo ambiente.</li></ul></details>
       </article>
-      <article class="sq" id="q6" data-certa="2" data-assunto="Conceitos de nuvem">
+      <article class="sq" id="q6" data-tipo="unica" data-area="0" data-nome="Descrever conceitos de nuvem" data-peso="25–30%" data-certa="2" data-assunto="Conceitos de nuvem">
         <small>Questão 6 de 20 · Conceitos de nuvem</small>
         <h2>Você troca uma máquina virtual de 4 GB de memória por outra de 16 GB. O que você fez?</h2>
+        <p class="sq-como"><b>Resposta única</b> Escolha uma alternativa.</p>
         <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Escala horizontal para fora</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Replicação</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Escala vertical para cima</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Balanceamento de carga</span></button></li></ul>
         <p class="sq-aviso" role="status"></p>
         <details><summary>Ver resposta e explicação</summary><p><b>Resposta: C.</b> Escala vertical é dar mais (ou menos) capacidade ao mesmo recurso.</p><ul><li><b>A.</b> Escala horizontal adiciona mais máquinas.</li><li><b>B.</b> Replicação copia dados ou recursos.</li><li><b>C.</b> Certa: a mesma máquina ficou mais forte.</li><li><b>D.</b> Balanceamento divide o trabalho entre recursos.</li></ul></details>
       </article>
-      <article class="sq" id="q7" data-certa="1" data-assunto="Arquitetura e serviços">
+      <article class="sq" id="q7" data-tipo="unica" data-area="1" data-nome="Descrever a arquitetura e os serviços do Azure" data-peso="35–40%" data-certa="1" data-assunto="Arquitetura e serviços">
         <small>Questão 7 de 20 · Arquitetura e serviços</small>
         <h2>Um sistema precisa continuar no ar mesmo se um datacenter inteiro parar, sem sair da mesma região. O que usar?</h2>
+        <p class="sq-como"><b>Resposta única</b> Escolha uma alternativa.</p>
         <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Grupos de recursos</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Zonas de disponibilidade</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Grupos de gerenciamento</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Marcas (tags)</span></button></li></ul>
         <p class="sq-aviso" role="status"></p>
         <details><summary>Ver resposta e explicação</summary><p><b>Resposta: B.</b> Zonas de disponibilidade são locais fisicamente separados dentro da mesma região.</p><ul><li><b>A.</b> Grupos de recursos organizam recursos.</li><li><b>B.</b> Certa: cada zona tem energia, refrigeração e rede próprias.</li><li><b>C.</b> Grupos de gerenciamento organizam assinaturas.</li><li><b>D.</b> Marcas identificam recursos.</li></ul></details>
       </article>
-      <article class="sq" id="q8" data-certa="2" data-assunto="Arquitetura e serviços">
+      <article class="sq" id="q8" data-tipo="arrastar" data-area="1" data-nome="Descrever a arquitetura e os serviços do Azure" data-peso="35–40%" data-certa="2,1,3,0" data-assunto="Arquitetura e serviços">
         <small>Questão 8 de 20 · Arquitetura e serviços</small>
-        <h2>Qual é a ordem correta, do nível mais alto para o mais baixo?</h2>
-        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Assinatura, grupo de gerenciamento, recurso, grupo de recursos</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Grupo de recursos, assinatura, grupo de gerenciamento, recurso</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Grupo de gerenciamento, assinatura, grupo de recursos, recurso</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Recurso, grupo de recursos, assinatura, grupo de gerenciamento</span></button></li></ul>
+        <h2>Monte a organização do Azure, do nível mais alto para o mais baixo.</h2>
+        <p class="sq-como"><b>Arrastar e soltar</b> Arraste cada peça para o lugar certo. Ou toque na peça e depois no lugar. Pode sobrar uma peça.</p>
+        <div class="sq-pecas" role="group" aria-label="Peças"><button type="button" class="sq-peca" data-i="0" aria-pressed="false">Recurso</button><button type="button" class="sq-peca" data-i="1" aria-pressed="false">Assinatura</button><button type="button" class="sq-peca" data-i="2" aria-pressed="false">Grupo de gerenciamento</button><button type="button" class="sq-peca" data-i="3" aria-pressed="false">Grupo de recursos</button></div><div class="sq-partes"><div class="sq-parte sq-alvo"><span>1º (mais alto)</span><button type="button" class="sq-vaga" data-nome="1º (mais alto)">Solte aqui</button></div><div class="sq-parte sq-alvo"><span>2º</span><button type="button" class="sq-vaga" data-nome="2º">Solte aqui</button></div><div class="sq-parte sq-alvo"><span>3º</span><button type="button" class="sq-vaga" data-nome="3º">Solte aqui</button></div><div class="sq-parte sq-alvo"><span>4º (mais baixo)</span><button type="button" class="sq-vaga" data-nome="4º (mais baixo)">Solte aqui</button></div></div>
         <p class="sq-aviso" role="status"></p>
-        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: C.</b> A hierarquia é: grupo de gerenciamento, assinatura, grupo de recursos e recurso.</p><ul><li><b>A.</b> O grupo de gerenciamento fica acima da assinatura.</li><li><b>B.</b> O grupo de recursos fica dentro da assinatura.</li><li><b>C.</b> Certa: do mais amplo ao mais específico.</li><li><b>D.</b> Essa é a ordem inversa.</li></ul></details>
+        <details><summary>Ver resposta e explicação</summary><ul><li>1º (mais alto): <b>Grupo de gerenciamento</b>, pois ele reúne assinaturas.</li><li>2º: <b>Assinatura</b>, pois ela reúne grupos de recursos.</li><li>3º: <b>Grupo de recursos</b>, pois ele reúne recursos.</li><li>4º (mais baixo): <b>Recurso</b>, pois é o item em si, como uma máquina virtual.</li></ul></details>
       </article>
-      <article class="sq" id="q9" data-certa="0" data-assunto="Arquitetura e serviços">
+      <article class="sq" id="q9" data-tipo="unica" data-area="1" data-nome="Descrever a arquitetura e os serviços do Azure" data-peso="35–40%" data-certa="0" data-assunto="Arquitetura e serviços">
         <small>Questão 9 de 20 · Arquitetura e serviços</small>
         <h2>Um código curto deve rodar só quando um arquivo novo chegar, sem ninguém administrar servidor. Qual serviço usar?</h2>
+        <p class="sq-como"><b>Resposta única</b> Escolha uma alternativa.</p>
         <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Azure Functions</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Máquinas Virtuais do Azure</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Azure Virtual Desktop</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Azure ExpressRoute</span></button></li></ul>
         <p class="sq-aviso" role="status"></p>
         <details><summary>Ver resposta e explicação</summary><p><b>Resposta: A.</b> O Azure Functions executa código em resposta a eventos, sem gerenciar servidores.</p><ul><li><b>A.</b> Certa: é computação sem servidor acionada por eventos.</li><li><b>B.</b> Com máquina virtual, você administra o sistema.</li><li><b>C.</b> O Virtual Desktop entrega área de trabalho remota.</li><li><b>D.</b> O ExpressRoute é uma conexão de rede privada.</li></ul></details>
       </article>
-      <article class="sq" id="q10" data-certa="2" data-assunto="Arquitetura e serviços">
+      <article class="sq" id="q10" data-tipo="listas" data-area="1" data-nome="Descrever a arquitetura e os serviços do Azure" data-peso="35–40%" data-certa="1,0,2" data-assunto="Arquitetura e serviços">
         <small>Questão 10 de 20 · Arquitetura e serviços</small>
-        <h2>Uma empresa precisa ligar o escritório ao Azure por uma conexão privada, que não passe pela internet pública. O que escolher?</h2>
-        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>VPN ponto a site</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Azure DNS</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Azure ExpressRoute</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Azure Bastion</span></button></li></ul>
+        <h2>Escolha o serviço de rede certo para cada necessidade.</h2>
+        <p class="sq-como"><b>Várias listas</b> Escolha uma opção em cada lista.</p>
+        <div class="sq-partes"><div class="sq-parte"><span>Ligar o escritório ao Azure por uma conexão privada, fora da internet pública</span><select class="sq-sel" aria-label="Ligar o escritório ao Azure por uma conexão privada, fora da internet pública"><option value="">Escolha…</option><option value="0">Gateway de VPN</option><option value="1">Azure ExpressRoute</option><option value="2">Azure DNS</option></select></div><div class="sq-parte"><span>Ligar o escritório ao Azure com criptografia, pela internet</span><select class="sq-sel" aria-label="Ligar o escritório ao Azure com criptografia, pela internet"><option value="">Escolha…</option><option value="0">Gateway de VPN</option><option value="1">Azure ExpressRoute</option><option value="2">Azure DNS</option></select></div><div class="sq-parte"><span>Hospedar os registros do domínio da empresa, que ligam nomes a endereços IP</span><select class="sq-sel" aria-label="Hospedar os registros do domínio da empresa, que ligam nomes a endereços IP"><option value="">Escolha…</option><option value="0">Gateway de VPN</option><option value="1">Azure ExpressRoute</option><option value="2">Azure DNS</option></select></div></div>
         <p class="sq-aviso" role="status"></p>
-        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: C.</b> O ExpressRoute cria uma conexão privada com o Azure por meio de um provedor.</p><ul><li><b>A.</b> A VPN usa a internet pública, com criptografia.</li><li><b>B.</b> O DNS traduz nomes em endereços.</li><li><b>C.</b> Certa: a conexão não passa pela internet pública.</li><li><b>D.</b> O Bastion dá acesso seguro às máquinas virtuais.</li></ul></details>
+        <details><summary>Ver resposta e explicação</summary><ul><li>Ligar o escritório ao Azure por uma conexão privada, fora da internet pública: <b>Azure ExpressRoute.</b> O ExpressRoute usa uma conexão privada, feita por um provedor.</li><li>Ligar o escritório ao Azure com criptografia, pela internet: <b>Gateway de VPN.</b> A VPN protege com criptografia o tráfego que passa pela internet.</li><li>Hospedar os registros do domínio da empresa, que ligam nomes a endereços IP: <b>Azure DNS.</b> O Azure DNS hospeda domínios e responde com o endereço de cada nome.</li></ul></details>
       </article>
-      <article class="sq" id="q11" data-certa="3" data-assunto="Arquitetura e serviços">
+      <article class="sq" id="q11" data-tipo="lista" data-area="1" data-nome="Descrever a arquitetura e os serviços do Azure" data-peso="35–40%" data-certa="3" data-assunto="Arquitetura e serviços">
         <small>Questão 11 de 20 · Arquitetura e serviços</small>
-        <h2>Você vai guardar vídeos que quase nunca são abertos e aceita esperar horas para recuperá-los. Qual camada do Armazenamento de Blobs custa menos para guardar?</h2>
-        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Quente (Hot)</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Esporádica (Cool)</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Fria (Cold)</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Arquivo (Archive)</span></button></li></ul>
+        <h2>Você vai guardar vídeos por anos. Eles quase nunca são abertos, e você aceita esperar horas para recuperá-los. Complete a frase.</h2>
+        <p class="sq-como"><b>Lista suspensa</b> Abra a lista e complete a frase.</p>
+        <div class="sq-partes"><p class="sq-parte sq-frase">A camada do Armazenamento de Blobs com o menor custo para guardar esses vídeos é a <select class="sq-sel" aria-label="A camada do Armazenamento de Blobs com o menor custo para guardar esses vídeos é a …."><option value="">Escolha…</option><option value="0">quente (Hot)</option><option value="1">esporádica (Cool)</option><option value="2">fria (Cold)</option><option value="3">de arquivo (Archive)</option></select></p></div>
         <p class="sq-aviso" role="status"></p>
-        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: D.</b> A camada de arquivo tem o menor custo para guardar, mas os dados demoram horas para voltar.</p><ul><li><b>A.</b> A quente é para acesso frequente.</li><li><b>B.</b> A esporádica é para acesso menos frequente e imediato.</li><li><b>C.</b> A fria é para acesso raro, mas ainda imediato.</li><li><b>D.</b> Certa: serve para dados que podem esperar.</li></ul></details>
+        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: de arquivo (Archive).</b> A camada de arquivo tem o menor custo para guardar, mas os dados demoram horas para voltar.</p><ul><li><b>quente (Hot):</b> É para acesso frequente.</li><li><b>esporádica (Cool):</b> É para acesso menos frequente, mas imediato.</li><li><b>fria (Cold):</b> É para acesso raro, mas ainda imediato.</li><li><b>de arquivo (Archive):</b> Certa: serve para dados que podem esperar.</li></ul></details>
       </article>
-      <article class="sq" id="q12" data-certa="0" data-assunto="Arquitetura e serviços">
+      <article class="sq" id="q12" data-tipo="multipla" data-area="1" data-nome="Descrever a arquitetura e os serviços do Azure" data-peso="35–40%" data-certa="1,3" data-assunto="Arquitetura e serviços">
         <small>Questão 12 de 20 · Arquitetura e serviços</small>
-        <h2>Várias máquinas precisam abrir a mesma pasta de rede usando o protocolo SMB. Qual serviço atende?</h2>
-        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Arquivos do Azure (Azure Files)</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Filas do Azure</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Tabelas do Azure</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Azure Cosmos DB</span></button></li></ul>
+        <h2>Seus dados precisam ter cópias em outra região do Azure. Quais duas opções de redundância fazem isso?</h2>
+        <p class="sq-como"><b>Múltipla escolha</b> Escolha duas alternativas.</p>
+        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0" aria-pressed="false"><i>A</i><span>Armazenamento com redundância local (LRS)</span></button></li><li><button type="button" class="sq-op" data-i="1" aria-pressed="false"><i>B</i><span>Armazenamento com redundância geográfica (GRS)</span></button></li><li><button type="button" class="sq-op" data-i="2" aria-pressed="false"><i>C</i><span>Armazenamento com redundância de zona (ZRS)</span></button></li><li><button type="button" class="sq-op" data-i="3" aria-pressed="false"><i>D</i><span>Armazenamento com redundância de zona geográfica (GZRS)</span></button></li></ul>
         <p class="sq-aviso" role="status"></p>
-        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: A.</b> O Arquivos do Azure oferece pastas compartilhadas que podem ser acessadas por SMB.</p><ul><li><b>A.</b> Certa: funciona como uma pasta de rede na nuvem.</li><li><b>B.</b> As filas guardam mensagens entre sistemas.</li><li><b>C.</b> As tabelas guardam dados estruturados simples.</li><li><b>D.</b> O Cosmos DB é um banco de dados NoSQL.</li></ul></details>
+        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: B e D.</b> As opções geográficas, GRS e GZRS, copiam os dados para uma segunda região.</p><ul><li><b>A.</b> As cópias ficam no mesmo datacenter.</li><li><b>B.</b> Copia os dados para uma segunda região.</li><li><b>C.</b> As cópias ficam em zonas da mesma região.</li><li><b>D.</b> Usa zonas na primeira região e copia para uma segunda região.</li></ul></details>
       </article>
-      <article class="sq" id="q13" data-certa="1" data-assunto="Arquitetura e serviços">
+      <article class="sq" id="q13" data-tipo="simnao" data-area="1" data-nome="Descrever a arquitetura e os serviços do Azure" data-peso="35–40%" data-certa="0,1,0" data-assunto="Arquitetura e serviços">
         <small>Questão 13 de 20 · Arquitetura e serviços</small>
-        <h2>Depois de digitar a senha, a pessoa precisa aprovar o acesso no celular. Que recurso é esse?</h2>
-        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Logon único (SSO)</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Autenticação multifator (MFA)</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Controle de acesso por função (RBAC)</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Criptografia em repouso</span></button></li></ul>
+        <h2>Avalie as frases sobre identidade e acesso.</h2>
+        <p class="sq-como"><b>Sim ou não</b> Marque Sim ou Não em cada frase.</p>
+        <div class="sq-partes"><fieldset class="sq-parte"><legend>Pedir a senha e depois uma aprovação no celular é autenticação multifator (MFA).</legend><div class="sq-sn"><label><input type="radio" name="q13p0" value="0"><span>Sim</span></label><label><input type="radio" name="q13p0" value="1"><span>Não</span></label></div></fieldset><fieldset class="sq-parte"><legend>O logon único (SSO) obriga a pessoa a ter uma senha para cada aplicativo.</legend><div class="sq-sn"><label><input type="radio" name="q13p1" value="0"><span>Sim</span></label><label><input type="radio" name="q13p1" value="1"><span>Não</span></label></div></fieldset><fieldset class="sq-parte"><legend>A autorização define o que a pessoa pode fazer depois de entrar.</legend><div class="sq-sn"><label><input type="radio" name="q13p2" value="0"><span>Sim</span></label><label><input type="radio" name="q13p2" value="1"><span>Não</span></label></div></fieldset></div>
         <p class="sq-aviso" role="status"></p>
-        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: B.</b> A autenticação multifator pede mais de uma prova de identidade.</p><ul><li><b>A.</b> O SSO usa um login para vários aplicativos.</li><li><b>B.</b> Certa: une a senha e a aprovação no celular.</li><li><b>C.</b> O RBAC define o que cada pessoa pode fazer.</li><li><b>D.</b> A criptografia em repouso protege dados guardados.</li></ul></details>
+        <details><summary>Ver resposta e explicação</summary><ul><li><b>Sim:</b> Pedir a senha e depois uma aprovação no celular é autenticação multifator (MFA). São duas provas de identidade diferentes.</li><li><b>Não:</b> O logon único (SSO) obriga a pessoa a ter uma senha para cada aplicativo. Com o SSO, um login dá acesso a vários aplicativos.</li><li><b>Sim:</b> A autorização define o que a pessoa pode fazer depois de entrar. A autenticação confirma quem é. A autorização define as permissões.</li></ul></details>
       </article>
-      <article class="sq" id="q14" data-certa="2" data-assunto="Gerenciamento e governança">
+      <article class="sq" id="q14" data-tipo="simnao" data-area="2" data-nome="Descrever o gerenciamento e a governança do Azure" data-peso="30–35%" data-certa="0,0,1" data-assunto="Gerenciamento e governança">
         <small>Questão 14 de 20 · Gerenciamento e governança</small>
-        <h2>Um estagiário deve ver os recursos de um grupo, mas não pode alterar nada. Como dar esse acesso?</h2>
-        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Criar uma marca (tag)</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Aplicar um bloqueio de exclusão</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Dar a função Leitor no grupo de recursos</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Dar a função Proprietário na assinatura</span></button></li></ul>
+        <h2>Avalie as frases sobre o controle de acesso por função (RBAC) do Azure.</h2>
+        <p class="sq-como"><b>Sim ou não</b> Marque Sim ou Não em cada frase.</p>
+        <div class="sq-partes"><fieldset class="sq-parte"><legend>A função Leitor permite ver os recursos, mas não alterar.</legend><div class="sq-sn"><label><input type="radio" name="q14p0" value="0"><span>Sim</span></label><label><input type="radio" name="q14p0" value="1"><span>Não</span></label></div></fieldset><fieldset class="sq-parte"><legend>Uma função dada na assinatura vale também para os grupos de recursos dentro dela.</legend><div class="sq-sn"><label><input type="radio" name="q14p1" value="0"><span>Sim</span></label><label><input type="radio" name="q14p1" value="1"><span>Não</span></label></div></fieldset><fieldset class="sq-parte"><legend>Toda pessoa com a função Colaborador pode dar acesso a outras pessoas.</legend><div class="sq-sn"><label><input type="radio" name="q14p2" value="0"><span>Sim</span></label><label><input type="radio" name="q14p2" value="1"><span>Não</span></label></div></fieldset></div>
         <p class="sq-aviso" role="status"></p>
-        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: C.</b> A função Leitor, do controle de acesso por função (RBAC), permite ver sem alterar.</p><ul><li><b>A.</b> Marcas não dão permissão.</li><li><b>B.</b> O bloqueio impede exclusão, mas não dá acesso.</li><li><b>C.</b> Certa: dá só o acesso necessário.</li><li><b>D.</b> Proprietário teria controle total.</li></ul></details>
+        <details><summary>Ver resposta e explicação</summary><ul><li><b>Sim:</b> A função Leitor permite ver os recursos, mas não alterar. É uma função só de leitura.</li><li><b>Sim:</b> Uma função dada na assinatura vale também para os grupos de recursos dentro dela. As permissões passam dos níveis de cima para os de baixo.</li><li><b>Não:</b> Toda pessoa com a função Colaborador pode dar acesso a outras pessoas. O Colaborador gerencia recursos, mas não dá acesso a outras pessoas.</li></ul></details>
       </article>
-      <article class="sq" id="q15" data-certa="0" data-assunto="Gerenciamento e governança">
+      <article class="sq" id="q15" data-tipo="listas" data-area="2" data-nome="Descrever o gerenciamento e a governança do Azure" data-peso="30–35%" data-certa="0,1" data-assunto="Gerenciamento e governança">
         <small>Questão 15 de 20 · Gerenciamento e governança</small>
-        <h2>A empresa quer impedir que qualquer pessoa crie recursos fora das regiões do Brasil. O que usar?</h2>
-        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Azure Policy</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Azure Advisor</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Calculadora de preços</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Azure Service Health</span></button></li></ul>
+        <h2>Escolha o recurso certo para cada pedido da empresa.</h2>
+        <p class="sq-como"><b>Várias listas</b> Escolha uma opção em cada lista.</p>
+        <div class="sq-partes"><div class="sq-parte"><span>Negar a criação de recursos fora das regiões do Brasil</span><select class="sq-sel" aria-label="Negar a criação de recursos fora das regiões do Brasil"><option value="">Escolha…</option><option value="0">Azure Policy</option><option value="1">Marcas (tags)</option><option value="2">Azure Advisor</option></select></div><div class="sq-parte"><span>Separar os custos por departamento no relatório</span><select class="sq-sel" aria-label="Separar os custos por departamento no relatório"><option value="">Escolha…</option><option value="0">Azure Policy</option><option value="1">Marcas (tags)</option><option value="2">Azure Advisor</option></select></div></div>
         <p class="sq-aviso" role="status"></p>
-        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: A.</b> O Azure Policy cria regras e pode negar recursos que não as seguem.</p><ul><li><b>A.</b> Certa: pode negar regiões não permitidas.</li><li><b>B.</b> O Advisor só recomenda melhorias.</li><li><b>C.</b> A calculadora estima preços.</li><li><b>D.</b> O Service Health informa problemas do Azure.</li></ul></details>
+        <details><summary>Ver resposta e explicação</summary><ul><li>Negar a criação de recursos fora das regiões do Brasil: <b>Azure Policy.</b> O Azure Policy pode negar o que não segue a regra.</li><li>Separar os custos por departamento no relatório: <b>Marcas (tags).</b> Marcas são pares de nome e valor, como Departamento: Vendas.</li></ul></details>
       </article>
-      <article class="sq" id="q16" data-certa="1" data-assunto="Gerenciamento e governança">
+      <article class="sq" id="q16" data-tipo="unica" data-area="2" data-nome="Descrever o gerenciamento e a governança do Azure" data-peso="30–35%" data-certa="1" data-assunto="Gerenciamento e governança">
         <small>Questão 16 de 20 · Gerenciamento e governança</small>
         <h2>Um banco de dados importante não pode ser apagado por engano, mas precisa continuar sendo alterado. O que aplicar nele?</h2>
+        <p class="sq-como"><b>Resposta única</b> Escolha uma alternativa.</p>
         <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Bloqueio somente leitura</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Bloqueio de exclusão</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Uma marca com o nome do dono</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Um alerta de custo</span></button></li></ul>
         <p class="sq-aviso" role="status"></p>
         <details><summary>Ver resposta e explicação</summary><p><b>Resposta: B.</b> O bloqueio de exclusão (Delete) impede apagar o recurso, mas permite alterações.</p><ul><li><b>A.</b> O somente leitura também impede alterações.</li><li><b>B.</b> Certa: protege só contra exclusão.</li><li><b>C.</b> A marca apenas identifica.</li><li><b>D.</b> O alerta avisa sobre gastos.</li></ul></details>
       </article>
-      <article class="sq" id="q17" data-certa="1" data-assunto="Gerenciamento e governança">
+      <article class="sq" id="q17" data-tipo="lista" data-area="2" data-nome="Descrever o gerenciamento e a governança do Azure" data-peso="30–35%" data-certa="1" data-assunto="Gerenciamento e governança">
         <small>Questão 17 de 20 · Gerenciamento e governança</small>
-        <h2>Antes de contratar, você quer estimar quanto vão custar duas máquinas virtuais no Azure. Qual ferramenta usar?</h2>
-        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Azure Monitor</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Calculadora de preços do Azure</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Azure Arc</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Microsoft Purview</span></button></li></ul>
+        <h2>Antes de contratar, você quer saber quanto vão custar duas máquinas virtuais. Complete a frase.</h2>
+        <p class="sq-como"><b>Lista suspensa</b> Abra a lista e complete a frase.</p>
+        <div class="sq-partes"><p class="sq-parte sq-frase">Para estimar o preço antes de criar os recursos, use <select class="sq-sel" aria-label="Para estimar o preço antes de criar os recursos, use …."><option value="">Escolha…</option><option value="0">o Azure Monitor</option><option value="1">a calculadora de preços do Azure</option><option value="2">o Azure Arc</option><option value="3">o Microsoft Purview</option></select></p></div>
         <p class="sq-aviso" role="status"></p>
-        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: B.</b> A calculadora de preços estima o custo antes de criar os recursos.</p><ul><li><b>A.</b> O Monitor acompanha recursos em uso.</li><li><b>B.</b> Certa: estima o custo do que você escolher.</li><li><b>C.</b> O Arc gerencia recursos fora do Azure.</li><li><b>D.</b> O Purview cuida da governança de dados.</li></ul></details>
+        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: a calculadora de preços do Azure.</b> A calculadora de preços estima o custo do que você escolher.</p><ul><li><b>o Azure Monitor:</b> O Monitor acompanha recursos que já estão em uso.</li><li><b>a calculadora de preços do Azure:</b> Certa: estima o custo antes da compra.</li><li><b>o Azure Arc:</b> O Arc gerencia recursos fora do Azure.</li><li><b>o Microsoft Purview:</b> O Purview cuida da governança de dados.</li></ul></details>
       </article>
-      <article class="sq" id="q18" data-certa="2" data-assunto="Gerenciamento e governança">
+      <article class="sq" id="q18" data-tipo="multipla" data-area="2" data-nome="Descrever o gerenciamento e a governança do Azure" data-peso="30–35%" data-certa="0,2" data-assunto="Gerenciamento e governança">
         <small>Questão 18 de 20 · Gerenciamento e governança</small>
-        <h2>Você quer saber quanto cada departamento gasta no Azure. O que colocar nos recursos para separar os custos no relatório?</h2>
-        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Bloqueios</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Zonas</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Marcas (tags)</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Grupos de segurança de rede</span></button></li></ul>
+        <h2>Quais duas ações ajudam a reduzir o gasto com máquinas virtuais?</h2>
+        <p class="sq-como"><b>Múltipla escolha</b> Escolha duas alternativas.</p>
+        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0" aria-pressed="false"><i>A</i><span>Desalocar a máquina de teste quando ela não estiver em uso</span></button></li><li><button type="button" class="sq-op" data-i="1" aria-pressed="false"><i>B</i><span>Criar um grupo de gerenciamento</span></button></li><li><button type="button" class="sq-op" data-i="2" aria-pressed="false"><i>C</i><span>Comprar uma reserva para a máquina que fica ligada o ano todo</span></button></li><li><button type="button" class="sq-op" data-i="3" aria-pressed="false"><i>D</i><span>Colocar um bloqueio de exclusão na máquina</span></button></li></ul>
         <p class="sq-aviso" role="status"></p>
-        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: C.</b> Marcas são pares de nome e valor, como Departamento: Vendas, e ajudam a separar custos.</p><ul><li><b>A.</b> Bloqueios evitam mudanças.</li><li><b>B.</b> Zonas aumentam a disponibilidade.</li><li><b>C.</b> Certa: permitem filtrar os custos por departamento.</li><li><b>D.</b> Os grupos de segurança filtram o tráfego de rede.</li></ul></details>
+        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: A e C.</b> Pare de pagar pelo que não usa e reserve o que fica ligado sempre.</p><ul><li><b>A.</b> A máquina desalocada para de cobrar pela computação. Os discos continuam sendo cobrados.</li><li><b>B.</b> Ele organiza assinaturas, mas não muda o preço.</li><li><b>C.</b> O compromisso de um ou três anos reduz o preço.</li><li><b>D.</b> O bloqueio evita que ela seja apagada, mas não reduz o custo.</li></ul></details>
       </article>
-      <article class="sq" id="q19" data-certa="0" data-assunto="Gerenciamento e governança">
+      <article class="sq" id="q19" data-tipo="unica" data-area="2" data-nome="Descrever o gerenciamento e a governança do Azure" data-peso="30–35%" data-certa="0" data-assunto="Gerenciamento e governança">
         <small>Questão 19 de 20 · Gerenciamento e governança</small>
         <h2>Qual serviço analisa seus recursos e sugere melhorias de custo, segurança, confiabilidade e desempenho?</h2>
+        <p class="sq-como"><b>Resposta única</b> Escolha uma alternativa.</p>
         <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Azure Advisor</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Azure Cloud Shell</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Azure DevTest Labs</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Azure Policy</span></button></li></ul>
         <p class="sq-aviso" role="status"></p>
         <details><summary>Ver resposta e explicação</summary><p><b>Resposta: A.</b> O Azure Advisor dá recomendações personalizadas para os seus recursos.</p><ul><li><b>A.</b> Certa: reúne recomendações de melhoria.</li><li><b>B.</b> O Cloud Shell é uma linha de comando no navegador.</li><li><b>C.</b> O DevTest Labs cria ambientes de teste.</li><li><b>D.</b> O Policy verifica e aplica regras.</li></ul></details>
       </article>
-      <article class="sq" id="q20" data-certa="2" data-assunto="Gerenciamento e governança">
+      <article class="sq" id="q20" data-tipo="unica" data-area="2" data-nome="Descrever o gerenciamento e a governança do Azure" data-peso="30–35%" data-certa="2" data-assunto="Gerenciamento e governança">
         <small>Questão 20 de 20 · Gerenciamento e governança</small>
         <h2>Há uma falha no Azure e você quer saber se ela afeta os seus serviços e regiões. Onde olhar?</h2>
+        <p class="sq-como"><b>Resposta única</b> Escolha uma alternativa.</p>
         <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Azure Migrate</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Cost Management</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Integridade do Serviço (Service Health)</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Azure Marketplace</span></button></li></ul>
         <p class="sq-aviso" role="status"></p>
         <details><summary>Ver resposta e explicação</summary><p><b>Resposta: C.</b> A Integridade do Serviço mostra falhas e manutenções que afetam os serviços e as regiões que você usa.</p><ul><li><b>A.</b> O Azure Migrate ajuda a levar sistemas para o Azure.</li><li><b>B.</b> O Cost Management acompanha gastos.</li><li><b>C.</b> Certa: mostra o que afeta você.</li><li><b>D.</b> O Marketplace oferece soluções prontas.</li></ul></details>
       </article>
       <section class="sq-res" id="sqResultado" tabindex="-1" hidden></section>
+      <section class="block">
+        <h2>Os 6 formatos deste simulado</h2>
+        <ul><li><b>Resposta única:</b> Só uma alternativa está certa.</li><li><b>Múltipla escolha:</b> Há mais de uma certa, e o enunciado diz quantas marcar.</li><li><b>Sim ou não:</b> Você julga cada frase separadamente.</li><li><b>Lista suspensa:</b> Você completa a frase com uma opção da lista.</li><li><b>Várias listas:</b> Há uma lista para cada pedido.</li><li><b>Arrastar e soltar:</b> Você leva cada peça até o lugar certo.</li></ul>
+        <p>As provas da Microsoft podem trazer vários formatos, e a mistura muda de prova para prova. Nas questões com várias partes, aqui só conta acerto quando todas estão certas.</p>
+      </section>
       <section class="block">
         <h2>Sobre este simulado</h2>
         <p>As 20 questões são inéditas e foram escritas para este site. Elas seguem os assuntos do guia oficial da <a href="/certificacoes/az-900/">AZ-900</a>, mas não são questões da prova da Microsoft.</p>

@@ -1,5 +1,7 @@
 # Simulados grátis publicados no site. Questões inéditas, escritas para esta página
 # (não vêm do banco pago nem de provas reais).
+# As questões dos outros formatos (múltipla, sim ou não, listas e arrastar) ficam em simulados_formatos.py
+# e entram no lugar das que estão na mesma posição aqui.
 # Cada questão: (domínio, pergunta, [4 alternativas], índice da certa, explicação, [porquê de cada alternativa])
 NUVEM, ARQ, GOV = "Conceitos de nuvem", "Arquitetura e serviços", "Gerenciamento e governança"
 SCI, ENTRA = "Conceitos de segurança, conformidade e identidade", "Microsoft Entra"

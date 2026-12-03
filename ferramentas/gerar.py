@@ -31,6 +31,9 @@ from conteudo_extra5 import EXTRA5
 EXTRA.update(EXTRA4)
 EXTRA.update(EXTRA5)
 from simulados_gratis import SIMULADOS_GRATIS
+from simulados_formatos import FORMATOS
+for _c, _qs in SIMULADOS_GRATIS.items():
+    SIMULADOS_GRATIS[_c] = [FORMATOS.get(_c, {}).get(_i, _q) for _i, _q in enumerate(_qs)]
 from artigos import ARTIGOS
 
 BASE = json.load(open(os.path.join(RAIZ, "ferramentas", "base_learn.json"), encoding="utf-8"))
@@ -721,12 +724,68 @@ def pagina_cert(c):
     return html
 
 # ---------------------------------------------------------------- simulado grátis
+# formato: (nome, instrução, explicação para a página)
+FORMATOS_NOMES = {
+    "unica": ("Resposta única", "Escolha uma alternativa.", "Só uma alternativa está certa."),
+    "multipla": ("Múltipla escolha", "Escolha {} alternativas.", "Há mais de uma certa, e o enunciado diz quantas marcar."),
+    "simnao": ("Sim ou não", "Marque Sim ou Não em cada frase.", "Você julga cada frase separadamente."),
+    "lista": ("Lista suspensa", "Abra a lista e complete a frase.", "Você completa a frase com uma opção da lista."),
+    "listas": ("Várias listas", "Escolha uma opção em cada lista.", "Há uma lista para cada pedido."),
+    "arrastar": ("Arrastar e soltar", "Arraste cada peça para o lugar certo. Ou toque na peça e depois no lugar. Pode sobrar uma peça.", "Você leva cada peça até o lugar certo."),
+}
+def _select(ops, rotulo):
+    return f'<select class="sq-sel" aria-label="{e(rotulo)}"><option value="">Escolha…</option>' + "".join(f'<option value="{j}">{e(o)}</option>' for j, o in enumerate(ops)) + "</select>"
+
+# Área oficial da prova (posição em c["dominios"]) de cada assunto; o que não está aqui é a última da AI-901
+AREA_DE = {"Conceitos de nuvem": 0, "Arquitetura e serviços": 1, "Gerenciamento e governança": 2, "Conceitos de segurança, conformidade e identidade": 0,
+           "Microsoft Entra": 1, "Soluções de segurança": 2, "Soluções de conformidade": 3, "Conceitos de IA": 0}
+
+def questao_gratis(i, n, q, dominios):
+    """HTML de uma questão. data-certa guarda os índices certos, separados por vírgula."""
+    if isinstance(q, tuple):
+        assunto, pergunta, ops, certa, expl, porques = q
+        q = dict(tipo="unica", assunto=assunto, pergunta=pergunta, ops=[(o, j == certa, m) for j, (o, m) in enumerate(zip(ops, porques))], expl=expl)
+    t, li = q["tipo"], lambda xs: "".join(f"<li>{x}</li>" for x in xs)
+    nome, como = FORMATOS_NOMES[t][:2]
+    ar = AREA_DE.get(q["assunto"], 1)
+    if t in ("unica", "multipla"):
+        certas = [j for j, o in enumerate(q["ops"]) if o[1]]
+        como = como.format({2: "duas", 3: "três"}.get(len(certas)))
+        corpo = '<ul class="sq-ops">' + li(f'<button type="button" class="sq-op" data-i="{j}"{"" if t == "unica" else ' aria-pressed="false"'}><i>{"ABCDE"[j]}</i><span>{e(o[0])}</span></button>' for j, o in enumerate(q["ops"])) + "</ul>"
+        resp = " e ".join(filter(None, [", ".join("ABCDE"[j] for j in certas[:-1]), "ABCDE"[certas[-1]]]))
+        expl = f"<p><b>Resposta: {resp}.</b> {e(q['expl'])}</p><ul>" + li(f'<b>{"ABCDE"[j]}.</b> {e(o[2])}' for j, o in enumerate(q["ops"])) + "</ul>"
+    elif t == "simnao":
+        certas = [0 if v else 1 for _, v, _ in q["itens"]]
+        corpo = '<div class="sq-partes">' + "".join(f'<fieldset class="sq-parte"><legend>{e(f)}</legend><div class="sq-sn">' + "".join(f'<label><input type="radio" name="q{i}p{j}" value="{v}"><span>{r}</span></label>' for v, r in enumerate(("Sim", "Não"))) + "</div></fieldset>" for j, (f, _, _) in enumerate(q["itens"])) + "</div>"
+        expl = "<ul>" + li(f'<b>{"Sim" if v else "Não"}:</b> {e(f)} {e(m)}' for f, v, m in q["itens"]) + "</ul>"
+    elif t == "lista":
+        certas, (a, d) = [q["certa"]], q["frase"].rstrip(".").split("___")
+        corpo = f'<div class="sq-partes"><p class="sq-parte sq-frase">{e(a)}{_select(q["ops"], q["frase"].replace("___", "…"))}{e(d)}</p></div>'
+        expl = f"<p><b>Resposta: {e(q['ops'][q['certa']])}.</b> {e(q['expl'])}</p><ul>" + li(f"<b>{e(o)}:</b> {e(m)}" for o, m in zip(q["ops"], q["porques"])) + "</ul>"
+    elif t == "listas":
+        certas = [x[2] for x in q["itens"]]
+        corpo = '<div class="sq-partes">' + "".join(f'<div class="sq-parte"><span>{e(r)}</span>{_select(ops, r)}</div>' for r, ops, _, _ in q["itens"]) + "</div>"
+        expl = "<ul>" + li(f"{e(r)}: <b>{e(ops[c])}.</b> {e(m)}" for r, ops, c, m in q["itens"]) + "</ul>"
+    else:
+        certas = [q["pecas"].index(p) for _, p, _ in q["alvos"]]
+        corpo = '<div class="sq-pecas" role="group" aria-label="Peças">' + "".join(f'<button type="button" class="sq-peca" data-i="{j}" aria-pressed="false">{e(p)}</button>' for j, p in enumerate(q["pecas"])) + '</div><div class="sq-partes">' + "".join(f'<div class="sq-parte sq-alvo"><span>{e(d)}</span><button type="button" class="sq-vaga" data-nome="{e(d)}">Solte aqui</button></div>' for d, _, _ in q["alvos"]) + "</div>"
+        expl = "<ul>" + li(f"{e(d)}: <b>{e(p)}</b>, pois {e(m)}" for d, p, m in q["alvos"]) + "</ul>"
+    return f"""
+      <article class="sq" id="q{i}" data-tipo="{t}" data-area="{ar}" data-nome="{e(dominios[ar]["nome"])}" data-peso="{e(dominios[ar]["peso"])}" data-certa="{",".join(map(str, certas))}" data-assunto="{e(q["assunto"])}">
+        <small>Questão {i} de {n} · {e(q["assunto"])}</small>
+        <h2>{e(q["pergunta"])}</h2>
+        <p class="sq-como"><b>{nome}</b> {como}</p>
+        {corpo}
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary>{expl}</details>
+      </article>"""
+
 def pagina_simulado(cod):
     c, qs = POR[cod], SIMULADOS_GRATIS[cod]
     n, cid = len(qs), c["id"]
     url = f"{DOMINIO}/simulado-{cid}/"
     titulo = f"Simulado {cod} grátis em português: {n} questões"
-    desc = f"Faça o simulado {cod} grátis e online: {n} questões em português, com a resposta na hora e a explicação de cada alternativa. Sem cadastro."
+    desc = f"Faça o simulado {cod} grátis e online: {n} questões em português, em 6 formatos: única, múltipla, sim ou não, listas e arrastar. Resposta explicada e sem cadastro."
     ld = {"@type": ["WebPage", "LearningResource"], "@id": url + "#simulado", "url": url, "name": titulo, "description": desc, "inLanguage": "pt-BR",
           "learningResourceType": "Simulado", "isAccessibleForFree": True, "author": {"@id": f"{DOMINIO}/#raphael"}, "isPartOf": {"@id": f"{DOMINIO}/#site"},
           "dateModified": date.today().isoformat()}
@@ -734,31 +793,25 @@ def pagina_simulado(cod):
         {"@type": "ListItem", "position": 1, "name": "Início", "item": DOMINIO + "/"},
         {"@type": "ListItem", "position": 2, "name": f"Guia da {cod}", "item": f"{DOMINIO}/certificacoes/{cid}/"},
         {"@type": "ListItem", "position": 3, "name": f"Simulado {cod} grátis", "item": url}]}
-    blocos = ""
-    for i, (assunto, pergunta, ops, certa, expl, porques) in enumerate(qs, 1):
-        botoes = "".join(f'<li><button type="button" class="sq-op" data-i="{j}"><i>{"ABCD"[j]}</i><span>{e(o)}</span></button></li>' for j, o in enumerate(ops))
-        motivos = "".join(f'<li><b>{"ABCD"[j]}.</b> {e(m)}</li>' for j, m in enumerate(porques))
-        blocos += f"""
-      <article class="sq" id="q{i}" data-certa="{certa}" data-assunto="{e(assunto)}">
-        <small>Questão {i} de {n} · {e(assunto)}</small>
-        <h2>{e(pergunta)}</h2>
-        <ul class="sq-ops">{botoes}</ul>
-        <p class="sq-aviso" role="status"></p>
-        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: {"ABCD"[certa]}.</b> {e(expl)}</p><ul>{motivos}</ul></details>
-      </article>"""
+    blocos = "".join(questao_gratis(i, n, q, c["dominios"]) for i, q in enumerate(qs, 1))
     html = head(titulo, desc, f"/simulado-{cid}/", '<link rel="stylesheet" href="/assets/simulado.css">\n  ' + ld_script(PESSOA, SITE_LD, ld, bc), imagem=f"/assets/og/{cid}.jpg")
     html += f"""
   <main id="topo" data-simulado="{cid}">
     <section class="hero hero-guide">
       <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span>/</span><a href="/certificacoes/{cid}/">{cod}</a><span>/</span><b>Simulado grátis</b></nav>
       <h1>Simulado {cod} <span class="grad">grátis</span></h1>
-      <p class="lead">{n} questões em português sobre {e(c["nomePt"])}. Toque na resposta e veja a explicação na hora. Sem cadastro.</p>
+      <p class="lead">{n} questões em português sobre {e(c["nomePt"])}. São 6 formatos de questão, como arrastar e soltar, e a explicação aparece na hora. Sem cadastro.</p>
       <div class="cta-row"><a class="btn btn-primary" href="#q1">Começar →</a><a class="btn btn-ghost" href="/certificacoes/{cid}/">Ler o guia da {cod}</a></div>
     </section>
     <div class="sq-wrap">
       <div class="sq-placar"><p><span>Respondidas: <b><span id="sqFeitas">0</span> de {n}</b></span><span>Acertos: <b id="sqCertas">0</b></span></p><div class="sq-trilho" aria-hidden="true"><i id="sqBarra"></i></div></div>
       {blocos}
       <section class="sq-res" id="sqResultado" tabindex="-1" hidden></section>
+      <section class="block">
+        <h2>Os 6 formatos deste simulado</h2>
+        <ul>{"".join(f"<li><b>{x[0]}:</b> {x[2]}</li>" for x in FORMATOS_NOMES.values())}</ul>
+        <p>As provas da Microsoft podem trazer vários formatos, e a mistura muda de prova para prova. Nas questões com várias partes, aqui só conta acerto quando todas estão certas.</p>
+      </section>
       <section class="block">
         <h2>Sobre este simulado</h2>
         <p>As {n} questões são inéditas e foram escritas para este site. Elas seguem os assuntos do guia oficial da <a href="/certificacoes/{cid}/">{cod}</a>, mas não são questões da prova da Microsoft.</p>
