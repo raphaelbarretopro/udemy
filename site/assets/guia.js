@@ -62,6 +62,12 @@
   // ?trilha=seguranca abre já filtrado (útil para stories)
   const p = new URLSearchParams(location.search);
   const t = p.get("trilha"); if (t) { const b = $(`.fchip[data-f="trilha"][data-v="${CSS.escape(t)}"]`); if (b) b.click(); }
-  if (p.get("metas") === "1" && $("#soMetas") && metasSet.size) { $("#soMetas").checked = true; state.metas = true; apply(); }
+  // /certificacoes/#minhas-metas abre só as salvas (?metas=1 é o endereço antigo)
+  const abrirMetas = () => {
+    if (location.hash !== "#minhas-metas" && p.get("metas") !== "1") return;
+    if ($("#soMetas") && metasSet.size) { $("#soMetas").checked = true; state.metas = true; apply(); }
+    if (location.hash === "#minhas-metas" && $("#catalogo")) { const ir = () => $("#catalogo").scrollIntoView({ behavior: "instant" }); ir(); setTimeout(ir, 700); }
+  };
+  abrirMetas(); addEventListener("hashchange", abrirMetas);
   const n = p.get("nivel"); if (n) { const b = $(`.fchip[data-f="nivel"][data-v="${CSS.escape(n)}"]`); if (b) b.click(); }
 })();

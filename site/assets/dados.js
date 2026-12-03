@@ -48,9 +48,9 @@ window.SIMULADOS = [
     nome: "Azure Fundamentals",
     resumo: "Conceitos de nuvem, serviços do Azure, governança e custos.",
     nivel: "Iniciante", status: "disponivel",
-    /* Cupom GRATUITO segmentado criado em 23/11/2026: 100 resgates, termina 24/12/2026 16:30 PST (21:30 de Brasília).
-       "nota" aparece embaixo do cupom. */
-    cupom: { codigo: "AZ-900-GRATIS", validade: "2026-12-24T21:30:00-03:00", preco: "Grátis",
+    /* Cupom GRATUITO segmentado criado em 03/12/2026: 100 resgates, termina 03/01/2027 05:22 PST (10:22 de Brasília).
+       "nota" aparece embaixo do cupom. Cupom gratuito anterior (até 24/12): AZ-900-GRATIS */
+    cupom: { codigo: "AF22A541999B22B965B9", validade: "2027-01-03T10:22:00-03:00", preco: "Grátis",
              nota: "Limitado a 100 resgates: quando acabarem, a Udemy mostra o preço normal." },
     cursos: [
       { rotulo: "Simulado AZ-900", questoes: 142,
@@ -63,8 +63,10 @@ window.SIMULADOS = [
     resumo: "Zero Trust, Microsoft Entra, Defender e Purview.",
     nivel: "Iniciante", status: "disponivel", maisVendido: true,
     nota: 4.8, avaliacoes: 45, alunos: 352,
-    /* Cupom "melhor preço" criado em 23/11/2026, termina 28/11/2026 16:21 PST (21:21 de Brasília) */
-    cupom: { codigo: "SIMULADO-SC-900", validade: "2026-11-28T21:21:00-03:00", preco: "R$ 24,90" },
+    /* Cupom GRATUITO criado em 03/12/2026: 100 resgates, termina 03/01/2027 05:00 PST (10:00 de Brasília).
+       Cupom pago anterior (até 28/11): SIMULADO-SC-900 */
+    cupom: { codigo: "39F72FC0687CDE2FB60F", validade: "2027-01-03T10:00:00-03:00", preco: "Grátis",
+             nota: "Limitado a 100 resgates: quando acabarem, a Udemy mostra o preço normal." },
     cursos: [
       { rotulo: "Simulado SC-900 · 6 testes", questoes: 249,
         url: "https://www.udemy.com/course/simulado-sc-900-preparatorio-para-o-exame-de-certificacao/" },
@@ -78,11 +80,10 @@ window.SIMULADOS = [
     nome: "Azure AI Fundamentals",
     resumo: "IA no Azure com Microsoft Foundry, alinhado ao novo guia do exame.",
     nivel: "Iniciante", status: "disponivel", novo: true,
-    /* Cupom GRATUITO com o código padrão da Udemy (criado em 23/11/2026).
-       Validade não informada: preencha "validade" para ligar a contagem regressiva.
-       Cupom pago anterior (até 28/11): SIMULADO-AI-901 */
-    cupom: { codigo: "87C4F93DA6FAB1E2E769", validade: "", preco: "Grátis",
-             nota: "Cupom gratuito com vagas limitadas: quando acabarem, a Udemy mostra o preço normal." },
+    /* Cupom GRATUITO segmentado criado em 03/12/2026: 100 resgates, termina 03/01/2027 05:21 PST (10:21 de Brasília).
+       Cupom gratuito anterior (23/11): 87C4F93DA6FAB1E2E769 */
+    cupom: { codigo: "ACDB546804B8E6EF2B1C", validade: "2027-01-03T10:21:00-03:00", preco: "Grátis",
+             nota: "Limitado a 100 resgates: quando acabarem, a Udemy mostra o preço normal." },
     cursos: [
       { rotulo: "Simulados AI-901", questoes: 128,
         url: "https://www.udemy.com/course/simulados-ai-901-microsoft-azure-ai-fundamentals-2026-y/" }

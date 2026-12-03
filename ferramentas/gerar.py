@@ -756,6 +756,7 @@ def pagina_inicial():
         h, n = re.subn(rf"(<!--gerar:{nome}-->).*?(<!--/gerar:{nome}-->)", lambda m: m.group(1) + txt + m.group(2), h, flags=re.S)
         assert n, f"marcador {nome} não encontrado"
     troca("cards", cards); troca("reviews", reviews)
+    troca("guias", "".join(f'<a href="/certificacoes/{c["id"]}/"><b>{c["codigo"]}</b> {e(c["nomePt"])}</a> ' for c in CERTS))
     total = len(CERTS)
     for chave, n in (("alunos", d["s"]["stats"]["alunos"]), ("questoes", questoes), ("certificacoes", total)):
         h = re.sub(rf'(data-count="{chave}">)[\d.]+', rf"\g<1>{mil(n)}", h)
@@ -780,6 +781,16 @@ if __name__ == "__main__":
     grava("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"  <url><loc>{DOMINIO}{u}</loc><lastmod>{hoje}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     grava("robots.txt", "# raphaelbarreto.com.br\nUser-agent: *\nAllow: /\n\n# Parâmetros que só mudam a visão da mesma página\n"
-          f"Disallow: /*?metas=\nDisallow: /*?diag=\n\nSitemap: {DOMINIO}/sitemap.xml\n")
+          f"Disallow: /*?diag=\n\nSitemap: {DOMINIO}/sitemap.xml\n")
+    erro = head("Página não encontrada · Raphael Barreto", "Esta página não existe. Veja os simulados e o guia das certificações Microsoft em português.", "/")
+    erro = erro.replace('content="index, follow, max-image-preview:large, max-snippet:-1"', 'content="noindex"')
+    erro = re.sub('<link rel="canonical"[^>]*>', '', erro)
+    erro += """
+  <main id="topo"><section class="hero hero-guide">
+    <h1>Página não encontrada</h1>
+    <p class="lead">O endereço mudou ou não existe mais. Escolha por onde continuar:</p>
+    <div class="cta-row"><a class="btn btn-primary" href="/">Ver os simulados</a><a class="btn btn-ghost" href="/certificacoes/">Ver as certificações</a></div>
+  </section></main>"""
+    grava("404.html", erro.replace('href="#alerta"', 'href="/#alerta"') + rodape([]))
     pagina_inicial()
     print(f"OK: {len(CERTS)} páginas de certificação + guia + sitemap geradas em site/")

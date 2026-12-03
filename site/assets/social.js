@@ -154,7 +154,7 @@
     if (!a) {
       const cta = $(".topbar > .btn", bar);
       const grupo = document.createElement("div"); grupo.className = "topbar-acoes";
-      a = document.createElement("a"); a.className = "meta-atalho"; a.href = "/certificacoes/?metas=1#catalogo";
+      a = document.createElement("a"); a.className = "meta-atalho"; a.href = "/certificacoes/#minhas-metas";
       grupo.append(a); if (cta) { cta.replaceWith(grupo); grupo.append(cta); } else bar.append(grupo);
     }
     const n = metas.size;
@@ -171,7 +171,7 @@
     if (ON) rpc("salvar", { p_cert: x.id, p_dispositivo: DISP, p_salvar: add }).catch(() => {});
     pintarAtalhoMetas();
     toast(add ? `🔖 ${x.code} salva em Minhas metas.` : `${x.code} removida de Minhas metas.`,
-          add ? { texto: "Ver minhas metas →", href: "/certificacoes/?metas=1#catalogo" } : null);
+          add ? { texto: "Ver minhas metas →", href: "/certificacoes/#minhas-metas" } : null);
     track(add ? "salvar_meta" : "remover_meta", { exame: x.code });
   }
 
