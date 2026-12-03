@@ -31,6 +31,7 @@ from conteudo_extra5 import EXTRA5
 EXTRA.update(EXTRA4)
 EXTRA.update(EXTRA5)
 from simulados_gratis import SIMULADOS_GRATIS
+from artigos import ARTIGOS
 
 BASE = json.load(open(os.path.join(RAIZ, "ferramentas", "base_learn.json"), encoding="utf-8"))
 DOMINIO = "https://raphaelbarreto.com.br"
@@ -147,6 +148,7 @@ def head(titulo, desc, url, extra="", imagem="/assets/og/certificacoes.jpg"):
       <a href="/">Simulados</a>
       <a href="/certificacoes/" class="nav-hot">Certificações <span class="nav-badge">{len(CERTS)}</span></a>
       <a href="/certificacoes/#quiz">Qual fazer?</a>
+      <a href="/artigos/">Artigos</a>
     </nav>
     <a class="btn btn-sm btn-glow" href="#alerta">Receber cupons</a>
   </header>
@@ -185,6 +187,7 @@ def rodape(scripts):
   <footer class="footer">
     <div class="social" id="social"></div>
     <p>Conteúdo independente baseado no Microsoft Learn, atualizado em {ATUALIZADO}. Não afiliado à Microsoft.<br>Os selos exibidos são os selos oficiais das certificações e pertencem à Microsoft Corporation.<br>Nomes de exames, datas, idiomas e preços podem mudar: confirme no Microsoft Learn antes de agendar.</p>
+    <p><a href="/certificacoes/">Certificações</a> · <a href="/artigos/">Artigos</a></p>
     <p>© <span id="ano"></span> Raphael Barreto</p>
   </footer>
   <div class="dock" id="dock"><a class="btn btn-primary btn-block" href="/certificacoes/#quiz">🎯 Descobrir minha certificação</a></div>
@@ -701,6 +704,7 @@ def pagina_cert(c):
           </div>
           <p class="muted small">Guia independente, atualizado em {ATUALIZADO}. Datas, idiomas, preços e regras podem mudar: confirme no Microsoft Learn antes de se inscrever.</p>
         </section>
+{artigos_da_cert(c)}
         <section id="comentarios" class="block" data-comentarios hidden></section>
       </article>
     </div>
@@ -764,6 +768,87 @@ def pagina_simulado(cod):
   </main>"""
     return html + rodape(["simulado.js"])
 
+# ---------------------------------------------------------------- artigos
+def linka_codigos(html):
+    """Transforma códigos (AZ-900) em links para o guia, fora de tags e de links já prontos."""
+    partes, dentro = re.split(r"(<[^>]+>)", html), 0
+    for i, t in enumerate(partes):
+        if t.startswith("<"):
+            dentro += t.startswith("<a ") - (t == "</a>")
+        elif not dentro:
+            partes[i] = re.sub(r"\b([A-Z]{2}-\d{3})\b", lambda m: f'<a href="/certificacoes/{m[1].lower()}/">{m[1]}</a>' if m[1] in POR else m[1], t)
+    return "".join(partes)
+
+def tabela_idioma(pt):
+    linhas = "".join(f'<tr><th>{c["codigo"]}</th><td>{e(c["nomePt"])}</td><td>{c["nivel"]}</td></tr>' for c in CERTS if (c["ptbr"] is True) == pt)
+    return f'<div class="table-wrap"><table class="tbl"><thead><tr><th>Prova</th><th>Nome</th><th>Nível</th></tr></thead><tbody>{linhas}</tbody></table></div>'
+
+def preenche(txt):
+    n = sum(c["ptbr"] is True for c in CERTS)
+    for k, v in (("N_PT", n), ("N_TOTAL", len(CERTS)), ("N_EN", len(CERTS) - n), ("TABELA_PT", tabela_idioma(True)), ("TABELA_EN", tabela_idioma(False))):
+        txt = txt.replace("{{" + k + "}}", str(v))
+    return txt
+
+def cartao_artigo(a):
+    return f'<a class="olink" href="/artigos/{a["slug"]}/"><b>{e(a["h1"])}</b><span>Ler o artigo →</span></a>'
+
+def artigos_da_cert(c):
+    xs = [a for a in ARTIGOS if c["codigo"] in a["certs"]][:3]
+    if not xs: return ""
+    return f'''        <section id="artigos" class="block reveal"><h2>Artigos sobre este assunto</h2><div class="links">{"".join(map(cartao_artigo, xs))}</div></section>'''
+
+def pagina_artigo(a):
+    url = f"{DOMINIO}/artigos/{a['slug']}/"
+    capa = f"/assets/og/{a['certs'][0].lower()}.jpg"
+    ld = {"@type": "Article", "@id": url + "#artigo", "headline": a["h1"], "description": a["desc"], "url": url, "mainEntityOfPage": url,
+          "image": DOMINIO + capa, "inLanguage": "pt-BR", "datePublished": a["data"], "dateModified": a.get("revisado", a["data"]),
+          "author": {"@id": f"{DOMINIO}/#raphael"}, "publisher": {"@id": f"{DOMINIO}/#raphael"}, "isPartOf": {"@id": f"{DOMINIO}/#site"}}
+    bc = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Início", "item": DOMINIO + "/"},
+        {"@type": "ListItem", "position": 2, "name": "Artigos", "item": f"{DOMINIO}/artigos/"},
+        {"@type": "ListItem", "position": 3, "name": a["h1"], "item": url}]}
+    corpo = "".join(f'<section class="block"><h2>{e(t)}</h2>{linka_codigos(preenche(h))}</section>' for t, h in a["secoes"])
+    perg = "".join(f"<h3>{e(q)}</h3><p>{linka_codigos(e(r))}</p>" for q, r in a["perguntas"])
+    fontes = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{e(n)} (Microsoft Learn) ↗</a></li>' for n, u in a["fontes"])
+    guias = "".join(card_cert(POR[x]) for x in a["certs"] if x in ATIVAS)
+    outros = "".join(cartao_artigo(x) for x in ARTIGOS if x is not a)
+    html = head(a["titulo"], a["desc"], f"/artigos/{a['slug']}/", '<link rel="stylesheet" href="/assets/artigos.css">\n  ' + ld_script(PESSOA, SITE_LD, ld, bc), imagem=capa)
+    return html + f"""
+  <main id="topo" class="artigo">
+    <section class="hero hero-guide">
+      <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span>/</span><a href="/artigos/">Artigos</a></nav>
+      <h1>{e(a['h1'])}</h1>
+      <p class="muted">Por <a href="/#sobre">Raphael Barreto</a> · Atualizado em <time datetime="{a.get('revisado', a['data'])}">{data_br(a.get('revisado', a['data']))}</time></p>
+    </section>
+    <div class="art-corpo">
+      <section class="block art-resposta"><h2>Resposta rápida</h2><p>{linka_codigos(preenche(e(a['resposta'])))}</p></section>
+      {corpo}
+      <section class="block"><h2>Perguntas frequentes</h2>{perg}</section>
+      {f'<section class="block"><h2>Fontes oficiais</h2><ul>{fontes}</ul><p class="muted small">As regras podem mudar. Confira no Microsoft Learn antes de agendar.</p></section>' if fontes else ''}
+      <section class="block"><h2>Leia também</h2><div class="links">{outros}</div></section>
+    </div>
+    <section class="section"><header class="section-head"><h2>Guias citados neste artigo</h2></header><div class="cgrid">{guias}</div></section>
+{lead_form('Receba os próximos <span class="grad">cupons</span>.', 'Entre na lista para receber cupons dos simulados e avisos de novidades.')}
+  </main>""" + rodape(["social.js"])
+
+def pagina_artigos():
+    url = f"{DOMINIO}/artigos/"
+    tit, desc = "Artigos sobre certificações Microsoft em português", "Artigos simples sobre certificações Microsoft: qual prova fazer, nota mínima, renovação, provas em português e provas encerradas."
+    ld = {"@type": "CollectionPage", "@id": url + "#pagina", "url": url, "name": tit, "description": desc, "inLanguage": "pt-BR", "isPartOf": {"@id": f"{DOMINIO}/#site"},
+          "hasPart": [{"@type": "Article", "headline": a["h1"], "url": f"{url}{a['slug']}/"} for a in ARTIGOS]}
+    bc = {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": DOMINIO + "/"}, {"@type": "ListItem", "position": 2, "name": "Artigos", "item": url}]}
+    lista = "".join(f'<article class="block"><h2><a href="/artigos/{a["slug"]}/">{e(a["h1"])}</a></h2><p>{e(a["desc"])}</p><p><a class="guide-link" href="/artigos/{a["slug"]}/" aria-label="Ler: {e(a["h1"])}">Ler o artigo →</a></p></article>' for a in ARTIGOS)
+    return head(tit, desc, "/artigos/", '<link rel="stylesheet" href="/assets/artigos.css">\n  ' + ld_script(PESSOA, SITE_LD, ld, bc)) + f"""
+  <main id="topo" class="artigo">
+    <section class="hero hero-guide">
+      <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span>/</span><b>Artigos</b></nav>
+      <h1>Artigos sobre <span class="grad">certificações Microsoft</span></h1>
+      <p class="lead">Respostas simples para escolher a prova, estudar e manter sua certificação.</p>
+    </section>
+    <div class="art-corpo">{lista}</div>
+{lead_form('Receba os próximos <span class="grad">cupons</span>.', 'Entre na lista para receber cupons dos simulados e avisos de novidades.')}
+  </main>""" + rodape([])
+
 # ---------------------------------------------------------------- escrita
 def grava(rel, conteudo):
     p = os.path.join(SITE, rel)
@@ -816,6 +901,7 @@ def pagina_inicial():
         h, n = re.subn(rf"(<!--gerar:{nome}-->).*?(<!--/gerar:{nome}-->)", lambda m: m.group(1) + txt + m.group(2), h, flags=re.S)
         assert n, f"marcador {nome} não encontrado"
     troca("cards", cards); troca("reviews", reviews)
+    troca("artigos", "".join(map(cartao_artigo, ARTIGOS)))
     troca("guias", "".join(f'<a href="/certificacoes/{c["id"]}/"><b>{c["codigo"]}</b> {e(c["nomePt"])}</a> ' for c in CERTS))
     total = len(CERTS)
     for chave, n in (("alunos", d["s"]["stats"]["alunos"]), ("questoes", questoes), ("certificacoes", total)):
@@ -838,8 +924,11 @@ if __name__ == "__main__":
         grava(f"{c['id']}/index.html", atalho(f"/certificacoes/{c['id']}/"))
     for cod in SIMULADOS_GRATIS:
         grava(f"simulado-{cod.lower()}/index.html", pagina_simulado(cod))
+    grava("artigos/index.html", pagina_artigos())
+    for a in ARTIGOS:
+        grava(f"artigos/{a['slug']}/index.html", pagina_artigo(a))
     hoje = date.today().isoformat()
-    urls = ["/", "/certificacoes/"] + [f"/simulado-{cod.lower()}/" for cod in SIMULADOS_GRATIS] + [f"/certificacoes/{c['id']}/" for c in TODAS]
+    urls = ["/", "/certificacoes/", "/artigos/"] + [f"/artigos/{a['slug']}/" for a in ARTIGOS] + [f"/simulado-{cod.lower()}/" for cod in SIMULADOS_GRATIS] + [f"/certificacoes/{c['id']}/" for c in TODAS]
     grava("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"  <url><loc>{DOMINIO}{u}</loc><lastmod>{hoje}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     grava("robots.txt", "# raphaelbarreto.com.br\nUser-agent: *\nAllow: /\n\n# Parâmetros que só mudam a visão da mesma página\n"
