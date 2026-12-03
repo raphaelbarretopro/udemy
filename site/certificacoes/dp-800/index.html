@@ -65,7 +65,7 @@
     </section>
 
     <div class="cert-layout">
-      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
+      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#plano">Plano de estudo</a><a href="#confunde">O que mais confunde</a><a href="#vale">Vale a pena?</a><a href="#compara">DP-800 x DP-300</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
       <article class="cert-body">
         <section id="oque" class="block reveal">
           <h2>O que é a DP-800</h2>
@@ -110,6 +110,24 @@
           </ol>
         </section>
 
+        <section id="plano" class="block reveal">
+          <h2>Plano de estudo da DP-800 em 4 semanas</h2>
+          <p class="muted">Ritmo pensado para cerca de 1 hora por dia. Se você já trabalha com o assunto, junte semanas; se está começando do zero, estique.</p>
+          <div class="table-wrap"><table class="tbl plano"><thead><tr><th>Semana</th><th>O que estudar</th><th>Como praticar</th></tr></thead><tbody><tr><th>Semana 1<small>Objetos de banco e T-SQL avançado</small></th><td>Tabelas, índices e columnstore; tabelas temporais, ledger, em memória e de grafo; colunas JSON, restrições e particionamento. Views, funções, procedures e gatilhos. CTEs, funções de janela, JSON, expressões regulares e comparação aproximada de textos.</td><td>Crie um banco gratuito de teste, monte uma tabela temporal e escreva três consultas com CTE e função de janela sobre ela.</td></tr><tr><th>Semana 2<small>Segurança e desempenho</small></th><td>Always Encrypted, mascaramento dinâmico, segurança em nível de linha (RLS), permissões, auditoria e acesso sem senha. Níveis de isolamento, planos de execução, DMVs, Query Store, bloqueios e deadlocks.</td><td>Aplique RLS em uma tabela de vendas e confira o resultado com dois usuários. Depois, compare no Query Store uma consulta antes e depois de criar um índice.</td></tr><tr><th>Semana 3<small>CI/CD e integração com o Azure</small></th><td>SQL Database Projects, testes, controle de versão, pull requests, segredos e desvio de esquema (schema drift). Data API builder com REST e GraphQL, CDC, Change Tracking e change event streaming.</td><td>Coloque um projeto de banco no Git, mude uma coluna e gere o script de implantação. Em seguida, exponha uma tabela com o Data API builder.</td></tr><tr><th>Semana 4<small>IA dentro do banco</small></th><td>Modelos externos, divisão do texto em partes (chunks), embeddings, tipo VECTOR, busca exata (ENN) e aproximada (ANN), busca textual, semântica e híbrida, RRF e RAG com sp_invoke_external_rest_endpoint. GitHub Copilot e servidores MCP.</td><td>Desenhe o caminho de uma pergunta no RAG: gerar o embedding, buscar os trechos, montar o prompt, chamar o modelo e ler a resposta.</td></tr></tbody></table></div>
+        </section>
+        <section id="confunde" class="block reveal">
+          <h2>O que mais confunde na prova DP-800</h2>
+          <div class="confs"><div class="conf"><b>ENN x ANN</b><p>ENN compara a pergunta com todos os vetores: é exata, mas pode ser lenta com muitos dados. ANN usa um índice vetorial: é mais rápida e aceita uma pequena perda de precisão.</p></div><div class="conf"><b>Mascaramento dinâmico x Always Encrypted</b><p>O mascaramento só esconde parte do valor na exibição; o dado continua legível no banco. O Always Encrypted mantém o dado cifrado e as chaves do lado do cliente.</p></div><div class="conf"><b>CDC x Change Tracking</b><p>O CDC guarda os valores que mudaram. O Change Tracking informa quais linhas mudaram, sem guardar o histórico dos valores.</p></div><div class="conf"><b>Busca textual x busca vetorial x híbrida</b><p>A textual procura palavras. A vetorial procura significados parecidos. A híbrida junta as duas, e o RRF combina as posições de cada lista.</p></div><div class="conf"><b>CTE x tabela temporal</b><p>A CTE existe só durante um comando. A tabela temporal com versão do sistema guarda o histórico das linhas ao longo do tempo.</p></div></div>
+          <p class="dica-prova"><b>Dica para o dia da prova:</b> Nas questões de IA, descubra primeiro o que o cenário pede: palavra exata, significado parecido ou os dois. Isso já aponta o tipo de busca.</p>
+        </section>
+        <section id="vale" class="block reveal">
+          <h2>A DP-800 vale a pena?</h2>
+          <p>Vale a pena para quem já escreve T-SQL no trabalho e quer levar IA ao banco de dados: embeddings, busca inteligente e RAG. Para quem cuida de backup, alta disponibilidade e operação do banco, a <a href="/certificacoes/dp-300/">DP-300</a> combina mais. Quem nunca usou SQL deve começar pela <a href="/certificacoes/dp-900/">DP-900</a>.</p>
+        </section>
+        <section id="compara" class="block reveal">
+          <h2>DP-800 ou <a href="/certificacoes/dp-300/">DP-300</a>: qual escolher?</h2>
+          <p>A DP-800 é para quem desenvolve: modela tabelas, escreve T-SQL, publica mudanças com CI/CD e cria recursos de IA sobre os dados.</p><p>A <a href="/certificacoes/dp-300/">DP-300</a> é para quem administra: configura o Azure SQL, cuida da segurança, monitora, automatiza tarefas e planeja recuperação de desastres.</p><p>Há temas em comum, como segurança e desempenho de consultas. Se o seu dia é programar, comece pela DP-800. Se é manter o banco no ar, comece pela <a href="/certificacoes/dp-300/">DP-300</a>.</p>
+        </section>
         <section id="rota" class="block reveal">
           <h2>Onde ela se encaixa</h2>
           <div class="path graph" data-graph data-edges="DP-300>DP-800;DP-900>DP-800">

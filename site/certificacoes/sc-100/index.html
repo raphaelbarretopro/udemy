@@ -65,7 +65,7 @@
     </section>
 
     <div class="cert-layout">
-      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
+      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#plano">Plano de estudo</a><a href="#confunde">O que mais confunde</a><a href="#vale">Vale a pena?</a><a href="#compara">SC-100 x SC-200</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
       <article class="cert-body">
         <section id="oque" class="block reveal">
           <h2>O que é a SC-100</h2>
@@ -115,6 +115,24 @@
           </ol>
         </section>
 
+        <section id="plano" class="block reveal">
+          <h2>Plano de estudo da SC-100 em 5 semanas</h2>
+          <p class="muted">Ritmo pensado para cerca de 1 hora por dia. Se você já trabalha com o assunto, junte semanas; se está começando do zero, estique.</p>
+          <div class="table-wrap"><table class="tbl plano"><thead><tr><th>Semana</th><th>O que estudar</th><th>Como praticar</th></tr></thead><tbody><tr><th>Semana 1<small>Boas práticas e prioridades</small></th><td>Zero Trust, MCRA, Microsoft Cloud Security Benchmark, Cloud Adoption Framework, Well-Architected Framework, ransomware, backup e adoção segura de IA.</td><td>Escolha uma empresa imaginária, liste seus cinco ativos mais importantes e a maior ameaça a cada um.</td></tr><tr><th>Semana 2<small>Operações de segurança</small></th><td>XDR, SIEM, SOAR, registros centralizados, resposta a incidentes, busca de ameaças e cobertura com MITRE ATT&amp;CK.</td><td>Desenhe o caminho de um alerta do Defender até a resposta automática no Sentinel.</td></tr><tr><th>Semana 3<small>Identidade e conformidade</small></th><td>Acesso Condicional, identidades externas e de agentes, PIM, revisões, estações de acesso privilegiado, Purview, Azure Policy e segredos.</td><td>Escreva uma estratégia curta para proteger os administradores: conta, dispositivo, aprovação e tempo de acesso.</td></tr><tr><th>Semana 4<small>Infraestrutura</small></th><td>Postura com o Defender for Cloud, Azure Arc, servidores, dispositivos, contêineres, redes e ambientes com várias nuvens.</td><td>Compare duas formas de proteger servidores que ficam fora do Azure e justifique a melhor.</td></tr><tr><th>Semana 5<small>Aplicativos, dados e simulados</small></th><td>Segurança no desenvolvimento, proteção de APIs e aplicativos web, classificação e criptografia de dados e cargas de IA.</td><td>Faça simulados de estudo de caso e explique, em uma frase, por que cada alternativa errada não atende.</td></tr></tbody></table></div>
+        </section>
+        <section id="confunde" class="block reveal">
+          <h2>O que mais confunde na prova SC-100</h2>
+          <div class="confs"><div class="conf"><b>MCRA x MCSB</b><p>A MCRA mostra as arquiteturas e como as soluções se encaixam. O MCSB traz controles e recomendações para avaliar a segurança.</p></div><div class="conf"><b>CAF x WAF</b><p>O CAF orienta a adoção da nuvem na empresa toda. O WAF, aqui, é o Well-Architected Framework e orienta a qualidade de cada carga de trabalho.</p></div><div class="conf"><b>SIEM x XDR x SOAR</b><p>SIEM reúne e analisa registros. XDR junta sinais de dispositivos, identidades, e-mail e apps. SOAR automatiza a resposta.</p></div><div class="conf"><b>PIM x revisões de acesso</b><p>O PIM libera acesso privilegiado por tempo limitado. As revisões verificam se os acessos ainda são necessários.</p></div><div class="conf"><b>Classificação de segurança x conformidade</b><p>A primeira mede a postura de segurança. A segunda mostra o quanto se atende a uma norma.</p></div></div>
+          <p class="dica-prova"><b>Dica para o dia da prova:</b> Responda como arquiteto: escolha a solução que atende a todos os requisitos com o menor privilégio e o menor esforço de operação.</p>
+        </section>
+        <section id="vale" class="block reveal">
+          <h2>A SC-100 vale a pena?</h2>
+          <p>Vale a pena para quem já trabalha com segurança e quer atuar como arquiteto. Não é uma prova para começar: ela pede decisões sobre identidade, operações, infraestrutura, aplicativos e dados. Para receber a certificação, é preciso ter uma destas: <a href="/certificacoes/sc-200/">SC-200</a>, <a href="/certificacoes/sc-300/">SC-300</a> ou <a href="/certificacoes/sc-500/">SC-500</a>.</p>
+        </section>
+        <section id="compara" class="block reveal">
+          <h2><a href="/certificacoes/sc-200/">SC-200</a> ou SC-100: qual vem antes?</h2>
+          <p>A <a href="/certificacoes/sc-200/">SC-200</a> é operacional: investigar alertas, caçar ameaças e responder com o Defender XDR e o Sentinel.</p><p>A SC-100 é de arquitetura: escolher e combinar soluções para proteger a empresa inteira.</p><p>A <a href="/certificacoes/sc-200/">SC-200</a> também conta como pré-requisito da SC-100, assim como a <a href="/certificacoes/sc-300/">SC-300</a> e a <a href="/certificacoes/sc-500/">SC-500</a>. Por isso, o mais natural é fazer uma delas antes.</p>
+        </section>
         <section id="rota" class="block reveal">
           <h2>Onde ela se encaixa</h2>
           <div class="path graph" data-graph data-edges="SC-200>SC-100;SC-300>SC-100;SC-500>SC-100">

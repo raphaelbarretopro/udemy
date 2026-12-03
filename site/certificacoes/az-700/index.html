@@ -65,7 +65,7 @@
     </section>
 
     <div class="cert-layout">
-      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
+      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#plano">Plano de estudo</a><a href="#confunde">O que mais confunde</a><a href="#vale">Vale a pena?</a><a href="#compara">AZ-700 x AZ-104</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
       <article class="cert-body">
         <section id="oque" class="block reveal">
           <h2>O que é a AZ-700</h2>
@@ -120,6 +120,24 @@
           </ol>
         </section>
 
+        <section id="plano" class="block reveal">
+          <h2>Plano de estudo da AZ-700 em 5 semanas</h2>
+          <p class="muted">Ritmo pensado para cerca de 1 hora por dia. Se você já trabalha com o assunto, junte semanas; se está começando do zero, estique.</p>
+          <div class="table-wrap"><table class="tbl plano"><thead><tr><th>Semana</th><th>O que estudar</th><th>Como praticar</th></tr></thead><tbody><tr><th>Semana 1<small>Redes virtuais e DNS</small></th><td>Endereços IP, sub-redes, delegação, peering, Azure Virtual Network Manager, rotas definidas pelo usuário, NAT Gateway, DNS público e privado e DNS Private Resolver.</td><td>Crie duas redes virtuais, faça o peering e resolva um nome entre elas com uma zona DNS privada.</td></tr><tr><th>Semana 2<small>VPN, ExpressRoute e Virtual WAN</small></th><td>VPN site a site e ponto a site, SKUs, autenticação, ExpressRoute, emparelhamentos, Global Reach, FastPath, redundância e hubs do Virtual WAN.</td><td>Desenhe a ligação de uma matriz e duas filiais ao Azure com um caminho principal e um de reserva.</td></tr><tr><th>Semana 3<small>Entrega de aplicativos</small></th><td>Load Balancer, Traffic Manager, Application Gateway e Front Door: uso, SKUs, regras e verificação de integridade.</td><td>Monte uma tabela com camada de rede, alcance (regional ou global) e exemplo de uso de cada serviço.</td></tr><tr><th>Semana 4<small>Acesso privado e segurança</small></th><td>Private Link, pontos de extremidade privados e de serviço, NSG, Azure Firewall, WAF e proteção contra DDoS.</td><td>Crie um ponto de extremidade privado para uma conta de armazenamento e confirme que o nome aponta para o IP privado.</td></tr><tr><th>Semana 5<small>Monitoramento e simulados</small></th><td>Network Watcher, logs, diagnóstico de rotas e de conexão. Revise a infraestrutura de rede, que tem o maior peso.</td><td>Faça simulados e desenhe a rede de cada questão errada antes de ler a explicação.</td></tr></tbody></table></div>
+        </section>
+        <section id="confunde" class="block reveal">
+          <h2>O que mais confunde na prova AZ-700</h2>
+          <div class="confs"><div class="conf"><b>Ponto de extremidade privado x de serviço</b><p>O privado dá ao serviço um IP dentro da sua rede. O de serviço mantém o IP público do serviço, mas identifica e autoriza a sua sub-rede.</p></div><div class="conf"><b>Application Gateway x Load Balancer</b><p>O Application Gateway entende o tráfego web, como URL e nome do site. O Load Balancer distribui conexões TCP e UDP.</p></div><div class="conf"><b>Front Door x Traffic Manager</b><p>O Front Door recebe e encaminha o tráfego web pelo mundo. O Traffic Manager usa DNS para indicar o destino; o tráfego não passa por ele.</p></div><div class="conf"><b>NSG x Azure Firewall</b><p>O NSG filtra o tráfego de sub-redes e placas de rede. O Azure Firewall é um serviço central, com regras de rede, de aplicativo e inteligência de ameaças.</p></div><div class="conf"><b>VPN x ExpressRoute</b><p>A VPN cria um túnel criptografado pela internet. O ExpressRoute usa uma conexão privada e não criptografa o tráfego por padrão.</p></div></div>
+          <p class="dica-prova"><b>Dica para o dia da prova:</b> Desenhe a topologia antes de responder. Marque origem, destino, rota e DNS: o erro quase sempre está em um desses pontos.</p>
+        </section>
+        <section id="vale" class="block reveal">
+          <h2>A AZ-700 vale a pena?</h2>
+          <p>Vale a pena para quem projeta ou opera redes no Azure e para profissionais de redes que estão indo para a nuvem. Ter base de IP, rotas, DNS e VPN faz muita diferença. Sem experiência com Azure, faça a <a href="/certificacoes/az-104/">AZ-104</a> antes.</p>
+        </section>
+        <section id="compara" class="block reveal">
+          <h2><a href="/certificacoes/az-104/">AZ-104</a> ou AZ-700: qual fazer primeiro?</h2>
+          <p>A <a href="/certificacoes/az-104/">AZ-104</a> cobre a administração geral do Azure: identidade, armazenamento, máquinas, redes e monitoramento.</p><p>A AZ-700 cobra só redes, com muito mais detalhe: conexão híbrida, balanceamento, acesso privado e segurança de rede.</p><p>Para a maioria, o caminho mais leve é <a href="/certificacoes/az-104/">AZ-104</a> e depois AZ-700. Quem já trabalha só com redes no Azure pode ir direto.</p>
+        </section>
         <section id="rota" class="block reveal">
           <h2>Onde ela se encaixa</h2>
           <div class="path graph" data-graph data-edges="AZ-104>AZ-700;AZ-700>AZ-305">

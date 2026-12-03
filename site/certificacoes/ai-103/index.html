@@ -65,7 +65,7 @@
     </section>
 
     <div class="cert-layout">
-      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
+      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#plano">Plano de estudo</a><a href="#confunde">O que mais confunde</a><a href="#vale">Vale a pena?</a><a href="#compara">AI-103 x AI-901</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
       <article class="cert-body">
         <section id="oque" class="block reveal">
           <h2>O que é a AI-103</h2>
@@ -120,6 +120,24 @@
           </ol>
         </section>
 
+        <section id="plano" class="block reveal">
+          <h2>Plano de estudo da AI-103 em 5 semanas</h2>
+          <p class="muted">Ritmo pensado para cerca de 1 hora por dia. Se você já trabalha com o assunto, junte semanas; se está começando do zero, estique.</p>
+          <div class="table-wrap"><table class="tbl plano"><thead><tr><th>Semana</th><th>O que estudar</th><th>Como praticar</th></tr></thead><tbody><tr><th>Semana 1<small>Planejar e gerenciar no Foundry</small></th><td>Escolha de modelos grandes, pequenos e multimodais; implantação, cotas, limites e custo. Identidade gerenciada, rede privada, acesso sem chave, CI/CD, filtros de segurança e avaliação.</td><td>Crie um projeto no Microsoft Foundry, implante um modelo e conecte um programa curto usando identidade, sem chave no código.</td></tr><tr><th>Semana 2<small>IA generativa e RAG</small></th><td>Prompts, parâmetros, fluxos, RAG, avaliação de relevância e de informações inventadas, rastreamento, tokens e latência.</td><td>Monte um RAG pequeno com poucos documentos e anote três perguntas em que ele acerta e três em que ele falha. Tente explicar o motivo.</td></tr><tr><th>Semana 3<small>Agentes</small></th><td>Função, objetivo, memória, ferramentas, chamada de funções, vários agentes, aprovações e controle de acesso às ferramentas.</td><td>Crie um agente que consulta documentos e chama uma função sua. Exija aprovação humana antes da ação.</td></tr><tr><th>Semana 4<small>Visão, texto, fala e extração</small></th><td>Geração e edição de imagens e vídeos, perguntas sobre imagens, textos alternativos, análise de texto, tradução, fala e Azure Content Understanding.</td><td>Extraia campos de um PDF e de uma imagem com o Content Understanding e compare os resultados.</td></tr><tr><th>Semana 5<small>Revisão e simulados</small></th><td>Volte às duas áreas de maior peso: soluções generativas e agentes, e planejamento e gerenciamento.</td><td>Faça simulados completos e, para cada erro, escreva qual requisito do cenário você deixou passar.</td></tr></tbody></table></div>
+        </section>
+        <section id="confunde" class="block reveal">
+          <h2>O que mais confunde na prova AI-103</h2>
+          <div class="confs"><div class="conf"><b>RAG x ajuste fino</b><p>RAG entrega informação nova ao modelo no momento da pergunta. O ajuste fino ensina um comportamento ou formato por meio de exemplos.</p></div><div class="conf"><b>Agente x fluxo fixo</b><p>No fluxo, os passos já estão definidos. O agente escolhe passos e ferramentas para alcançar o objetivo.</p></div><div class="conf"><b>Filtro de conteúdo x avaliação</b><p>O filtro age durante o uso e pode bloquear conteúdo. A avaliação mede a qualidade e a segurança das respostas.</p></div><div class="conf"><b>Injeção direta x indireta de prompt</b><p>Na direta, o usuário escreve a instrução maliciosa. Na indireta, ela vem escondida em um documento, página ou imagem que a IA lê.</p></div><div class="conf"><b>Modelo grande x modelo pequeno</b><p>O grande costuma lidar melhor com tarefas complexas. O pequeno pode ser mais rápido e barato em tarefas simples.</p></div></div>
+          <p class="dica-prova"><b>Dica para o dia da prova:</b> Quando duas soluções funcionarem, escolha a que atende ao requisito extra do cenário: menor custo, acesso sem chave, rede privada ou aprovação humana.</p>
+        </section>
+        <section id="vale" class="block reveal">
+          <h2>A AI-103 vale a pena?</h2>
+          <p>Vale a pena para desenvolvedores que criam aplicativos e agentes com o Microsoft Foundry. É bom já saber programar e entender o básico de identidade no Azure. Se IA ainda é novidade, comece pela <a href="/certificacoes/ai-901/">AI-901</a>.</p>
+        </section>
+        <section id="compara" class="block reveal">
+          <h2><a href="/certificacoes/ai-901/">AI-901</a> ou AI-103: qual fazer primeiro?</h2>
+          <p>A <a href="/certificacoes/ai-901/">AI-901</a> é de nível Fundamentals. Ela apresenta os conceitos de IA e o uso básico do Foundry.</p><p>A AI-103 é de nível Associate. Ela cobra decisões de projeto, segurança, agentes, avaliação e integração com código.</p><p>Quem está começando ganha tempo fazendo a <a href="/certificacoes/ai-901/">AI-901</a> antes. Quem já desenvolve soluções de IA pode ir direto à AI-103.</p>
+        </section>
         <section id="rota" class="block reveal">
           <h2>Onde ela se encaixa</h2>
           <div class="path graph" data-graph data-edges="AI-901>AI-103;AI-103>AI-500;AI-103>AI-300">

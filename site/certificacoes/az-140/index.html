@@ -65,7 +65,7 @@
     </section>
 
     <div class="cert-layout">
-      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
+      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#plano">Plano de estudo</a><a href="#confunde">O que mais confunde</a><a href="#vale">Vale a pena?</a><a href="#compara">AZ-140 x MD-102</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
       <article class="cert-body">
         <section id="oque" class="block reveal">
           <h2>O que é a AZ-140</h2>
@@ -115,6 +115,24 @@
           </ol>
         </section>
 
+        <section id="plano" class="block reveal">
+          <h2>Plano de estudo da AZ-140 em 5 semanas</h2>
+          <p class="muted">Ritmo pensado para cerca de 1 hora por dia. Se você já trabalha com o assunto, junte semanas; se está começando do zero, estique.</p>
+          <div class="table-wrap"><table class="tbl plano"><thead><tr><th>Semana</th><th>O que estudar</th><th>Como praticar</th></tr></thead><tbody><tr><th>Semana 1<small>Rede e armazenamento</small></th><td>Capacidade de rede, RDP Shortpath, RDP Multipath, QoS e Private Link. Azure Files e Azure NetApp Files para os perfis dos usuários.</td><td>Desenhe o caminho da conexão de um usuário até o host de sessão e marque onde entram o Private Link, o NSG e o Azure Firewall.</td></tr><tr><th>Semana 2<small>Pools de hosts e imagens</small></th><td>Pools em grupo e pessoais, licenciamento, tamanho das máquinas, criação pelo portal e por Bicep. Imagens com o Azure VM Image Builder e o Azure Compute Gallery.</td><td>Crie um pool de teste com um host pequeno, publique a área de trabalho e apague tudo no fim para não gerar custo.</td></tr><tr><th>Semana 3<small>Identidade e segurança</small></th><td>AD DS, Microsoft Entra ID e Microsoft Entra Domain Services; RBAC, Acesso Condicional, MFA, logon único. Defender for Cloud, Defender for Endpoint, Bastion, acesso JIT e Trusted Launch.</td><td>Monte uma tabela com os três cenários de identidade e, para cada um, escreva o que o host de sessão precisa ter.</td></tr><tr><th>Semana 4<small>Perfis, aplicativos e experiência</small></th><td>FSLogix (contêiner de perfil, ODFC, Cloud Cache e mascaramento de apps), clientes, redirecionamento, propriedades RDP, RemoteApp, App attach, Microsoft 365, OneDrive e Teams.</td><td>Publique um aplicativo como RemoteApp e veja a diferença em relação à área de trabalho completa.</td></tr><tr><th>Semana 5<small>Operação e simulados</small></th><td>Monitoramento, dimensionamento automático, atualizações de imagens, backup e recuperação. Revise a infraestrutura, que é a parte de maior peso.</td><td>Faça simulados completos e revise no portal cada configuração que você errou.</td></tr></tbody></table></div>
+        </section>
+        <section id="confunde" class="block reveal">
+          <h2>O que mais confunde na prova AZ-140</h2>
+          <div class="confs"><div class="conf"><b>Pool em grupo x pool pessoal</b><p>No pool em grupo, vários usuários dividem os hosts. No pessoal, cada usuário tem a sua própria máquina.</p></div><div class="conf"><b>Contêiner de perfil x contêiner ODFC</b><p>O contêiner de perfil do FSLogix guarda o perfil completo do usuário. O ODFC guarda só os dados do Microsoft 365, como o cache do Outlook.</p></div><div class="conf"><b>App attach x RemoteApp</b><p>App attach entrega o aplicativo ao host sem instalá-lo na imagem. RemoteApp é a forma de mostrar ao usuário só o aplicativo, sem a área de trabalho.</p></div><div class="conf"><b>RDP Shortpath x Private Link</b><p>O Shortpath cria um caminho UDP mais direto para a sessão. O Private Link leva o acesso ao serviço por um endereço privado.</p></div><div class="conf"><b>Start VM on Connect x dimensionamento automático</b><p>Start VM on Connect liga a máquina quando o usuário se conecta. O dimensionamento automático liga e desliga hosts conforme horário e uso.</p></div></div>
+          <p class="dica-prova"><b>Dica para o dia da prova:</b> Identifique logo três dados do cenário: pool em grupo ou pessoal, onde está a identidade e onde ficam os perfis. Eles eliminam boa parte das alternativas.</p>
+        </section>
+        <section id="vale" class="block reveal">
+          <h2>A AZ-140 vale a pena?</h2>
+          <p>Vale a pena para quem entrega ou vai entregar áreas de trabalho virtuais com o Azure Virtual Desktop. É uma prova profunda em um só produto: se você ainda não administra máquinas virtuais, redes e identidade no Azure, faça a <a href="/certificacoes/az-104/">AZ-104</a> antes.</p>
+        </section>
+        <section id="compara" class="block reveal">
+          <h2>AZ-140 ou <a href="/certificacoes/md-102/">MD-102</a>: qual combina com você?</h2>
+          <p>A AZ-140 trata de áreas de trabalho que rodam no Azure: pools de hosts, imagens, perfis FSLogix e publicação de aplicativos.</p><p>A <a href="/certificacoes/md-102/">MD-102</a> trata dos dispositivos dos usuários: computadores, celulares e Cloud PCs gerenciados com o Microsoft Intune.</p><p>Quem cuida da experiência completa do usuário aproveita as duas. Se a empresa usa notebooks comuns, comece pela <a href="/certificacoes/md-102/">MD-102</a>; se usa desktops virtuais no Azure, vá para a AZ-140.</p>
+        </section>
         <section id="rota" class="block reveal">
           <h2>Onde ela se encaixa</h2>
           <div class="path graph" data-graph data-edges="AZ-104>AZ-140">

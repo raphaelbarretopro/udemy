@@ -65,7 +65,7 @@
     </section>
 
     <div class="cert-layout">
-      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
+      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#plano">Plano de estudo</a><a href="#confunde">O que mais confunde</a><a href="#vale">Vale a pena?</a><a href="#compara">DP-700 x DP-600</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
       <article class="cert-body">
         <section id="oque" class="block reveal">
           <h2>O que é a DP-700</h2>
@@ -110,6 +110,24 @@
           </ol>
         </section>
 
+        <section id="plano" class="block reveal">
+          <h2>Plano de estudo da DP-700 em 4 semanas</h2>
+          <p class="muted">Ritmo pensado para cerca de 1 hora por dia. Se você já trabalha com o assunto, junte semanas; se está começando do zero, estique.</p>
+          <div class="table-wrap"><table class="tbl plano"><thead><tr><th>Semana</th><th>O que estudar</th><th>Como praticar</th></tr></thead><tbody><tr><th>Semana 1<small>Workspaces, segurança e ciclo de vida</small></th><td>Configurações de Spark, domínio e OneLake; Git, projetos de banco e pipelines de implantação; permissões de workspace, item, linha, coluna e arquivo; mascaramento e rótulos.</td><td>Conecte um workspace do Fabric ao Git e leve uma mudança de desenvolvimento para teste.</td></tr><tr><th>Semana 2<small>Ingestão e transformação em lote</small></th><td>Cargas completas e incrementais, atalhos, espelhamento, pipelines, dataflows, notebooks, T-SQL e PySpark; dados duplicados, ausentes e atrasados.</td><td>Carregue um CSV em um lakehouse, trate duplicados com PySpark e faça uma segunda carga só com os dados novos.</td></tr><tr><th>Semana 3<small>Dados em tempo real</small></th><td>Eventstreams, Eventhouse, KQL, Spark Structured Streaming e funções de janela de tempo.</td><td>Envie dados de exemplo a um eventstream e escreva uma consulta KQL que conte eventos por minuto.</td></tr><tr><th>Semana 4<small>Monitoramento, otimização e simulados</small></th><td>Erros de pipeline, dataflow, notebook, eventhouse e T-SQL; otimização de tabelas do lakehouse, warehouse, Spark e consultas.</td><td>Provoque um erro simples em cada tipo de item e ache a mensagem na tela de monitoramento. Depois, faça simulados.</td></tr></tbody></table></div>
+        </section>
+        <section id="confunde" class="block reveal">
+          <h2>O que mais confunde na prova DP-700</h2>
+          <div class="confs"><div class="conf"><b>Lakehouse x Warehouse x Eventhouse</b><p>O lakehouse guarda arquivos e tabelas, com Spark e leitura por SQL. O warehouse é feito para T-SQL completo. O eventhouse é feito para eventos e KQL.</p></div><div class="conf"><b>Atalho x espelhamento</b><p>O atalho aponta para dados que ficam onde estão. O espelhamento copia e mantém atualizada uma réplica no OneLake.</p></div><div class="conf"><b>Pipeline x notebook</b><p>O pipeline organiza e dispara etapas. O notebook executa código para transformar dados.</p></div><div class="conf"><b>Carga completa x incremental</b><p>A completa traz tudo de novo. A incremental traz só o que mudou desde a última carga.</p></div><div class="conf"><b>Permissão de workspace x de item</b><p>A de workspace vale para o conjunto. A de item libera apenas um objeto, como um lakehouse.</p></div></div>
+          <p class="dica-prova"><b>Dica para o dia da prova:</b> Preste atenção nas palavras do cenário: T-SQL, Spark, tempo real, pouco código ou sem copiar dados. Elas apontam a ferramenta.</p>
+        </section>
+        <section id="vale" class="block reveal">
+          <h2>A DP-700 vale a pena?</h2>
+          <p>Vale a pena para engenheiros de dados que usam ou vão usar o Microsoft Fabric. Ajuda muito saber SQL, o básico de Python e as ideias de modelagem de dados. Se o seu trabalho é mais voltado a modelos semânticos e relatórios, veja a <a href="/certificacoes/dp-600/">DP-600</a>.</p>
+        </section>
+        <section id="compara" class="block reveal">
+          <h2><a href="/certificacoes/dp-600/">DP-600</a> ou DP-700: qual escolher?</h2>
+          <p>A DP-700 é para engenharia de dados: trazer, transformar, organizar e monitorar dados, em lote e em tempo real.</p><p>A <a href="/certificacoes/dp-600/">DP-600</a> é para engenharia de análise: preparar dados para uso, criar modelos semânticos e atender quem faz relatórios.</p><p>As duas usam o Fabric e dividem temas de segurança e ciclo de vida. Comece pela que se parece com o seu trabalho.</p>
+        </section>
         <section id="rota" class="block reveal">
           <h2>Onde ela se encaixa</h2>
           <div class="path graph" data-graph data-edges="DP-900>DP-700;DP-700>DP-600;DP-700>DP-750">

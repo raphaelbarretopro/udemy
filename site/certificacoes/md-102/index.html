@@ -65,7 +65,7 @@
     </section>
 
     <div class="cert-layout">
-      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
+      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#plano">Plano de estudo</a><a href="#confunde">O que mais confunde</a><a href="#vale">Vale a pena?</a><a href="#compara">MD-102 x SC-300</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
       <article class="cert-body">
         <section id="oque" class="block reveal">
           <h2>O que é a MD-102</h2>
@@ -120,6 +120,24 @@
           </ol>
         </section>
 
+        <section id="plano" class="block reveal">
+          <h2>Plano de estudo da MD-102 em 5 semanas</h2>
+          <p class="muted">Ritmo pensado para cerca de 1 hora por dia. Se você já trabalha com o assunto, junte semanas; se está começando do zero, estique.</p>
+          <div class="table-wrap"><table class="tbl plano"><thead><tr><th>Semana</th><th>O que estudar</th><th>Como praticar</th></tr></thead><tbody><tr><th>Semana 1<small>Ingresso e registro de dispositivos</small></th><td>Ingresso e registro no Microsoft Entra, grupos dinâmicos, inscrição no Intune de Windows, Android, iOS e macOS, Acesso Condicional, conformidade, Windows Hello e Windows LAPS.</td><td>Monte uma tabela com dispositivo da empresa e pessoal e escolha o tipo de ingresso e inscrição de cada um.</td></tr><tr><th>Semana 2<small>Implantação e configuração</small></th><td>Windows Autopilot e preparação de dispositivos, página de status, Windows 365, perfis de configuração, filtros, recursos do Intune Suite e ações remotas.</td><td>Em um ambiente de teste, crie um perfil de configuração e atribua-o a um grupo com filtro.</td></tr><tr><th>Semana 3<small>Proteção e atualizações</small></th><td>Antivírus, BitLocker, firewall, redução da superfície de ataque, linhas de base, Defender for Endpoint, anéis de atualização, Autopatch e Hotpatch.</td><td>Crie uma política de BitLocker e encontre onde ficam as chaves de recuperação.</td></tr><tr><th>Semana 4<small>Aplicativos</small></th><td>Implantação de aplicativos, Microsoft 365 Apps, políticas de proteção e de configuração de aplicativos e Acesso Condicional.</td><td>Crie uma política de proteção que impeça copiar dados de um app de trabalho para um pessoal.</td></tr><tr><th>Semana 5<small>Automação, relatórios e simulados</small></th><td>Monitoramento, relatórios, automação e consulta de dispositivos com KQL.</td><td>Faça simulados completos e revise a área de gerenciar e manter dispositivos, a de maior peso.</td></tr></tbody></table></div>
+        </section>
+        <section id="confunde" class="block reveal">
+          <h2>O que mais confunde na prova MD-102</h2>
+          <div class="confs"><div class="conf"><b>Ingresso x registro no Microsoft Entra</b><p>O ingresso (join) é comum em dispositivos da empresa, com login da conta de trabalho. O registro costuma ser usado em dispositivos pessoais.</p></div><div class="conf"><b>Política de conformidade x perfil de configuração</b><p>A conformidade verifica se o dispositivo atende às regras. O perfil aplica configurações.</p></div><div class="conf"><b>MDM x MAM</b><p>MDM gerencia o dispositivo inteiro. MAM protege os dados dentro dos aplicativos, mesmo em um celular pessoal.</p></div><div class="conf"><b>Apagar x retirar</b><p>Apagar (wipe) volta o dispositivo ao padrão de fábrica. Retirar (retire) remove os dados da empresa e mantém os pessoais.</p></div><div class="conf"><b>Atualização de recursos x de qualidade</b><p>A de recursos muda a versão do Windows. A de qualidade traz correções, inclusive de segurança.</p></div></div>
+          <p class="dica-prova"><b>Dica para o dia da prova:</b> Descubra de quem é o dispositivo: da empresa ou da pessoa. Essa informação costuma definir a inscrição e o nível de controle.</p>
+        </section>
+        <section id="vale" class="block reveal">
+          <h2>A MD-102 vale a pena?</h2>
+          <p>Vale a pena para quem dá suporte, administra computadores e celulares ou quer trabalhar com o Microsoft Intune. É uma das provas mais próximas do dia a dia de suporte. Quem nunca viu o Microsoft 365 pode começar pela <a href="/certificacoes/ab-900/">AB-900</a>.</p>
+        </section>
+        <section id="compara" class="block reveal">
+          <h2>MD-102 ou <a href="/certificacoes/sc-300/">SC-300</a>: qual escolher?</h2>
+          <p>A MD-102 trata dos dispositivos: inscrição, configuração, proteção, aplicativos e atualizações com o Intune.</p><p>A <a href="/certificacoes/sc-300/">SC-300</a> trata das identidades: usuários, autenticação, Acesso Condicional, aplicativos e governança no Microsoft Entra.</p><p>Elas se encontram no Acesso Condicional. Se você cuida de computadores e celulares, faça a MD-102; se cuida de contas e acessos, faça a <a href="/certificacoes/sc-300/">SC-300</a>.</p>
+        </section>
         <section id="rota" class="block reveal">
           <h2>Onde ela se encaixa</h2>
           <div class="path graph" data-graph data-edges="AB-900>MD-102">

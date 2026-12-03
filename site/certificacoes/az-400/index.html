@@ -65,7 +65,7 @@
     </section>
 
     <div class="cert-layout">
-      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
+      <nav class="toc" aria-label="Neste guia"><span class="eyebrow">Neste guia</span><a href="#oque">O que é</a><a href="#resumo">Resumo do exame</a><a href="#publico">Para quem é</a><a href="#conteudo">O que cai na prova</a><a href="#preparar">Como se preparar</a><a href="#plano">Plano de estudo</a><a href="#confunde">O que mais confunde</a><a href="#vale">Vale a pena?</a><a href="#compara">AZ-400 x AZ-401</a><a href="#rota">Onde ela se encaixa</a><a href="#faq">Perguntas frequentes</a><a href="#links">Links oficiais</a><a href="#comentarios">Comentários</a></nav>
       <article class="cert-body">
         <section id="oque" class="block reveal">
           <h2>O que é a AZ-400</h2>
@@ -120,6 +120,24 @@
           </ol>
         </section>
 
+        <section id="plano" class="block reveal">
+          <h2>Plano de estudo da AZ-400 em 5 semanas</h2>
+          <p class="muted">Ritmo pensado para cerca de 1 hora por dia. Se você já trabalha com o assunto, junte semanas; se está começando do zero, estique.</p>
+          <div class="table-wrap"><table class="tbl plano"><thead><tr><th>Semana</th><th>O que estudar</th><th>Como praticar</th></tr></thead><tbody><tr><th>Semana 1<small>Processos e colaboração</small></th><td>GitHub Flow, Azure Boards, rastreabilidade, métricas como tempo de ciclo e tempo de recuperação, painéis, wikis, notas de versão e integração com o Teams.</td><td>Ligue um item de trabalho a um commit e a um pull request e siga esse caminho do começo ao fim.</td></tr><tr><th>Semana 2<small>Controle de código-fonte</small></th><td>Estratégias de ramificação, políticas de branch, pull requests, Git LFS, permissões, tags e recuperação ou remoção de dados no Git.</td><td>Proteja o branch principal, abra um pull request e teste o que acontece sem aprovação.</td></tr><tr><th>Semana 3<small>Pipelines</small></th><td>YAML, GitHub Actions, Azure Pipelines, agentes, gatilhos, modelos, testes, cobertura, pacotes, versionamento e aprovações. É a área de maior peso.</td><td>Crie um pipeline com as etapas de compilar, testar e publicar, com aprovação antes da última.</td></tr><tr><th>Semana 4<small>Implantação e infraestrutura como código</small></th><td>Blue-green, canary, anéis, feature flags, slots, hotfix, Bicep, Azure Machine Configuration e Azure Deployment Environments.</td><td>Publique um app com slot de implantação, troque os slots e depois volte à versão anterior.</td></tr><tr><th>Semana 5<small>Segurança, observação e simulados</small></th><td>Entidades de serviço e identidades gerenciadas, segredos, verificação de código e dependências, Azure Monitor e Application Insights.</td><td>Coloque uma verificação de segurança no pipeline e faça simulados completos.</td></tr></tbody></table></div>
+        </section>
+        <section id="confunde" class="block reveal">
+          <h2>O que mais confunde na prova AZ-400</h2>
+          <div class="confs"><div class="conf"><b>Blue-green x canary x anéis</b><p>Blue-green troca entre dois ambientes completos. Canary libera primeiro para uma parte pequena. Anéis liberam para grupos, um depois do outro.</p></div><div class="conf"><b>Agente hospedado x próprio</b><p>O hospedado é mantido pela Microsoft ou pelo GitHub. O próprio é mantido por você e alcança redes internas e programas especiais.</p></div><div class="conf"><b>Feature flag x slot</b><p>A feature flag liga ou desliga um recurso sem nova publicação. O slot guarda outra versão do aplicativo pronta para a troca.</p></div><div class="conf"><b>SemVer x CalVer</b><p>SemVer mostra o tipo de mudança no número da versão. CalVer usa a data.</p></div><div class="conf"><b>Política de branch x portão de versão</b><p>A política controla o que entra no código. O portão controla se uma versão pode avançar para o próximo ambiente.</p></div></div>
+          <p class="dica-prova"><b>Dica para o dia da prova:</b> Metade da prova é sobre pipelines. Leia o YAML da questão com calma: gatilho, condição, dependência e ordem dos estágios.</p>
+        </section>
+        <section id="vale" class="block reveal">
+          <h2>A AZ-400 vale a pena?</h2>
+          <p>Vale a pena só se você consegue fazer a prova antes de 01/02/2027, data de aposentadoria da AZ-400, e já trabalha com DevOps. Se está começando agora, acompanhe a <a href="/certificacoes/az-401/">AZ-401</a>, que está em beta, antes de investir meses nesta prova.</p>
+        </section>
+        <section id="compara" class="block reveal">
+          <h2>AZ-400 ou <a href="/certificacoes/az-401/">AZ-401</a>: qual escolher?</h2>
+          <p>A AZ-400 se aposenta em 01/02/2027. Ela ainda serve para quem está quase pronto e consegue agendar antes dessa data.</p><p>A <a href="/certificacoes/az-401/">AZ-401</a> está em beta e é a nova geração do DevOps Expert. Ela inclui Azure DevOps, GitHub Actions e agentes de IA no ciclo de entrega.</p><p>Regra simples: estudo adiantado e data marcada, AZ-400. Começando do zero, olhe primeiro a <a href="/certificacoes/az-401/">AZ-401</a>.</p>
+        </section>
         <section id="rota" class="block reveal">
           <h2>Onde ela se encaixa</h2>
           <div class="path graph" data-graph data-edges="AZ-104>AZ-400;AI-200>AZ-400;AZ-400>AZ-401">
