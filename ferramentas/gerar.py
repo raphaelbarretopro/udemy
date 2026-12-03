@@ -13,7 +13,7 @@ Saída (dentro de site/):
 
 Uso:  python ferramentas/gerar.py
 """
-import json, os, re, sys
+import json, os, re, subprocess, sys
 from html import escape as e
 from datetime import date
 
@@ -25,7 +25,7 @@ from conteudo_extra import EXTRA
 
 BASE = json.load(open(os.path.join(RAIZ, "ferramentas", "base_learn.json"), encoding="utf-8"))
 DOMINIO = "https://raphaelbarreto.com.br"
-ATUALIZADO = "novembro de 2026"
+ATUALIZADO = "dezembro de 2026"
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
 MESES_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 NIVEIS = ["Fundamentals", "Associate", "Expert", "Specialty", "Business"]
@@ -84,6 +84,13 @@ def ld_script(*nos):
 ORDEM_TRILHA = list(TRILHAS)
 CERTS.sort(key=lambda c: (ORDEM_TRILHA.index(c["trilha"]), ORDEM_NIVEL[c["nivel"]], c["codigo"]))
 POR = {c["codigo"]: c for c in CERTS}
+# Encerradas pela Microsoft: a página continua no ar com o aviso, mas saem do catálogo, das rotas e das contagens
+TODAS = CERTS
+CERTS = [c for c in TODAS if c["status"] != "aposentada"]
+ATIVAS = {c["codigo"] for c in CERTS}
+for c in TODAS:
+    c["depois"] = [x for x in c["depois"] if x in ATIVAS]
+    c["antes"] = [x for x in c["antes"] if x in ATIVAS]
 
 # ---------------------------------------------------------------- partes comuns
 def head(titulo, desc, url, extra="", imagem="/assets/og/certificacoes.jpg"):
@@ -129,7 +136,7 @@ def head(titulo, desc, url, extra="", imagem="/assets/og/certificacoes.jpg"):
     <a class="brand" href="/" aria-label="Início"><span class="brand-mark">RB</span><span class="brand-name">Raphael Barreto</span></a>
     <nav class="topnav" aria-label="Seções">
       <a href="/">Simulados</a>
-      <a href="/certificacoes/" class="nav-hot">Certificações <span class="nav-badge">50</span></a>
+      <a href="/certificacoes/" class="nav-hot">Certificações <span class="nav-badge">{len(CERTS)}</span></a>
       <a href="/certificacoes/#quiz">Qual fazer?</a>
     </nav>
     <a class="btn btn-sm btn-glow" href="#alerta">Receber cupons</a>
@@ -182,6 +189,7 @@ def badge_nivel(n): return f'<span class="lvl lvl-{n.lower()}">{n}</span>'
 
 def badge_status(c):
     if c["status"] == "aposentando": return f'<span class="tag warn">Aposenta em {data_br(c["aposenta"])}</span>'
+    if c["status"] == "aposentada": return f'<span class="tag warn">Encerrada em {data_br(c["aposenta"])}</span>'
     if c["status"] == "beta": return '<span class="tag soon">Beta</span>'
     return ""
 
@@ -213,7 +221,7 @@ ROTAS = [
     ("ia", ["AI-901"], ["AI-103", "AI-300"], ["AI-500"], "Apps generativos, agentes, MLOps e sistemas multiagente."),
     ("dados", ["DP-900"], ["PL-300", "DP-300", "DP-700", "DP-750", "DP-420"], ["DP-600", "DP-800"], "Power BI, bancos de dados, Fabric, Databricks, Cosmos DB e IA no SQL."),
     ("seguranca", ["SC-900"], ["SC-200", "SC-300", "SC-401", "SC-500"], ["SC-100"], "Operações de segurança, identidade, proteção de dados e nuvem."),
-    ("m365", ["AB-900"], ["MD-102", "MS-700", "AB-650"], ["MS-721", "MS-102"], "Dispositivos, Teams, Copilot e administração do locatário. A MS-102 se aposenta em 30/11/2026."),
+    ("m365", ["AB-900"], ["MD-102", "MS-700", "AB-650"], ["MS-721"], "Dispositivos, Teams, Copilot e administração do locatário. A MS-102 foi encerrada pela Microsoft em 30/11/2026."),
     ("power", ["PL-900"], ["AB-410", "AB-620"], ["AB-400", "AB-100"], "Apps, automação, agentes no Copilot Studio e extensões com código."),
     ("dynamics", ["MB-800", "MB-230", "AB-210", "MB-310", "AB-330"], ["MB-820", "AB-250", "MB-500"], ["AB-100"], "ERP e CRM: comece pelo módulo com que você trabalha. A AB-100 aceita qualquer uma dessas Associate como pré-requisito."),
     ("negocios", ["AB-730"], ["AB-731"], ["AB-100"], "Uso, liderança e arquitetura de IA em negócios."),
@@ -262,6 +270,7 @@ def pagina_guia():
     aposent = [c for c in CERTS if c["status"] == "aposentando"]
     betas = [c for c in CERTS if c["status"] == "beta"]
     alertas = "".join(f'<li><a href="/certificacoes/{c["id"]}/"><b>{c["codigo"]}</b> {e(c["nomePt"])}</a> se aposenta em <b>{data_br(c["aposenta"])}</b>.</li>' for c in sorted(aposent, key=lambda c: c["aposenta"]))
+    alertas += "".join(f'<li><a href="/certificacoes/{c["id"]}/"><b>{c["codigo"]}</b> {e(c["nomePt"])}</a> foi encerrada em <b>{data_br(c["aposenta"])}</b>.</li>' for c in TODAS if c["status"] == "aposentada")
     alertas += "".join(f'<li><a href="/certificacoes/{c["id"]}/"><b>{c["codigo"]}</b> {e(c["nomePt"])}</a> está em <b>beta</b>.</li>' for c in betas)
     rotas = ""
     for tk, ini, meio, fim, nota in ROTAS:
@@ -287,7 +296,7 @@ def pagina_guia():
         {"@type": "ListItem", "position": 1, "name": "Início", "item": DOMINIO + "/"},
         {"@type": "ListItem", "position": 2, "name": "Certificações", "item": DOMINIO + "/certificacoes/"}]}
     html = head(f"Certificações Microsoft {ANO}: as {total} explicadas em português",
-                f"Guia com as {total} certificações Microsoft ativas: Azure, IA, dados, segurança, Microsoft 365, Power Platform e Dynamics 365. Rotas, níveis, pesos da prova e quiz para escolher a sua.",
+                f"As {total} certificações Microsoft explicadas em português: o que cai, pesos da prova, rotas por área e um quiz para escolher a sua.",
                 "/certificacoes/", ld_script(PESSOA, SITE_LD, ld, bc))
     html += f"""
   <main id="topo">
@@ -518,6 +527,13 @@ def faq_cert(c):
     add(f"Tem simulado da {cod} em português?", e(t), t)
 
     # 8. Aposentadoria / beta
+    if c["status"] == "aposentada":
+        t = f"Não. A Microsoft encerrou a certificação e o exame {cod} em {data_br(c['aposenta'])}."
+        h = e(t)
+        if c["depois"]:
+            t += f" Para quem vai estudar agora, vale olhar {nomes(c['depois'])}."
+            h += f" Para quem vai estudar agora, vale olhar {links(c['depois'])}."
+        return [(f"Ainda dá para fazer a {cod}?", h, t)]
     if c["status"] == "aposentando" and c["aposenta"]:
         t = f"Sim. A Microsoft vai aposentar a {cod} em {data_br(c['aposenta'])}. Quem já tem a certificação continua com ela até a data de validade."
         h = e(t)
@@ -538,6 +554,8 @@ def pagina_cert(c):
     alerta = ""
     if c["status"] == "aposentando":
         alerta = f'<div class="alert reveal">⚠️ Esta certificação e o exame se aposentam em <b>{data_br(c["aposenta"])}</b>. Depois dessa data, não será possível obtê-la. {"Veja as alternativas em “Onde ela se encaixa”." if c["depois"] else ""}</div>'
+    elif c["status"] == "aposentada":
+        alerta = f'<div class="alert reveal">⛔ A Microsoft encerrou esta certificação e o exame em <b>{data_br(c["aposenta"])}</b>. Não é mais possível fazer a prova. {"Veja a alternativa em “Onde ela se encaixa”." if c["depois"] else ""} O conteúdo abaixo fica só para consulta.</div>'
     elif c["status"] == "beta":
         alerta = '<div class="alert info reveal">🧪 Exame em <b>beta</b>: o conteúdo ainda pode mudar e o resultado sai algumas semanas depois da prova.</div>'
     linhas = [("Selo", f'<img class="selo-sm" src="{c["selo"]}" alt="" width="44" height="44"> {e(c["nome"])}'), ("Certificação", e(c["nome"])), ("Código do exame", c["codigo"]), ("Nível", badge_nivel(c["nivel"])), ("Trilha", f"{ic} {e(tn)}"),
@@ -556,7 +574,13 @@ def pagina_cert(c):
         </div>"""
     antes = "".join(link_cert(x) for x in c["antes"]) or '<span class="muted small">Ponto de partida, sem etapa anterior</span>'
     depois = "".join(link_cert(x) for x in c["depois"]) or '<span class="muted small">Topo desta trilha</span>'
-    rel = [x for x in CERTS if x["trilha"] == c["trilha"] and x["codigo"] != c["codigo"]][:6]
+    # 6 da mesma trilha em rodízio (todas recebem links) + até 3 vizinhas de outras trilhas
+    mesma = [x for x in TODAS if x["trilha"] == c["trilha"] and (x["codigo"] in ATIVAS or x is c)]
+    i = mesma.index(c)
+    rel = (mesma[i + 1:] + mesma[:i])[:6]
+    viz = [x for x in CERTS if x is not c and x not in rel and x["trilha"] != c["trilha"]
+           and (x["codigo"] in c["depois"] + c["antes"] or c["codigo"] in x["depois"] + x["antes"])]
+    rel += viz[:3]
     relacionadas = "".join(card_cert(x) for x in rel)
     toc = [("oque", "O que é"), ("resumo", "Resumo do exame"), ("publico", "Para quem é"), ("conteudo", "O que cai na prova"),
            ("preparar", "Como se preparar"), ("rota", "Onde ela se encaixa"), ("faq", "Perguntas frequentes"), ("links", "Links oficiais"), ("comentarios", "Comentários")]
@@ -574,7 +598,11 @@ def pagina_cert(c):
     else:
         titulo = f"{c['codigo']} {curto}: o que cai na prova"
         if len(titulo) > 62: titulo = f"{c['codigo']}: guia da prova em português ({ANO})"
-        desc = f"Guia da {c['codigo']} ({c['nomePt']}) em português: o que cai na prova com os pesos oficiais, duração, idioma, pré-requisitos e por onde começar a estudar."
+        desc = f"{c['codigo']} ({c['nomePt']}): o que cai na prova, pesos oficiais, duração, idioma e por onde começar a estudar, em português."
+        if c["status"] == "aposentada":
+            titulo = f"{c['codigo']} foi encerrada: o que fazer agora"
+            desc = f"A Microsoft encerrou a {c['codigo']} ({c['nomePt']}) em {data_br(c['aposenta'])}. Veja o que muda e qual certificação estudar no lugar."
+        if len(desc) > 160: desc = f"{c['codigo']}: o que cai na prova, pesos oficiais, duração, idioma e por onde começar a estudar, em português."
     cred = {"@type": "EducationalOccupationalCredential", "@id": url + "#credencial", "name": c["nome"], "alternateName": c["codigo"],
             "credentialCategory": "certification", "educationalLevel": c["nivel"],
             "competencyRequired": [d["nome"] for d in c["dominios"]], "recognizedBy": {"@type": "Organization", "name": "Microsoft"}, "url": c["learn"]}
@@ -668,7 +696,7 @@ def pagina_cert(c):
     </div>
 
     <section class="section" id="relacionadas">
-      <header class="section-head reveal"><span class="eyebrow">Mesma trilha</span><h2>Outras certificações de {e(tn)}</h2></header>
+      <header class="section-head reveal"><span class="eyebrow">{e(tn)} e próximos passos</span><h2>Certificações relacionadas</h2></header>
       <div class="cgrid">{relacionadas}</div>
       <p style="margin-top:20px"><a class="btn btn-ghost" href="/certificacoes/">Ver todas as {len(CERTS)} certificações</a></p>
     </section>
@@ -690,18 +718,68 @@ def atalho(destino):
 <meta http-equiv="refresh" content="0;url={destino}"></head><body><a href="{destino}">Continuar</a></body></html>
 """
 
+# ---------------------------------------------------------------- página inicial
+def dados_site():
+    """Lê site/assets/dados.js com o Node."""
+    js = ("global.window={};const fs=require('fs');eval(fs.readFileSync(process.argv[1],'utf8'));"
+          "process.stdout.write(JSON.stringify({s:window.SITE,l:window.SIMULADOS,d:window.DEPOIMENTOS,n:window.NUMEROS_UDEMY}))")
+    r = subprocess.run(["node", "-e", js, os.path.join(SITE, "assets", "dados.js")], capture_output=True, check=True)
+    return json.loads(r.stdout.decode("utf-8"))
+
+def mil(n): return f"{n:,}".replace(",", ".")
+
+def pagina_inicial():
+    """Escreve simulados, depoimentos e números dentro do index.html (entre os marcadores gerar:).
+    O app.js redesenha tudo no navegador; cupom e preço ficam só lá, porque vencem."""
+    d = dados_site()
+    ms = [x for x in d["l"] if x["trilha"] == "microsoft"]
+    questoes = sum(c.get("questoes", 0) for x in ms if x["status"] == "disponivel" for c in x["cursos"])
+    cards = ""
+    for x in ms:
+        pronto = x["status"] == "disponivel"
+        meta = vols = ""
+        if pronto:
+            meta = f'<div class="meta"><span><b>{mil(sum(c.get("questoes", 0) for c in x["cursos"]))}</b> questões</span></div>'
+            vols = "".join(f'<a class="vol{" main" if i == 0 else ""}" href="{e(c["url"])}" target="_blank" rel="noopener"><span>{e(c["rotulo"])}</span></a>' for i, c in enumerate(x["cursos"]))
+            vols = f'<div class="vols">{vols}</div>'
+        cards += (f'<article class="card{"" if pronto else " soon"}" id="{x["id"]}"><div class="card-top"><span class="code">{x["codigo"]}</span>'
+                  f'{"" if pronto else "<span class=" + chr(34) + "tag soon" + chr(34) + ">Em breve na Udemy</span>"}</div>'
+                  f'<div><h3>{e(x["nome"])}</h3><p class="desc">{e(x["resumo"])}</p></div>{meta}'
+                  f'<a class="guide-link" href="/certificacoes/{x["id"]}/">Ver o guia da {x["codigo"]} →</a>{vols}</article>')
+    reviews = "".join(f'<article class="review"><blockquote>“{e(r["texto"])}”</blockquote><footer>{e(r["nome"])} · {e(r["exame"])}</footer></article>'
+                      for r in d["d"] if r.get("trilha") != "aws")
+    p = os.path.join(SITE, "index.html")
+    h = open(p, encoding="utf-8", newline="").read()
+    nl = "\r\n" if "\r\n" in h else "\n"
+    def troca(nome, txt):
+        nonlocal h
+        h, n = re.subn(rf"(<!--gerar:{nome}-->).*?(<!--/gerar:{nome}-->)", lambda m: m.group(1) + txt + m.group(2), h, flags=re.S)
+        assert n, f"marcador {nome} não encontrado"
+    troca("cards", cards); troca("reviews", reviews)
+    total = len(CERTS)
+    for chave, n in (("alunos", d["s"]["stats"]["alunos"]), ("questoes", questoes), ("certificacoes", total)):
+        h = re.sub(rf'(data-count="{chave}">)[\d.]+', rf"\g<1>{mil(n)}", h)
+    h = re.sub(r"(nav-badge\">)\d+", rf"\g<1>{total}", h)
+    h = re.sub(r"\b(as|das) \d+ certificações", rf"\1 {total} certificações", h)
+    h = re.sub(r"ativas em [a-zç]+ de \d{4}", f"ativas em {ATUALIZADO}", h)
+    open(p, "w", encoding="utf-8", newline="").write(h)
+    q = os.path.join(SITE, "assets", "dados.js")
+    s = open(q, encoding="utf-8", newline="").read()
+    open(q, "w", encoding="utf-8", newline="").write(re.sub(r"(certificacoes: )\d+( \})", rf"\g<1>{total}\2", s))
+
 if __name__ == "__main__":
     dados = dict(atualizado=ATUALIZADO, trilhas={k: dict(nome=v[0], icone=v[1]) for k, v in TRILHAS.items()},
                  certificacoes=[{k: c[k] for k in ("codigo", "id", "nomePt", "nome", "trilha", "nivel", "status", "aposenta", "resumo", "minutos", "ptbr", "antes", "depois", "selo")} for c in CERTS])
     grava("assets/certificacoes.json", json.dumps(dados, ensure_ascii=False, separators=(",", ":")))
     grava("certificacoes/index.html", pagina_guia())
-    for c in CERTS:
+    for c in TODAS:
         grava(f"certificacoes/{c['id']}/index.html", pagina_cert(c))
         grava(f"{c['id']}/index.html", atalho(f"/certificacoes/{c['id']}/"))
     hoje = date.today().isoformat()
-    urls = ["/", "/certificacoes/"] + [f"/certificacoes/{c['id']}/" for c in CERTS]
+    urls = ["/", "/certificacoes/"] + [f"/certificacoes/{c['id']}/" for c in TODAS]
     grava("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"  <url><loc>{DOMINIO}{u}</loc><lastmod>{hoje}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     grava("robots.txt", "# raphaelbarreto.com.br\nUser-agent: *\nAllow: /\n\n# Parâmetros que só mudam a visão da mesma página\n"
           f"Disallow: /*?metas=\nDisallow: /*?diag=\n\nSitemap: {DOMINIO}/sitemap.xml\n")
+    pagina_inicial()
     print(f"OK: {len(CERTS)} páginas de certificação + guia + sitemap geradas em site/")

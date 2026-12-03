@@ -298,7 +298,7 @@ EXTRA = {
     compara=("SC-200", "SC-300 ou SC-200?", [
         "A SC-300 protege a porta de entrada: contas, autenticação e acessos no Microsoft Entra. A SC-200 investiga e responde quando algo já aconteceu, com o Sentinel e o Defender XDR.",
         "Quem administra o Microsoft 365 ou o Azure no dia a dia costuma aproveitar mais a SC-300.",
-        "As duas abrem caminho para a SC-100 (arquiteto de segurança). A SC-300 também é uma das opções aceitas para a MS-102 (administrador do Microsoft 365).",
+        "As duas abrem caminho para a SC-100 (arquiteto de segurança).",
     ]),
     dica="Em perguntas sobre acesso condicional, monte a política na cabeça na ordem do portal: quem (usuários), o quê (apps), quando (condições) e então (controles). A alternativa que pula uma dessas partes costuma estar incompleta.",
 ),

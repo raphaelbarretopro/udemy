@@ -417,7 +417,7 @@ C["AB-650"] = dict(
         ("Gerenciar e proteger serviços de IA no Microsoft 365", ["Microsoft 365 Copilot", "Agentes e Agent 365", "Monitoramento de IA"]),
     ])
 C["MS-102"] = dict(
-    nome_pt="Administrador do Microsoft 365", trilha="m365", nivel="Expert", status="aposentando", aposenta="2026-11-30",
+    nome_pt="Administrador do Microsoft 365", trilha="m365", nivel="Expert", status="aposentada", aposenta="2026-11-30",
     resumo="Locatário do Microsoft 365, identidade com Entra, segurança com Defender XDR e conformidade com Purview.",
     publico="Administradores experientes que gerenciam todo o ambiente Microsoft 365.",
     prereq="Ter uma destas: MD-102, MS-700, SC-300 ou SC-401.", antes=["MD-102", "MS-700", "SC-300", "SC-401"], depois=["AB-650"],

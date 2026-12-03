@@ -38,7 +38,7 @@ window.SITE = {
   precoOriginal: "R$ 79,90",
 
   /* "questoes" é calculado sozinho a partir dos simulados visíveis */
-  stats: { alunos: 360, avaliacoes: 58, certificacoes: 50 }
+  stats: { alunos: 360, avaliacoes: 58, certificacoes: 49 }
 };
 
 window.SIMULADOS = [
