@@ -888,7 +888,14 @@ _FONTES = re.compile(r'<link href="(https://fonts\.googleapis\.com/css2[^"]+)" r
 _UM = r'<link rel="stylesheet" href="/assets/[\w-]+\.css(?:\?v=\w+)?">'
 _CSS = re.compile(_UM + r'(?:\s*' + _UM + ')*')
 _DENTRO = re.compile(r'<style id="pacote">.*?</style>', re.S)
+_SCRIPTS = re.compile(r'<script(?: defer)? src="/assets/[\w-]+\.js"></script>(?:\s*<script(?: defer)? src="/assets/[\w-]+\.js"></script>)*')
 _pacotes = {}
+
+def carregador(lista):
+    """Baixa os scripts, em ordem, só depois que a tela apareceu. No fim avisa com o evento rb:pronto."""
+    return ('<script id="carrega">(function(l){var f=0;function vai(){if(f)return;f=1;var n=l.length;l.forEach(function(u){var s=document.createElement("script");'
+            's.src=u;s.async=false;s.onload=s.onerror=function(){--n||dispatchEvent(new Event("rb:pronto"))};document.body.appendChild(s)})}'
+            'requestAnimationFrame(function(){setTimeout(vai,0)});setTimeout(vai,1500)})(' + json.dumps(lista, separators=(",", ":")) + ')</script>')
 
 def pacote(nome):
     """Junta os estilos que a página usa, sem comentários, para ir dentro do próprio HTML."""
@@ -904,7 +911,7 @@ def acelera(html, nome=None):
     html = (_DENTRO if _DENTRO.search(html) else _CSS).sub(lambda m: pacote(nome), html, count=1)
     if '<style id="pacote">' not in html: return html
     html = _FONTES.sub(lambda m: f'<link href="{m[1]}" rel="stylesheet" media="print" onload="this.media=\'all\'">', html)
-    return re.sub(r'<script src="(/assets/[\w-]+\.js)"></script>', r'<script defer src="\1"></script>', html)
+    return _SCRIPTS.sub(lambda m: carregador(re.findall(r'src="(/assets/[\w-]+\.js)"', m[0])), html, count=1)
 
 def grava(rel, conteudo):
     if rel.endswith(".html"): conteudo = acelera(conteudo)

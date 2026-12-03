@@ -27,10 +27,19 @@
     const ROTULOS = ["AZ-900", "SC-900", "AI-901", "DP-900", "PL-900", "AB-900", "AZ-104", "SC-200", "PL-300", "AI-103"];
     let W = 0, H = 0, agents = [], mouse = { x: -9999, y: -9999, on: false };
     const N = mobile ? 26 : 64;
-    function resize() {
-      W = innerWidth; H = innerHeight;
+    function resize(w, h) {
+      W = w; H = h;
       cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + "px"; cv.style.height = H + "px";
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    // Rótulo desenhado uma vez, fora da página; a cada quadro é só copiado
+    function placa(texto, cor) {
+      const img = document.createElement("canvas"), g = img.getContext("2d"), w = 48, h = 19;
+      img.width = w * DPR; img.height = h * DPR; g.scale(DPR, DPR); g.globalAlpha = .55;
+      g.fillStyle = "rgba(10,12,28,.85)"; g.strokeStyle = cor; g.lineWidth = 1;
+      g.beginPath(); g.roundRect(2, 2, w - 4, 15, 7); g.fill(); g.stroke();
+      g.font = "600 10px Arial, sans-serif"; g.textAlign = "center"; g.fillStyle = "#e8ecff"; g.fillText(texto, w / 2, 13);
+      return { img, w, h };
     }
     function make(i) {
       const a = Math.random() * Math.PI * 2, sp = .6 + Math.random() * .8;
@@ -41,9 +50,17 @@
     // Forte no topo, discreto atrás do conteúdo
     const fade = () => { cv.style.opacity = scrollY < innerHeight * .6 ? ".85" : ".28"; };
     cv.style.transition = "opacity .8s ease";
-    const inicia = () => { resize(); agents = Array.from({ length: N }, (_, i) => make(i)); fade(); requestAnimationFrame(tick); };
+    // O ResizeObserver entrega o tamanho pronto, sem forçar o navegador a medir a tela
+    const inicia = () => {
+      cv.style.opacity = ".85";
+      new ResizeObserver(([x]) => {
+        const r = x.contentRect;
+        if (!r.width || !r.height || (r.width === W && r.height === H)) return;
+        resize(r.width, r.height);
+        if (!agents.length) { agents = Array.from({ length: N }, (_, i) => make(i)); requestAnimationFrame(tick); }
+      }).observe(cv.parentElement);
+    };
     addEventListener("scroll", fade, { passive: true });
-    addEventListener("resize", resize);
     addEventListener("pointermove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; }, { passive: true });
     addEventListener("pointerleave", () => { mouse.on = false; });
 
@@ -89,10 +106,8 @@
         ctx.fillStyle = a.c; ctx.shadowColor = a.c; ctx.shadowBlur = mobile ? 0 : 10;
         ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
         if (a.label) {
-          ctx.font = "600 10px Inter, sans-serif"; const w = ctx.measureText(a.label).width + 10;
-          ctx.globalAlpha = .55; ctx.fillStyle = "rgba(10,12,28,.85)"; ctx.strokeStyle = a.c; ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.roundRect(a.x + 6, a.y - 18, w, 15, 7); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = "#e8ecff"; ctx.fillText(a.label, a.x + 11, a.y - 7); ctx.globalAlpha = 1;
+          const p = a.placa || (a.placa = placa(a.label, a.c));
+          ctx.drawImage(p.img, a.x + 4, a.y - 20, p.w, p.h);
         }
       }
       requestAnimationFrame(tick);

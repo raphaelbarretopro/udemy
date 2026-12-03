@@ -97,7 +97,7 @@
     host.addEventListener("pointerleave", () => (g._anims || []).forEach(a => a.playbackRate = 1));
   });
   document.fonts && document.fonts.ready.then(redrawAll);
-  addEventListener("load", redrawAll);
+  addEventListener("load", redrawAll); addEventListener("rb:pronto", redrawAll);
   // redesenha quando as animações de entrada terminam
   setTimeout(redrawAll, 1200);
 })();

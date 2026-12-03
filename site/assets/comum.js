@@ -296,6 +296,5 @@
 
   window.RB = { $, $$, esc, fmt, track, toast, byId, couponActive, courseUrl, couponChip, totalQ, daysLeft, deadline, simFor, simSoon, notifyFor, observeReveal, attachTilt, reduced, params };
   // Inicializa depois que os scripts específicos da página rodarem
-  addEventListener("DOMContentLoaded", () => { observeReveal(); attachTilt(); });
-  if (document.readyState !== "loading") setTimeout(() => { observeReveal(); attachTilt(); });
+  addEventListener("rb:pronto", () => { observeReveal(); attachTilt(); });
 })();

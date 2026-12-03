@@ -1174,13 +1174,6 @@ html:not(.vivo) .avatar::before,html:not(.vivo) .cert-hero *,html:not(.vivo) .ce
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script defer src="/assets/dados.js"></script>
-  <script defer src="/assets/comum.js"></script>
-  <script defer src="/assets/efeitos.js"></script>
-  <script defer src="/assets/vitrine.js"></script>
-  <script defer src="/assets/app.js"></script>
-  <script defer src="/assets/social.js"></script>
-  <script defer src="/assets/stories.js"></script>
-  <script defer src="/assets/quiz.js"></script>
+  <script id="carrega">(function(l){var f=0;function vai(){if(f)return;f=1;var n=l.length;l.forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;s.onload=s.onerror=function(){--n||dispatchEvent(new Event("rb:pronto"))};document.body.appendChild(s)})}requestAnimationFrame(function(){setTimeout(vai,0)});setTimeout(vai,1500)})(["/assets/dados.js","/assets/comum.js","/assets/efeitos.js","/assets/vitrine.js","/assets/app.js","/assets/social.js","/assets/stories.js","/assets/quiz.js"])</script>
 </body>
 </html>
