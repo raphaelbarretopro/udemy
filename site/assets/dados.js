@@ -109,6 +109,7 @@ window.SIMULADOS = [
     id: "ab-900", trilha: "microsoft", codigo: "AB-900",
     nome: "Microsoft 365 Copilot & Agents",
     resumo: "Administração do Microsoft 365 Copilot e de agentes.",
+    simuladoGratis: "/simulado-ab-900/",
     nivel: "Iniciante", status: "em-breve", cursos: []
   },
 
