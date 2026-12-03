@@ -29,7 +29,7 @@ window.SITE = {
   formEndpoint: "",
 
   /* Opcional: medição */
-  ga4: "",         // ex.: "G-XXXXXXX"
+  ga4: "G-Y5JEJYWB8E", // só carrega depois que o visitante aceita o aviso de cookies
   metaPixel: "",   // ex.: "123456789012345"
 
   /* Simulado em destaque na "Oferta da semana" (id de um item abaixo) */

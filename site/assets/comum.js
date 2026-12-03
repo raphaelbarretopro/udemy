@@ -16,18 +16,53 @@
   const params = new URLSearchParams(location.search);
   const fmt = (n) => Number(n).toLocaleString("pt-BR");
 
-  /* ---------- Medição (GA4 / Meta Pixel opcionais) ---------- */
-  if (S.ga4) {
-    const s = document.createElement("script");
-    s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(S.ga4);
-    document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { dataLayer.push(arguments); };
-    gtag("js", new Date()); gtag("config", S.ga4);
-  }
-  if (S.metaPixel) {
-    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
-    fbq("init", S.metaPixel); fbq("track", "PageView");
+  /* ---------- Medição (GA4 / Meta Pixel), só com a permissão do visitante ---------- */
+  const CHAVE_MED = "rb_medicao";
+  const lerMed = () => { try { return localStorage.getItem(CHAVE_MED); } catch (e) { return null; } };
+  const gravarMed = (v) => { try { localStorage.setItem(CHAVE_MED, v); } catch (e) {} };
+  const ligarMedicao = () => {
+    if (S.ga4) {
+      const s = document.createElement("script");
+      s.async = true; s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(S.ga4);
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag("js", new Date());
+      gtag("config", S.ga4, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    }
+    if (S.metaPixel) {
+      !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+      fbq("init", S.metaPixel); fbq("track", "PageView");
+    }
+  };
+  const apagarCookiesMed = () => {
+    const host = location.hostname, dominios = ["", "; domain=" + host, "; domain=." + host];
+    document.cookie.split(";").map(c => c.split("=")[0].trim()).filter(n => /^_ga|^_fbp/.test(n))
+      .forEach(n => dominios.forEach(d => { document.cookie = n + "=; Max-Age=0; path=/" + d; }));
+  };
+  const avisoCookies = () => {
+    if ($("#avisoCookies")) return;
+    const el = document.createElement("section");
+    el.id = "avisoCookies"; el.className = "aviso-cookies"; el.setAttribute("aria-label", "Aviso de cookies");
+    el.innerHTML = `<p><b>Posso contar a sua visita?</b> Com a sua permissão, o Google Analytics usa cookies para mostrar quais páginas ajudam mais. Se recusar, o site funciona igual.</p>
+      <div><button type="button" class="btn" data-med="nao">Recusar</button><button type="button" class="btn" data-med="sim">Aceitar</button></div>`;
+    el.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-med]"); if (!b) return;
+      const antes = lerMed(); gravarMed(b.dataset.med); el.remove();
+      if (b.dataset.med === "sim") { if (!window.gtag) ligarMedicao(); }
+      else if (antes === "sim") { if (S.ga4) window["ga-disable-" + S.ga4] = true; apagarCookiesMed(); location.reload(); }
+    });
+    document.body.appendChild(el);
+  };
+  if (S.ga4 || S.metaPixel) {
+    const med = lerMed();
+    if (med === "sim") ligarMedicao(); else if (med !== "nao") avisoCookies();
+    const rodape = $("footer");
+    if (rodape) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "link-cookies"; b.textContent = "Preferências de cookies";
+      b.addEventListener("click", avisoCookies); rodape.appendChild(b);
+    }
   }
   const track = (name, data = {}) => {
     try { window.gtag && gtag("event", name, data); } catch (e) {}
