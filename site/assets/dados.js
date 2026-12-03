@@ -95,7 +95,8 @@ window.SIMULADOS = [
   {
     id: "pl-900", trilha: "microsoft", codigo: "PL-900",
     nome: "Power Platform Fundamentals",
-    resumo: "Power Apps, Power Automate, Power BI e Copilot Studio.",
+    resumo: "Power Apps, Power Automate e Copilot Studio.",
+    simuladoGratis: "/simulado-pl-900/",
     nivel: "Iniciante", status: "em-breve", cursos: []
   },
   {
