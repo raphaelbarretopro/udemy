@@ -308,3 +308,13 @@
 
 /* topo visível desde o primeiro desenho (só desliza); melhora o LCP */
 .hero .reveal,.cert-hero .reveal{opacity:1}
+
+/* cupons em slides (página inicial) */
+.offers-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:28px;overscroll-behavior-x:contain}
+.offers-track::-webkit-scrollbar{display:none}
+.offers-track .offer{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.offers-dots{display:flex;justify-content:center;gap:2px;margin-top:14px}
+.offers-dots button{display:grid;place-items:center;min-width:32px;height:32px;padding:0 4px;background:none;border:0;cursor:pointer}
+.offers-dots i{display:block;width:10px;height:10px;border-radius:999px;background:rgba(255,255,255,.28);transition:width .3s,background .3s}
+.offers-dots button:hover i{background:rgba(255,255,255,.55)}
+.offers-dots .on i{width:28px;background:linear-gradient(90deg,#4f8cff,#7c5cff)}
