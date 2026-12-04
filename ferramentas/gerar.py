@@ -34,10 +34,12 @@ from simulados_gratis import SIMULADOS_GRATIS
 from simulados_formatos import FORMATOS
 from simulado_pl900 import PL900
 from simulado_ab900 import AB900
+from simulado_dp900 import DP900
 for _c, _qs in SIMULADOS_GRATIS.items():
     SIMULADOS_GRATIS[_c] = [FORMATOS.get(_c, {}).get(_i, _q) for _i, _q in enumerate(_qs)]
 SIMULADOS_GRATIS["PL-900"] = PL900
 SIMULADOS_GRATIS["AB-900"] = AB900
+SIMULADOS_GRATIS["DP-900"] = DP900
 from artigos import ARTIGOS
 
 BASE = json.load(open(os.path.join(RAIZ, "ferramentas", "base_learn.json"), encoding="utf-8"))

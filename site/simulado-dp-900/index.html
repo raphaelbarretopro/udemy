@@ -1,0 +1,1221 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Simulado DP-900 grátis em português: 20 questões</title>
+  <meta name="description" content="Faça o simulado DP-900 grátis e online: 20 questões em português, em 6 formatos: única, múltipla, sim ou não, listas e arrastar. Resposta explicada e sem cadastro.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="author" content="Raphael Barreto">
+  <meta name="theme-color" content="#07080f">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Simulado DP-900 grátis em português: 20 questões">
+  <meta property="og:description" content="Faça o simulado DP-900 grátis e online: 20 questões em português, em 6 formatos: única, múltipla, sim ou não, listas e arrastar. Resposta explicada e sem cadastro.">
+  <meta property="og:url" content="https://raphaelbarreto.com.br/simulado-dp-900/">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="https://raphaelbarreto.com.br/assets/og/dp-900.jpg">
+  <meta property="og:image:secure_url" content="https://raphaelbarreto.com.br/assets/og/dp-900.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Simulado DP-900 grátis em português: 20 questões">
+  <meta property="og:site_name" content="Raphael Barreto · Simulados Microsoft">
+  <meta name="twitter:image" content="https://raphaelbarreto.com.br/assets/og/dp-900.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://raphaelbarreto.com.br/simulado-dp-900/">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style id="pacote">:root{
+--bg:#07080f;
+--bg2:#0d1020;
+--ink:#eef1ff;
+--ink2:#a9b0cc;
+--ink3:#858cab;
+--line:rgba(255,255,255,.09);
+--glass:rgba(255,255,255,.045);
+--glass2:rgba(255,255,255,.075);
+--ms:#4f8cff;      
+--ms2:#7c5cff;
+--aws:#ff9a3c;     
+--aws2:#ff5f6d;
+--ok:#34d399;
+--radius:22px;
+--maxw:1120px;
+--display:"Space Grotesk","Grotesk reserva",system-ui,sans-serif;
+--body:"Inter","Inter reserva",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+--ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+margin:0;background:var(--bg);color:var(--ink);
+font:400 16px/1.6 var(--body);
+-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.02em;line-height:1.08;margin:0}
+p{margin:0}
+img{max-width:100%;display:block}
+::selection{background:var(--ms);color:#fff}
+:focus-visible{outline:2px solid var(--ms);outline-offset:3px;border-radius:8px}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform}
+.b1{width:55vmax;height:55vmax;left:-15vmax;top:-20vmax;background:radial-gradient(circle,var(--ms) 0%,transparent 65%);animation:float1 22s var(--ease) infinite alternate}
+.b2{width:50vmax;height:50vmax;right:-18vmax;top:10vh;background:radial-gradient(circle,var(--aws) 0%,transparent 65%);opacity:.38;animation:float2 26s var(--ease) infinite alternate}
+.b3{width:45vmax;height:45vmax;left:20vw;bottom:-25vmax;background:radial-gradient(circle,var(--ms2) 0%,transparent 65%);opacity:.4;animation:float3 30s var(--ease) infinite alternate}
+@keyframes float1{to{transform:translate(12vw,10vh) scale(1.15)}}
+@keyframes float2{to{transform:translate(-14vw,20vh) scale(.9)}}
+@keyframes float3{to{transform:translate(-10vw,-18vh) scale(1.2)}}
+.grid{position:absolute;inset:0;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+background-size:56px 56px;
+mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);
+-webkit-mask-image:radial-gradient(ellipse 80% 60% at 50% 0%,#000 30%,transparent 75%);
+opacity:.55}
+.spot{position:absolute;inset:0;background:radial-gradient(600px circle at var(--mx,50%) var(--my,30%),rgba(120,150,255,.10),transparent 60%)}
+.demo-bar{position:relative;z-index:60;text-align:center;font-size:12.5px;padding:6px 12px;
+background:repeating-linear-gradient(45deg,#3a2a00,#3a2a00 10px,#4a3500 10px,#4a3500 20px);color:#ffd27a;font-weight:600}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:16px;justify-content:space-between;
+padding:12px clamp(16px,4vw,32px);
+background:rgba(7,8,15,.55);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;font:700 14px var(--display);
+background:linear-gradient(135deg,var(--ms),var(--ms2) 50%,var(--aws));box-shadow:0 6px 20px -6px var(--ms)}
+.topnav{display:flex;gap:4px}
+.brand-name,.topnav a{white-space:nowrap}
+.topnav a{padding:8px 14px;border-radius:999px;color:var(--ink2);font-size:14px;transition:.25s var(--ease)}
+.topnav a:hover{color:var(--ink);background:var(--glass2)}
+.btn{--h:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--h);padding:0 22px;
+border-radius:14px;font:600 15px var(--body);border:1px solid transparent;cursor:pointer;
+transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s,border-color .25s;white-space:nowrap;color:var(--ink)}
+.btn:active{transform:scale(.97)}
+.btn-sm{--h:38px;padding:0 16px;font-size:14px;border-radius:11px}
+.btn-block{width:100%}
+.btn-primary{background:linear-gradient(135deg,var(--ms) 0%,var(--ms2) 55%,var(--aws) 130%);background-size:160% 100%;
+box-shadow:0 10px 30px -10px rgba(79,140,255,.8),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-primary:hover{background-position:100% 0;box-shadow:0 14px 40px -10px rgba(124,92,255,.9),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-ghost{background:var(--glass);border-color:var(--line)}
+.btn-ghost:hover{background:var(--glass2);border-color:rgba(255,255,255,.18)}
+.btn-glow{background:var(--glass2);border-color:rgba(255,255,255,.14);position:relative}
+.btn-glow::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;
+background:conic-gradient(from var(--a,0deg),transparent 0 70%,var(--ms),var(--aws),transparent);
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+animation:spin 4s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.hero{max-width:880px;margin:0 auto;padding:clamp(48px,9vw,110px) 20px 40px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px}
+.avatar,.about-avatar{position:relative;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;
+font:700 34px var(--display);background:var(--bg2);isolation:isolate}
+.avatar::before,.about-avatar::before{content:"";position:absolute;inset:-4px;border-radius:50%;z-index:-1;
+background:conic-gradient(from var(--a),var(--ms),var(--ms2),var(--aws),var(--aws2),var(--ms));animation:spin 6s linear infinite}
+.avatar::after,.about-avatar::after{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;background:var(--bg2)}
+.avatar img,.about-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;position:relative;z-index:1}
+.avatar span,.about-avatar span{position:relative;z-index:1;background:linear-gradient(135deg,#fff,#b9c6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-size:13px;color:var(--ink2);
+background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.dot{width:8px;height:8px;border-radius:50%}
+.dot.ms{background:var(--ms);box-shadow:0 0 12px var(--ms)}
+.dot.aws{background:var(--aws);box-shadow:0 0 12px var(--aws)}
+.hero h1{font-size:clamp(40px,7.4vw,78px);font-weight:700}
+.grad{background:linear-gradient(100deg,var(--ms) 0%,#a78bfa 40%,var(--aws) 80%);background-size:200% 100%;
+-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s ease-in-out infinite alternate}
+@keyframes shine{to{background-position:100% 0}}
+.lead{font-size:clamp(16px,2.2vw,19px);color:var(--ink2);max-width:640px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 0;width:100%;max-width:640px}
+.stats div{padding:14px 8px;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
+.stats dt{font:700 clamp(22px,4vw,30px) var(--display)}
+.stats dd{margin:0;font-size:12.5px;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em}
+.star{color:#fbbf24;font-size:.8em;margin-left:2px}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.02);
+mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marquee-track{display:flex;gap:42px;width:max-content;padding:16px 0;animation:marq 32s linear infinite}
+.marquee-track span{font:600 15px var(--display);color:var(--ink3);letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+.marquee-track span b{color:var(--ink2)}
+@keyframes marq{to{transform:translateX(-50%)}}
+.section{max-width:var(--maxw);margin:0 auto;padding:clamp(56px,8vw,96px) 20px 0;scroll-margin-top:70px}
+.section-head{margin-bottom:28px;max-width:640px}
+.section-head h2{font-size:clamp(30px,4.6vw,46px);margin:8px 0 10px}
+.section-head p{color:var(--ink2)}
+.muted{color:var(--ink3)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 12.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+.eyebrow::before{content:"";width:18px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--ms),var(--aws))}
+.eyebrow.ms{color:#9dbcff}.eyebrow.ms::before{background:var(--ms)}
+.eyebrow.aws{color:#ffc58f}.eyebrow.aws::before{background:var(--aws)}
+.glass{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border:1px solid var(--line);
+border-radius:calc(var(--radius) + 6px);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.offer{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;padding:clamp(24px,4vw,44px);
+border-radius:30px;overflow:hidden;border:1px solid rgba(255,255,255,.12);
+background:radial-gradient(120% 140% at 0% 0%,rgba(79,140,255,.28),transparent 55%),radial-gradient(120% 140% at 100% 100%,rgba(255,154,60,.22),transparent 55%),rgba(13,16,32,.75)}
+.offer::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+background:conic-gradient(from var(--a),transparent 0 60%,var(--ms),var(--aws),transparent);
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
+.badge-hot{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+background:rgba(255,95,109,.15);color:#ff9aa4;border:1px solid rgba(255,95,109,.35)}
+.badge-hot i{width:7px;height:7px;border-radius:50%;background:#ff5f6d;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,95,109,.7)}100%{box-shadow:0 0 0 10px rgba(255,95,109,0)}}
+.offer h2{font-size:clamp(30px,5vw,52px);margin:14px 0 8px}
+.offer .code-big{font:700 clamp(56px,9vw,96px)/1 var(--display);background:linear-gradient(135deg,#fff,#9dbcff 60%,var(--aws));-webkit-background-clip:text;background-clip:text;color:transparent}
+.price{display:flex;align-items:baseline;gap:12px;margin:16px 0 4px}
+.price s{color:var(--ink3);font-size:17px}
+.price strong{font:700 34px var(--display);color:var(--ok)}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.countdown div{text-align:center;padding:12px 4px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid var(--line)}
+.countdown b{display:block;font:700 30px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.countdown small{font-size:11px;color:var(--ink3);text-transform:uppercase;letter-spacing:.1em}
+.offer-side p.small{font-size:13px;color:var(--ink3);margin-top:10px;text-align:center}
+.coupon{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:6px 6px 6px 14px;border-radius:13px;
+border:1.5px dashed rgba(255,255,255,.25);background:rgba(0,0,0,.25);font:600 14px var(--display);letter-spacing:.06em;cursor:pointer;color:var(--ink);
+transition:.25s var(--ease)}
+.coupon:hover{border-color:var(--ok);background:rgba(52,211,153,.08)}
+.coupon .copy{padding:7px 12px;border-radius:9px;background:var(--glass2);font:600 12.5px var(--body);letter-spacing:0;transition:.25s}
+.coupon.copied{border-color:var(--ok);border-style:solid}
+.coupon.copied .copy{background:var(--ok);color:#04291c}
+.offer .coupon{padding:10px 10px 10px 18px;font-size:18px;margin-bottom:12px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{--accent:var(--ms);--accent2:var(--ms2);position:relative;display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:var(--radius);
+background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02));border:1px solid var(--line);
+transform-style:preserve-3d;transition:transform .5s var(--ease),border-color .3s,box-shadow .4s;scroll-margin-top:90px;overflow:hidden}
+.card.aws{--accent:var(--aws);--accent2:var(--aws2)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+background:radial-gradient(380px circle at var(--x,50%) var(--y,0%),color-mix(in srgb,var(--accent) 22%,transparent),transparent 60%)}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 45%,transparent);box-shadow:0 30px 60px -30px color-mix(in srgb,var(--accent) 60%,transparent)}
+.card:hover::before{opacity:1}
+.card > *{position:relative}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.card .code{font:700 34px/1 var(--display);background:linear-gradient(135deg,#fff 20%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card h3{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.card .desc{color:var(--ink2);font-size:14.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:12px;padding:4px 9px;border-radius:999px;background:var(--glass2);color:var(--ink2);border:1px solid var(--line);white-space:nowrap}
+.tag.hot{background:rgba(251,191,36,.12);color:#fcd34d;border-color:rgba(251,191,36,.3)}
+.tag.new{background:rgba(52,211,153,.12);color:#6ee7b7;border-color:rgba(52,211,153,.3)}
+.tag.soon{background:rgba(167,139,250,.12);color:#c4b5fd;border-color:rgba(167,139,250,.3)}
+.meta{display:flex;gap:14px;font-size:13.5px;color:var(--ink2);flex-wrap:wrap}
+.meta b{color:var(--ink)}
+.card .price{margin:0}
+.card .price strong{font-size:24px}
+.card .price s{font-size:14px}
+.expiry{font-size:12.5px;color:#fca5a5}
+.expiry.ok{color:var(--ink3)}
+.vols{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+.vol{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border-radius:12px;background:rgba(0,0,0,.22);
+border:1px solid var(--line);font-size:14px;font-weight:500;transition:.25s var(--ease)}
+.vol small{color:var(--ink3);font-weight:400}
+.vol:hover{border-color:color-mix(in srgb,var(--accent) 60%,transparent);background:color-mix(in srgb,var(--accent) 12%,transparent);transform:translateX(3px)}
+.vol.main{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff;font-weight:600}
+.vol.main small{color:rgba(255,255,255,.8)}
+.vol.main:hover{filter:brightness(1.1)}
+.card.soon{border-style:dashed;background:rgba(255,255,255,.02)}
+.card.soon .code{opacity:.75}
+.card.flash{animation:flash 2.2s var(--ease) 2}
+@keyframes flash{50%{box-shadow:0 0 0 3px var(--accent),0 0 60px -10px var(--accent)}}
+.quiz{padding:clamp(24px,4vw,44px);max-width:820px;margin:0 auto}
+.quiz-head h2{font-size:clamp(26px,4vw,38px);margin:8px 0 16px}
+.progress{height:6px;border-radius:6px;background:var(--glass2);overflow:hidden;margin-bottom:22px}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ms),var(--aws));transition:width .5s var(--ease)}
+.q-title{font-size:18px;font-weight:600;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;padding:15px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.2);
+color:var(--ink);font:500 15px var(--body);cursor:pointer;transition:.25s var(--ease)}
+.opt span.ic{font-size:22px}
+.opt:hover{border-color:rgba(255,255,255,.25);background:var(--glass2);transform:translateY(-2px)}
+.q-anim{animation:qin .45s var(--ease)}
+@keyframes qin{from{opacity:0;transform:translateX(18px)}}
+.result{display:grid;gap:16px}
+.result .rec{display:flex;gap:18px;align-items:center;padding:20px;border-radius:18px;background:linear-gradient(135deg,rgba(79,140,255,.16),rgba(255,154,60,.10));border:1px solid rgba(255,255,255,.14)}
+.result .rec .code{font:700 44px/1 var(--display)}
+.result .why{color:var(--ink2)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.link-btn{background:none;border:0;color:var(--ink3);font:500 14px var(--body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lead-box{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);padding:clamp(24px,4vw,48px)}
+.lead-copy h2{font-size:clamp(28px,4.2vw,42px);margin:10px 0 14px}
+.lead-copy p{color:var(--ink2)}
+.ticks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.ticks li{display:flex;gap:10px;color:var(--ink2);font-size:15px}
+.ticks li::before{content:"✓";display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:rgba(52,211,153,.15);color:var(--ok);font-size:12px;font-weight:700}
+.lead-form{display:grid;gap:14px}
+.lead-form label{display:grid;gap:6px;font-size:13.5px;font-weight:500;color:var(--ink2)}
+.lead-form input[type=text],.lead-form input:not([type]){height:50px;padding:0 16px;border-radius:13px;border:1px solid var(--line);background:rgba(0,0,0,.3);
+color:var(--ink);font:400 16px var(--body);transition:.2s}
+.lead-form input:focus{outline:none;border-color:var(--ms);box-shadow:0 0 0 4px rgba(79,140,255,.2)}
+.lead-form input.err{border-color:#f87171}
+fieldset{border:0;padding:0;margin:0}
+legend{font-size:13.5px;font-weight:500;color:var(--ink2);margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill input{position:absolute;opacity:0;pointer-events:none}
+.pill span{display:inline-block;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.2);font:600 13px var(--display);cursor:pointer;transition:.2s;color:var(--ink2)}
+.pill input:checked + span{background:linear-gradient(135deg,var(--ms),var(--ms2));color:#fff;border-color:transparent}
+.pill.aws input:checked + span{background:linear-gradient(135deg,var(--aws),var(--aws2))}
+.pill input:focus-visible + span{outline:2px solid var(--ms);outline-offset:2px}
+.consent{grid-template-columns:auto 1fr!important;align-items:start;gap:10px!important;font-weight:400!important;font-size:13px!important}
+.consent input{width:18px;height:18px;margin-top:2px;accent-color:var(--ms)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px}
+.form-msg{font-size:14px;min-height:1.2em}
+.form-msg.ok{color:var(--ok)}.form-msg.bad{color:#fca5a5}
+.reviews{display:grid;grid-auto-flow:column;grid-auto-columns:min(360px,84%);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 18px;margin:0 -20px;
+scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
+.review{scroll-snap-align:start;display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:var(--radius);background:var(--glass);border:1px solid var(--line)}
+.review .stars{color:#fbbf24;letter-spacing:2px}
+.review blockquote{margin:0;color:var(--ink);font-size:15.5px;line-height:1.55}
+.review footer{margin-top:auto;display:flex;align-items:center;gap:10px;font-size:14px}
+.review .ini{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 13px var(--display);background:linear-gradient(135deg,var(--ms),var(--aws))}
+.review footer small{display:block;color:var(--ink3)}
+.about{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;padding:clamp(24px,4vw,44px)}
+.about-avatar{width:150px;height:150px;font-size:48px}
+.about h2{font-size:clamp(28px,4vw,40px);margin:8px 0 12px}
+.about p{color:var(--ink2);margin-bottom:12px}
+.footer{max-width:var(--maxw);margin:80px auto 0;padding:32px 20px 120px;border-top:1px solid var(--line);text-align:center;color:var(--ink3);font-size:13px}
+.social{display:flex;justify-content:center;gap:10px;margin-bottom:16px}
+.social a{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--glass);border:1px solid var(--line);transition:.25s var(--ease)}
+.social a:hover{transform:translateY(-3px);background:var(--glass2)}
+.social svg{width:20px;height:20px;fill:var(--ink)}
+.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:55;display:none;
+transform:translateY(140%);transition:transform .45s var(--ease)}
+.dock.show{transform:none}
+.dock .btn{box-shadow:0 18px 40px -10px rgba(0,0,0,.8),0 10px 30px -10px rgba(79,140,255,.8)}
+.toast{position:fixed;left:50%;bottom:90px;z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+padding:12px 18px;border-radius:14px;background:#0f172a;border:1px solid rgba(52,211,153,.4);color:var(--ink);font-size:14.5px;font-weight:500;
+box-shadow:0 20px 50px -10px rgba(0,0,0,.7);transition:.35s var(--ease);max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (max-width:960px){
+.brand-name{display:none}
+.cards{grid-template-columns:repeat(2,1fr)}
+.offer,.lead-box{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+.topnav{display:none}
+.brand-name{display:none}
+.cards{grid-template-columns:1fr}
+.stats{grid-template-columns:repeat(2,1fr)}
+.opts{grid-template-columns:1fr}
+.about{grid-template-columns:1fr;text-align:center;justify-items:center}
+.about-avatar{width:110px;height:110px;font-size:36px}
+.dock{display:block}
+.hero{gap:18px}
+.cta-row .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important}
+.reveal{opacity:1;transform:none}
+html{scroll-behavior:auto}
+}
+@font-face{font-family:"Inter reserva";src:local("Arial"),local("Roboto");size-adjust:107.12%;ascent-override:90.44%;descent-override:22.52%;line-gap-override:0%}
+@font-face{font-family:"Grotesk reserva";src:local("Arial"),local("Roboto");size-adjust:109.69%;ascent-override:89.71%;descent-override:26.62%;line-gap-override:0%}
+.fora,.fora *,.fora::before,.fora::after,.fora *::before,.fora *::after{animation-play-state:paused!important}
+@media (max-width:640px){.blob{filter:none;animation:none;will-change:auto}}
+.small{font-size:13px}
+.muted-tag{color:var(--ink3)}
+.tag.warn{background:rgba(248,113,113,.12);color:#fca5a5;border-color:rgba(248,113,113,.35)}
+.lvl{display:inline-flex;align-items:center;font:700 11px var(--body);letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
+.lvl-fundamentals,.lvl-foundational{color:#6ee7b7;border-color:rgba(110,231,183,.35);background:rgba(110,231,183,.08)}
+.lvl-associate{color:#93c5fd;border-color:rgba(147,197,253,.35);background:rgba(147,197,253,.08)}
+.lvl-expert{color:#fcd34d;border-color:rgba(252,211,77,.4);background:rgba(252,211,77,.08)}
+.lvl-specialty{color:#f0abfc;border-color:rgba(240,171,252,.35);background:rgba(240,171,252,.08)}
+.lvl-business{color:#fdba74;border-color:rgba(253,186,116,.35);background:rgba(253,186,116,.08)}
+.guide-link{font-size:13.5px;color:#9dbcff;font-weight:500;margin-top:-4px}
+.guide-link:hover{text-decoration:underline;text-underline-offset:3px}
+.all-certs{display:flex;align-items:center;gap:18px;margin-top:18px;padding:20px 24px;transition:.3s var(--ease)}
+.all-certs:hover{border-color:rgba(79,140,255,.5);transform:translateY(-2px)}
+.all-certs b{display:block;font:600 18px var(--display)}
+.all-certs small{color:var(--ink2);font-size:14px}
+.ac-ic{font-size:30px}
+.ac-go{margin-left:auto;font-size:24px;color:#9dbcff;transition:transform .3s var(--ease)}
+.all-certs:hover .ac-go{transform:translateX(5px)}
+.pill.more span{border-style:dashed;color:#9dbcff}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;color:var(--ink3)}
+.crumbs a{color:var(--ink2)}
+.crumbs a:hover{color:var(--ink)}
+.crumbs b{color:var(--ink);font-weight:600}
+.hero-guide{padding-top:clamp(36px,6vw,72px)}
+.hero-guide h1{font-size:clamp(34px,6.2vw,68px);overflow-wrap:anywhere}
+.hero h1{overflow-wrap:break-word}
+.notice{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:24px 28px;border-color:rgba(248,113,113,.25)}
+.notice h2{font-size:24px;margin-top:6px}
+.notice ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--ink2)}
+.notice a{color:var(--ink)}
+.notice a:hover{text-decoration:underline}
+.filters{padding:18px;display:grid;gap:14px;margin-bottom:28px;position:sticky;top:64px;z-index:20;background:rgba(13,16,32,.82)}
+.search{display:flex;align-items:center;gap:10px;padding:0 16px;height:52px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid var(--line)}
+.search:focus-within{border-color:var(--ms);box-shadow:0 0 0 4px rgba(79,140,255,.18)}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:400 16px var(--body)}
+.filters{grid-template-columns:minmax(0,1fr)}
+.frow{display:flex;gap:12px;align-items:center;min-width:0}
+.fchips{min-width:0}
+.flabel{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink3);width:56px;flex:none}
+.fchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.fchips::-webkit-scrollbar{display:none}
+.fchip{flex:none;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.2);color:var(--ink2);font:500 13.5px var(--body);cursor:pointer;transition:.2s var(--ease);white-space:nowrap}
+.fchip:hover{color:var(--ink);border-color:rgba(255,255,255,.2)}
+.fchip.on{background:linear-gradient(135deg,var(--ms),var(--ms2));color:#fff;border-color:transparent}
+.toggles{flex-wrap:wrap;gap:18px}
+.tgl{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--ink2);cursor:pointer;position:relative}
+.tgl input{position:absolute;opacity:0}
+.tgl span{width:38px;height:22px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);position:relative;transition:.25s}
+.tgl span::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.25s var(--ease)}
+.tgl input:checked + span{background:var(--ok);border-color:transparent}
+.tgl input:checked + span::after{transform:translateX(16px)}
+.tgl input:focus-visible + span{outline:2px solid var(--ms);outline-offset:2px}
+.count{margin-left:auto;font-size:13.5px;color:var(--ink3)}
+.empty{text-align:center;color:var(--ink2);padding:40px 0}
+.cgroup{margin-bottom:34px}
+.cgroup-title{display:flex;align-items:center;gap:10px;font-size:20px;margin-bottom:14px}
+.cgroup-title small{font:600 12px var(--body);color:var(--ink3);padding:3px 9px;border-radius:999px;background:var(--glass2)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ccard{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px;border-radius:18px;overflow:hidden;
+background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);transition:transform .35s var(--ease),border-color .3s,box-shadow .35s}
+.ccard[hidden]{display:none}
+.ccard::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+background:radial-gradient(260px circle at var(--x,50%) var(--y,0%),rgba(79,140,255,.18),transparent 65%)}
+.ccard:hover{transform:translateY(-4px);border-color:rgba(79,140,255,.45);box-shadow:0 24px 50px -28px rgba(79,140,255,.7)}
+.ccard:hover::before{opacity:1}
+.ccard > *{position:relative}
+.ccard-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ccode{font:700 24px/1 var(--display);background:linear-gradient(135deg,#fff 30%,#9dbcff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ccard h3{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.cname{font-size:12.5px;color:var(--ink3);line-height:1.4}
+.ccard .tags{margin-top:auto;padding-top:6px}
+.ccard .tag{font-size:11.5px}
+.opts-3{grid-template-columns:repeat(3,1fr)}
+.result .rec .code{white-space:nowrap;font-size:clamp(32px,5vw,44px)}
+.qpath{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.qpath .parrow{padding:0}
+.pchip{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.25);border:1px solid var(--line);font-size:13.5px;color:var(--ink2);transition:.2s var(--ease)}
+.pchip b{font-family:var(--display);color:var(--ink)}
+.pchip:hover{border-color:rgba(79,140,255,.5);color:var(--ink);transform:translateY(-1px)}
+.pchip.on{background:linear-gradient(135deg,rgba(79,140,255,.3),rgba(124,92,255,.25));border-color:rgba(124,92,255,.6);color:var(--ink)}
+.table-wrap{overflow-x:auto;border-radius:18px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl thead th{font:600 12px var(--body);text-transform:uppercase;letter-spacing:.12em;color:var(--ink3)}
+.tbl tr:last-child td,.tbl tr:last-child th{border-bottom:0}
+.tbl tbody tr{transition:background .2s}
+.tbl tbody tr:hover{background:rgba(255,255,255,.025)}
+.tbl td .pchip{margin:3px 6px 3px 0}
+.kv th{width:34%;color:var(--ink3);font-weight:500;font-size:14px}
+#escolher .table-wrap{padding:4px 6px}
+.routes{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.route{padding:20px;border-radius:20px;background:var(--glass);border:1px solid var(--line)}
+.route h3{font-size:18px;margin-bottom:14px;display:flex;gap:8px;align-items:center}
+.route-steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:start;margin-bottom:12px}
+.rstep{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rstep small,.pcol small{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink3)}
+.rstep .pchip{font-size:12.5px;padding:6px 9px}
+.rarrow,.parrow{color:var(--ink3);padding-top:22px;font-size:18px}
+.lvlgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.lvlcard{padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;border-radius:20px}
+.lvlcard h3{font-size:19px}
+.lvlcard p{color:var(--ink2);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;padding:clamp(24px,4vw,44px)}
+.two h2{font-size:clamp(26px,3.6vw,36px);margin:10px 0 12px}
+.checklist{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:ck}
+.checklist li{display:grid;grid-template-columns:auto 1fr;column-gap:12px;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.2);border:1px solid var(--line);color:var(--ink2);font-size:14.5px}
+.checklist li::before{counter-increment:ck;content:counter(ck);grid-row:span 2;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--ms),var(--ms2));color:#fff;font:700 13px var(--display)}
+.checklist b{color:var(--ink)}
+.lead-form select{height:50px;padding:0 14px;border-radius:13px;border:1px solid var(--line);background:rgba(0,0,0,.3);color:var(--ink);font:400 15px var(--body)}
+.lead-form select:focus{outline:none;border-color:var(--ms);box-shadow:0 0 0 4px rgba(79,140,255,.2)}
+.lead-form select option{background:#0d1020}
+.cert-page{--acc:var(--ms)}
+.t-seguranca{--acc:#34d399}
+.t-dados{--acc:#22d3ee}
+.t-ia{--acc:#a78bfa}
+.t-m365{--acc:#f472b6}
+.t-power{--acc:#d946ef}
+.t-dynamics{--acc:#60a5fa}
+.t-negocios{--acc:#ff9a3c}
+.t-dev{--acc:#38bdf8}
+.cert-hero{max-width:var(--maxw);margin:0 auto;padding:clamp(32px,6vw,64px) 20px 0}
+.cert-hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(24px,4vw,48px);align-items:start;margin-top:22px}
+.cert-hero .tags{margin-bottom:14px}
+.code-xl{font:700 clamp(64px,11vw,120px)/.95 var(--display);letter-spacing:-.03em;
+background:linear-gradient(120deg,#fff 10%,var(--acc) 60%,var(--aws) 120%);-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 10px 40px color-mix(in srgb,var(--acc) 35%,transparent))}
+.cert-hero h1{font-size:clamp(26px,3.8vw,40px);margin:12px 0 6px}
+.cert-hero .cname{font-size:14.5px;margin-bottom:14px}
+.cert-hero .lead{max-width:none}
+.alert{margin-top:18px;padding:14px 16px;border-radius:14px;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.35);color:#fecaca;font-size:14.5px}
+.alert.info{background:rgba(167,139,250,.1);border-color:rgba(167,139,250,.35);color:#ddd6fe}
+.sim-box{padding:24px;display:flex;flex-direction:column;gap:14px;position:sticky;top:84px}
+.sim-box h2{font-size:24px}
+.sim-box .price{margin:0}
+.sim-box .vols{margin-top:4px}
+.sim-box .vol{--accent:var(--ms);--accent2:var(--ms2)}
+.badge-hot{align-self:flex-start}
+.badge-hot.soft{background:rgba(167,139,250,.12);color:#c4b5fd;border-color:rgba(167,139,250,.35)}
+.badge-hot.soft i{background:#a78bfa;animation:none}
+.cert-layout{max-width:var(--maxw);margin:0 auto;padding:clamp(40px,6vw,72px) 20px 0;display:grid;grid-template-columns:220px 1fr;gap:40px;align-items:start}
+.toc{position:sticky;top:90px;display:flex;flex-direction:column;gap:2px}
+.toc .eyebrow{margin-bottom:10px}
+.toc a{padding:8px 12px;border-left:2px solid var(--line);color:var(--ink3);font-size:14px;transition:.2s}
+.toc a:hover{color:var(--ink)}
+.toc a.on{color:var(--ink);border-left-color:var(--acc);background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 12%,transparent),transparent)}
+.cert-body{display:grid;gap:22px;min-width:0}
+.block{padding:clamp(22px,3vw,32px);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border:1px solid var(--line);scroll-margin-top:84px}
+.block h2{font-size:clamp(22px,3vw,28px);margin-bottom:12px}
+.block > p{color:var(--ink2)}
+.block .table-wrap{border:1px solid var(--line);margin-top:6px}
+.doms{display:grid;gap:12px;margin-top:16px}
+.dom{padding:16px 18px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line)}
+.dom-head{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.dom-n{font:700 13px var(--display);color:var(--ink3)}
+.dom h3{font:600 16px/1.35 var(--body);letter-spacing:0}
+.dom-w{font:700 18px var(--display);color:var(--acc);white-space:nowrap}
+.bar{height:6px;border-radius:6px;background:var(--glass2);margin:12px 0 4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--acc),var(--aws));transition:width 1.2s var(--ease)}
+.bar.fill i{width:min(100%,calc(var(--w) * 1.6))}
+.dom-tops{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.dom-tops li{font-size:13px;color:var(--ink2);padding:5px 10px;border-radius:999px;background:var(--glass);border:1px solid var(--line)}
+.steps{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;counter-reset:st}
+.steps li{position:relative;padding:16px 16px 16px 56px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:16px;top:16px;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+background:linear-gradient(135deg,var(--acc),var(--ms2));color:#fff;font:700 14px var(--display)}
+.steps span{font-size:14px;color:var(--ink2)}
+.path{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:start;margin-top:12px}
+.pcol{display:flex;flex-direction:column;gap:8px;min-width:0}
+.pcol.now .pchip{border-color:var(--acc)}
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.olink{display:flex;flex-direction:column;gap:4px;padding:16px;border-radius:16px;background:rgba(0,0,0,.22);border:1px solid var(--line);transition:.25s var(--ease)}
+.olink span{font-size:13px;color:var(--ink3)}
+.olink:hover{border-color:var(--acc);transform:translateY(-2px)}
+@media (max-width:1060px){
+.lvlgrid{grid-template-columns:repeat(3,1fr)}
+.routes{grid-template-columns:1fr}
+}
+@media (max-width:960px){
+.cert-hero-grid{grid-template-columns:minmax(0,1fr)}
+.sq-chamada .btn{height:auto;min-height:48px;padding:10px 16px;text-align:center;white-space:normal}
+.sim-box{position:static}
+.cert-layout{grid-template-columns:1fr}
+.toc{display:none}
+.two{grid-template-columns:1fr}
+.notice{grid-template-columns:1fr;gap:12px}
+.opts-3{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+.filters{position:static}
+.frow{flex-direction:column;align-items:stretch;gap:6px}
+.flabel{width:auto}
+.count{margin-left:0}
+.lvlgrid{grid-template-columns:1fr}
+.route-steps,.path{grid-template-columns:1fr}
+.rarrow,.parrow{padding:0;transform:rotate(90deg);justify-self:start}
+.qpath .parrow{transform:none}
+.steps,.links{grid-template-columns:1fr}
+.opts-3{grid-template-columns:1fr}
+.all-certs{padding:16px 18px;gap:12px}
+.ac-ic{display:none}
+.tbl th,.tbl td{padding:12px}
+.kv th{width:40%}
+}
+.sim-box:empty{min-height:363px}
+.sim-box.com-simulado:empty{min-height:420px}
+.ig[data-social]:empty{min-height:57px}
+#agentes{position:absolute;inset:0;opacity:.85}
+.avatar{width:132px;height:132px}
+.avatar img,.about-avatar img{object-position:50% 20%}
+.hero-quiz{font-size:14.5px;color:var(--ink2);text-decoration:underline;text-underline-offset:4px;margin-top:-8px}
+.hero-quiz:hover{color:var(--ink)}
+.nav-hot{color:var(--ink)!important;display:inline-flex!important;align-items:center;gap:6px}
+.nav-badge{font:700 11px var(--body);padding:2px 7px;border-radius:999px;color:#1a0d00;background:linear-gradient(135deg,#ffd27a,var(--aws));box-shadow:0 0 0 0 rgba(255,154,60,.7);animation:badgePulse 2.2s infinite}
+@keyframes badgePulse{0%{box-shadow:0 0 0 0 rgba(255,154,60,.6)}70%,100%{box-shadow:0 0 0 9px rgba(255,154,60,0)}}
+.kinetic{perspective:600px}
+.kinetic .kw{display:inline-block;transform:translateY(.3em) rotateX(-30deg);
+transition:transform .7s var(--ease);transition-delay:calc(var(--i) * 45ms)}
+.kinetic.go .kw{opacity:1;transform:none;filter:none}
+.kinetic.go .grad{background:none;animation:none}
+.kinetic .grad .kw{background:linear-gradient(100deg,var(--ms) 0%,#a78bfa 50%,var(--aws) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn-guide{position:relative;overflow:hidden;isolation:isolate;color:#fff;background:linear-gradient(135deg,#16112b,#1b1636);border:0;
+box-shadow:0 10px 34px -10px rgba(255,154,60,.75),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn-guide::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;z-index:-1;
+background:conic-gradient(from var(--a),#ffd27a,var(--aws),#ff5f6d,var(--ms2),var(--ms),#ffd27a);
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 3.5s linear infinite}
+.btn-guide:hover{box-shadow:0 16px 46px -10px rgba(255,154,60,.95),inset 0 1px 0 rgba(255,255,255,.12)}
+.bg-shine{position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);background-size:250% 100%;animation:shineSweep 3.4s ease-in-out infinite}
+@keyframes shineSweep{0%,40%{background-position:130% 0}100%{background-position:-60% 0}}
+.btn-lg{--h:58px;font-size:16.5px;padding:0 28px;border-radius:16px}
+.btn-guide.clicked::after{content:"";position:absolute;left:62%;top:55%;width:10px;height:10px;margin:-5px;border-radius:50%;border:2px solid #fff;animation:ripple .8s ease-out forwards}
+@keyframes ripple{to{transform:scale(18);opacity:0}}
+.ghost-cursor{position:fixed;left:0;top:0;z-index:90;pointer-events:none;opacity:0;display:flex;align-items:flex-start;gap:0;will-change:transform}
+.ghost-cursor svg{filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.ghost-cursor span{margin:18px 0 0 -2px;padding:3px 9px;border-radius:8px;background:linear-gradient(135deg,var(--aws),#ff6a3c);color:#fff;font:700 12px var(--body);box-shadow:0 6px 16px -4px rgba(255,120,60,.8)}
+.ghost-cursor.run{animation:ghostMove 3.2s cubic-bezier(.55,0,.25,1) forwards}
+@keyframes ghostMove{
+0%{opacity:0;transform:translate(var(--x0),var(--y0))}
+12%{opacity:1}
+46%{transform:translate(var(--x1),var(--y1))}
+50%{transform:translate(var(--x1),var(--y1)) scale(.82)}
+56%{transform:translate(var(--x1),var(--y1)) scale(1)}
+84%{opacity:1;transform:translate(var(--x1),var(--y1))}
+100%{opacity:0;transform:translate(calc(var(--x1) + 40px),calc(var(--y1) + 50px))}}
+.ribbons{position:relative;height:210px;overflow:hidden;margin:10px 0 -10px}
+.ribbon{position:absolute;left:-8%;width:116%;top:50%;overflow:hidden}
+.ribbon-a{transform:translateY(-50%) rotate(-4deg);z-index:2;
+background:linear-gradient(90deg,rgba(79,140,255,.92),rgba(124,92,255,.92) 50%,rgba(255,154,60,.9));
+box-shadow:0 20px 60px -20px rgba(79,140,255,.7),inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(0,0,0,.25)}
+.ribbon-b{transform:translateY(-50%) rotate(3deg);z-index:1;background:rgba(13,16,32,.9);border-block:1px solid var(--line)}
+.ribbon-track{display:flex;align-items:center;gap:64px;width:max-content;padding:22px 0;animation:marq var(--dur,160s) linear infinite}
+.ribbon-b .ribbon-track{animation-direction:reverse;animation-duration:120s;gap:48px;padding:18px 0}
+.ribbon-a:hover .ribbon-track{animation-play-state:paused}
+.rb-item{display:flex;align-items:center;gap:14px;white-space:nowrap;color:#fff;font:600 30px/1 var(--display);letter-spacing:.01em;transition:opacity .2s}
+.rb-item i{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 14px #fff}
+.rb-item b{font-weight:700}
+.rb-item span{font-weight:500;color:rgba(255,255,255,.8)}
+.rb-item:hover span{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.rb-out{font:700 30px/1 var(--display);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.32);white-space:nowrap}
+.guide-feature{position:relative;display:grid;grid-template-columns:.95fr 1.35fr;gap:clamp(20px,3.5vw,40px);align-items:start;
+padding:clamp(22px,4vw,44px);border-radius:32px;overflow:hidden;border:1px solid rgba(255,255,255,.12);
+background:radial-gradient(90% 120% at 0% 0%,rgba(255,154,60,.16),transparent 55%),radial-gradient(100% 120% at 100% 100%,rgba(79,140,255,.22),transparent 60%),rgba(13,16,32,.78)}
+.guide-feature::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+background:conic-gradient(from var(--a),transparent 0 55%,var(--aws),var(--ms2),var(--ms),transparent);
+-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 7s linear infinite}
+.guide-feature.solo{grid-template-columns:minmax(0,1fr)}
+.gf-copy h2{font-size:clamp(30px,4.4vw,48px);margin:12px 0 14px}
+.gf-num{background:linear-gradient(135deg,#ffd27a,var(--aws));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.25em}
+.gf-copy p{color:var(--ink2)}
+.gf-copy .ticks{margin:18px 0 24px}
+.gf-vitrine{min-width:0}
+.vit-hint{font-size:13px;color:var(--ink3);margin-bottom:10px}
+.vitrine{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+.vit-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.vit-tabs::-webkit-scrollbar{display:none}
+.vit-tab{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink2);font:500 13.5px var(--body);cursor:pointer;transition:.2s var(--ease);white-space:nowrap}
+.vit-tab:hover{color:var(--ink)}
+.vit-tab.on{background:linear-gradient(135deg,var(--ms),var(--ms2));border-color:transparent;color:#fff}
+.vit-stage{position:relative;perspective:1200px;padding-top:16px}
+.vit-rod{position:absolute;left:8px;right:8px;top:14px;height:5px;border-radius:5px;z-index:3;
+background:linear-gradient(180deg,#e9edf7,#8a93ab 55%,#4b5368);box-shadow:0 4px 12px rgba(0,0,0,.55)}
+.vit-rack{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:visible;scroll-snap-type:x proximity;scrollbar-width:none;
+padding:0 40px 34px 24px;transform-style:preserve-3d;cursor:grab;min-height:290px}
+.vit-rack::-webkit-scrollbar{display:none}
+.vit-item{--lv:var(--ms);flex:none;width:150px;margin-right:-64px;padding:0;border:0;background:none;color:inherit;cursor:pointer;
+scroll-snap-align:center;transform-origin:50% 0;transform:rotateY(-52deg);transform-style:preserve-3d;position:relative;
+transition:transform .65s var(--ease),margin .65s var(--ease),filter .4s;z-index:calc(20 - var(--i))}
+.vit-item:last-child{margin-right:0}
+.vit-item.lv-fundamentals{--lv:#34d399}.vit-item.lv-associate{--lv:#4f8cff}.vit-item.lv-expert{--lv:#fbbf24}
+.vit-item.lv-specialty{--lv:#e879f9}.vit-item.lv-business{--lv:#ff9a3c}
+.vit-item:hover{transform:rotateY(-34deg) translateY(-6px)}
+.vit-item.sel{transform:rotateY(0) translateZ(70px) scale(1.06);margin:0 26px 0 22px;z-index:30}
+.vit-rack.has-sel .vit-item:not(.sel){filter:brightness(.62) saturate(.75)}
+.vit-rack.in .vit-item{animation:hangIn .8s var(--ease) backwards;animation-delay:calc(var(--i) * 70ms)}
+@keyframes hangIn{from{opacity:0;transform:translateY(-60px) rotateY(-90deg)}}
+.vit-hook{display:block;width:2px;height:24px;margin:0 auto;background:linear-gradient(#cfd5e4,#6b7280);position:relative}
+.vit-hook::before{content:"";position:absolute;top:-9px;left:-6px;width:10px;height:10px;border:2px solid #cfd5e4;border-bottom-color:transparent;border-radius:50%}
+.vit-badge{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;height:232px;padding:14px 10px 16px;border-radius:20px;overflow:hidden;text-align:center;
+background:linear-gradient(165deg,color-mix(in srgb,var(--lv) 30%,#141a33) 0%,#0e1226 60%);
+border:1px solid color-mix(in srgb,var(--lv) 45%,transparent);box-shadow:0 20px 40px -18px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.12)}
+.vit-item.sel .vit-badge{animation:swing 3.2s ease-in-out infinite;transform-origin:50% -24px;box-shadow:0 30px 70px -20px color-mix(in srgb,var(--lv) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.18)}
+@keyframes swing{0%,100%{transform:rotate(1.6deg)}50%{transform:rotate(-1.6deg)}}
+.vb-selo{width:96px;height:96px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5));pointer-events:none}
+.vit-badge small{font:700 10px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--lv)}
+.vit-badge b{font:700 21px/1 var(--display);color:#fff}
+.vit-badge em{font-style:normal;font-size:11.5px;line-height:1.3;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vb-sim{position:absolute;top:10px;right:-28px;transform:rotate(38deg);background:var(--ok);color:#04291c;font:700 9.5px var(--body);letter-spacing:.06em;text-transform:uppercase;padding:3px 30px}
+.vb-shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.2) 48%,transparent 62%);background-size:260% 100%;background-position:140% 0;transition:background-position .9s var(--ease);pointer-events:none}
+.vit-item:hover .vb-shine,.vit-item.sel .vb-shine{background-position:-40% 0}
+.vit-panel{min-height:190px}
+.vp-in{padding:20px;border-radius:20px;background:rgba(0,0,0,.28);border:1px solid var(--line);animation:fadeUp .5s var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}}
+.vp-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.vp-selo{width:64px;height:64px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.45))}
+.vp-code{font:700 32px/1 var(--display)}
+.vp-in h3{font-size:20px;margin-bottom:6px}
+.vp-in p{color:var(--ink2);font-size:14.5px;margin-bottom:14px}
+.section-wide .rv-marquee{margin:0 calc(50% - 50vw)}
+.rv-marquee{display:grid;gap:16px}
+.rv-row{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.rv-track{display:flex;gap:16px;width:max-content;padding:6px 0;animation:marq 75s linear infinite}
+.rv-row.rev .rv-track{animation-direction:reverse;animation-duration:90s}
+.rv-row:hover .rv-track{animation-play-state:paused}
+.rv-track .review{flex:none;width:360px}
+.review.num{justify-content:center;align-items:flex-start;gap:6px;background:linear-gradient(135deg,rgba(79,140,255,.16),rgba(255,154,60,.12));border-color:rgba(255,255,255,.14)}
+.review.num b{font:700 46px/1 var(--display);background:linear-gradient(135deg,#fff,#ffd27a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.review.num span{font-size:16px;color:var(--ink)}
+.review.num small{color:var(--ink3);font-size:13px}
+.rv-note{text-align:center;font-size:12.5px;color:var(--ink3);margin-top:6px;padding:0 20px}
+.flow{position:relative;align-self:center;height:2px;min-width:38px;margin-top:22px;border-radius:2px;
+background:linear-gradient(90deg,rgba(79,140,255,.35),rgba(255,154,60,.35))}
+.flow::after{content:"";position:absolute;right:-2px;top:50%;width:7px;height:7px;border-top:2px solid rgba(255,190,120,.7);border-right:2px solid rgba(255,190,120,.7);transform:translateY(-50%) rotate(45deg)}
+.flow i{position:absolute;top:50%;left:0;width:22px;height:4px;margin-top:-2px;border-radius:4px;opacity:0;
+background:linear-gradient(90deg,transparent,#9dbcff,#fff);box-shadow:0 0 10px #7c9dff,0 0 20px rgba(124,92,255,.8);animation:flowX 2.1s linear infinite}
+.flow i:nth-child(2){animation-delay:.7s}
+.flow i:nth-child(3){animation-delay:1.4s}
+@keyframes flowX{0%{left:-15%;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes flowY{0%{top:-25%;opacity:0}15%{opacity:1}85%{opacity:1}100%{top:100%;opacity:0}}
+.route:hover .flow i,.path:hover .flow i{animation-duration:.9s;background:linear-gradient(90deg,transparent,#ffd27a,#fff);box-shadow:0 0 12px #ffb36b,0 0 24px rgba(255,154,60,.8)}
+.route:hover .flow,.path:hover .flow{background:linear-gradient(90deg,rgba(79,140,255,.6),rgba(255,154,60,.7))}
+.route{transition:border-color .3s,box-shadow .3s}
+.route:hover{border-color:rgba(255,154,60,.35);box-shadow:0 20px 50px -30px rgba(255,154,60,.6)}
+.pchip b{white-space:nowrap}
+.rstep .pchip{flex-direction:column;align-items:flex-start;gap:2px;line-height:1.25}
+.flow-sm{display:inline-block;margin:0 4px;min-width:30px;width:30px;vertical-align:middle}
+.graph{position:relative}
+.graph > .gsvg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
+.graph > .gcol{position:relative;z-index:1;gap:10px}
+.route-steps.graph,.path.graph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:58px;align-items:start}
+.graph .pchip{display:flex;width:100%;background:rgba(10,13,28,.92)}
+.graph .pcol .pchip{flex-direction:column;align-items:flex-start;gap:2px;line-height:1.25}
+.gline{fill:none;stroke:rgba(64,160,220,.78);stroke-width:1.6;stroke-linejoin:round;transition:stroke .3s}
+.garrow{fill:rgba(84,175,230,.95);transition:fill .3s}
+.gpulse{fill:none;stroke:#eaf6ff;stroke-width:3;stroke-linecap:round}
+.gtip{fill:#c4e9ff;opacity:0}
+.route:hover .gline,.block:hover .gline{stroke:rgba(110,190,245,.95)}
+.route:hover .garrow,.block:hover .garrow{fill:#9fd6ff}
+.selo-sm{width:42px;height:42px;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.ccard-top{justify-content:flex-start;gap:10px}
+.ccard-top .lvl{margin-left:auto}
+.ccard:hover .selo-sm{transform:rotate(-6deg) scale(1.08);transition:transform .35s var(--ease)}
+.selo-md{width:92px;height:92px;filter:drop-shadow(0 12px 26px rgba(79,140,255,.35))}
+.selo-rec{width:84px;height:84px;flex:none;filter:drop-shadow(0 10px 20px rgba(0,0,0,.45))}
+.kv td .selo-sm{width:34px;height:34px;vertical-align:middle;margin-right:8px}
+.cert-id{display:flex;align-items:center;gap:clamp(14px,3vw,28px)}
+.selo-hero{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}
+.selo-hero img{width:clamp(92px,13vw,150px);height:auto;filter:drop-shadow(0 18px 40px color-mix(in srgb,var(--acc,#4f8cff) 50%,transparent));animation:floaty 6s ease-in-out infinite}
+.selo-hero figcaption{font:600 10.5px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@media (max-width:960px){
+.guide-feature{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+.avatar{width:112px;height:112px}
+.ribbons{height:150px}
+.rb-item,.rb-out{font-size:21px}
+.rb-item i{width:9px;height:9px}
+.ribbon-track{gap:40px;padding:16px 0}
+.vit-item{width:132px;margin-right:-58px}
+.vit-badge{height:214px}
+.vb-selo{width:82px;height:82px}
+.vit-rack{min-height:268px;padding-left:12px}
+.rv-track .review{width:290px}
+.route-steps .flow,.path .flow{width:2px;height:30px;min-width:0;margin:4px 0 4px 22px;background:linear-gradient(180deg,rgba(79,140,255,.4),rgba(255,154,60,.4))}
+.route-steps .flow::after,.path .flow::after{right:auto;left:50%;top:auto;bottom:-2px;transform:translateX(-50%) rotate(135deg)}
+.route-steps .flow i,.path .flow i{left:50%;top:0;width:4px;height:18px;margin:0 0 0 -2px;background:linear-gradient(180deg,transparent,#9dbcff,#fff);animation-name:flowY}
+.cert-id{flex-direction:row}
+.route-steps.graph,.path.graph{grid-template-columns:minmax(0,1fr);row-gap:18px;padding-left:30px}
+}
+@media (prefers-reduced-motion:reduce){
+#agentes,.ghost-cursor{display:none}
+.kinetic .kw{opacity:1;transform:none;filter:none}
+}
+.coupon-note{display:block;font-size:12.5px;color:#fcd34d;line-height:1.4}
+.ccard-top{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:12px;row-gap:5px;align-items:center}
+.ccard-top .selo-sm{grid-row:1 / span 2}
+.ccode{white-space:nowrap;align-self:end}
+.ccard-top .lvl{margin-left:0;justify-self:start;align-self:start;white-space:nowrap}
+.offer > *,.lead-box > *{min-width:0}
+.coupon > span:first-child{min-width:0;overflow-wrap:anywhere;text-align:left}
+.lead-form select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis}
+@media (max-width:640px){
+.btn-lg{max-width:100%}
+.btn-guide{white-space:normal;height:auto;min-height:var(--h);padding-block:12px;line-height:1.25;text-align:center}
+}
+.vol > span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vol:not(:has(.vol-seta)){justify-content:center}
+.vol-seta{flex:none;font-style:normal;opacity:.85}
+.avatar .story-tag{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);z-index:3;
+padding:4px 11px;border:0;border-radius:8px;color:#fff;-webkit-text-fill-color:#fff;
+background:linear-gradient(90deg,#d62976,#fa7e1e);-webkit-background-clip:border-box;background-clip:border-box;
+box-shadow:0 6px 16px -6px rgba(214,41,118,.8)}
+.dock{bottom:calc(14px + env(safe-area-inset-bottom))}
+.dock.dock-vv{bottom:auto;top:var(--dock-top)}
+.result .rec > div{min-width:0}
+@media (max-width:640px){
+.result .rec{flex-wrap:wrap;align-items:center;gap:12px 14px;padding:18px}
+.result .rec .selo-rec{width:64px;height:64px}
+.result .rec .code{font-size:clamp(30px,9vw,40px)}
+.result .rec > div{flex:1 1 100%}
+}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.faq{display:grid;gap:10px;margin-top:14px}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.22);transition:border-color .25s}
+.faq-item[open]{border-color:rgba(79,140,255,.45)}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;font-weight:600;color:var(--ink)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:var(--glass2);font-weight:700;transition:transform .25s}
+.faq-item[open] summary::after{transform:rotate(45deg)}
+.faq-item p{padding:0 16px 16px;margin:0;color:var(--ink2);line-height:1.6}
+.faq-item a{color:#9dbcff;text-decoration:underline;text-underline-offset:3px}
+.tbl.plano th small{display:block;margin-top:4px;font:500 12.5px/1.35 var(--body);color:var(--ink3);text-transform:none;letter-spacing:0}
+.tbl.plano td{vertical-align:top;line-height:1.55;color:var(--ink2)}
+.tbl.plano tbody th{vertical-align:top;white-space:nowrap}
+.confs{display:grid;gap:10px;margin-top:12px}
+.conf{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.22)}
+.conf b{display:block;color:var(--ink);margin-bottom:4px}
+.conf p{margin:0;color:var(--ink2);line-height:1.6}
+.dica-prova{margin-top:14px;padding:14px 16px;border-radius:14px;border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.08);color:var(--ink2);line-height:1.6}
+.dica-prova b{color:#fde68a}
+#plano a,#confunde a,#vale a,#compara a{color:#9dbcff;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){
+.tbl.plano thead{display:none}
+.tbl.plano tr{display:grid;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tbl.plano th,.tbl.plano td{display:block;padding:0;border:0;white-space:normal}
+.tbl.plano td:nth-child(3)::before{content:"Como praticar: ";font-weight:600;color:var(--ink)}
+}
+.meta-projeto{display:inline-flex;align-items:center;gap:10px;margin-top:-4px;padding:9px 16px;border-radius:999px;
+border:1px solid rgba(251,191,36,.38);background:rgba(251,191,36,.08);color:var(--ink2);font-size:14.5px;line-height:1.35;text-align:left;
+transition:.25s var(--ease)}
+.meta-projeto b{color:#fde68a;font-weight:700}
+.meta-projeto:hover{background:rgba(251,191,36,.16);border-color:#fbbf24}
+.mp-ico{font-size:17px;flex:none}
+#sobre p a{color:#9dbcff;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:640px){ .meta-projeto{font-size:13.5px;padding:9px 14px;border-radius:14px} }
+.aviso-cookies{position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:520px;margin:0 auto;padding:18px 20px;border-radius:18px;background:#0d1020;border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 60px rgba(0,0,0,.6);color:#eef1ff}
+.aviso-cookies p{margin:0 0 14px;font-size:.92rem;line-height:1.5;color:#c4c9e2}
+.aviso-cookies b{color:#fff}
+.aviso-cookies>div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.aviso-cookies .btn{justify-content:center;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff}
+.link-cookies{margin-top:10px;padding:8px;background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.hero .reveal,.cert-hero .reveal{opacity:1}
+.offers-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:28px;overscroll-behavior-x:contain}
+.offers-track::-webkit-scrollbar{display:none}
+.offers-track .offer{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.offers-dots{display:flex;justify-content:center;gap:2px;margin-top:14px}
+.offers-dots button{display:grid;place-items:center;min-width:32px;height:32px;padding:0 4px;background:none;border:0;cursor:pointer}
+.offers-dots i{display:block;width:10px;height:10px;border-radius:999px;background:rgba(255,255,255,.28);transition:width .3s,background .3s}
+.offers-dots button:hover i{background:rgba(255,255,255,.55)}
+.offers-dots .on i{width:28px;background:linear-gradient(90deg,#4f8cff,#7c5cff)}
+.aviso-cookies p a,.consent a,.cm-novo small a,small.muted a{color:#9dbcff;text-decoration:underline;text-underline-offset:3px}
+.ig{margin:18px 0 4px}
+.ig-row{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:16px;
+background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);max-width:520px}
+.ig-b{position:relative;display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 10px;border:0;border-radius:12px;background:none;
+color:var(--ink);font:600 15px var(--body);cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background .2s,transform .15s}
+.ig-b svg{width:26px;height:26px;flex:none;transition:transform .2s var(--ease),fill .2s,color .2s}
+.ig-b:hover{background:rgba(255,255,255,.07)}
+.ig-b:hover svg{transform:scale(1.08)}
+.ig-b:active svg{transform:scale(.88)}
+.ig-n:empty,.ig-b[hidden],[data-comentarios][hidden]{display:none}
+.ig-sp{flex:1}
+.ig-like.on svg{color:#ff3040}
+.ig-like.on svg{fill:#ff3040}
+.ig-save.on svg{fill:#fbbf24;color:#fbbf24}
+.ig-b.pop svg{animation:igPop .45s var(--ease)}
+@keyframes igPop{0%{transform:scale(1)}30%{transform:scale(1.35)}55%{transform:scale(.9)}100%{transform:scale(1)}}
+.ig-b[data-dica]::after{content:attr(data-dica);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,4px);white-space:nowrap;
+padding:5px 9px;border-radius:8px;background:#fff;color:#0b0d18;font:600 12px var(--body);opacity:0;pointer-events:none;transition:.18s}
+@media (hover:hover){.ig-b[data-dica]:hover::after{opacity:1;transform:translate(-50%,0)}}
+.selo-hero.dbl-like{position:relative;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.big-heart{position:absolute;left:50%;top:44%;width:96px;height:96px;margin:-48px 0 0 -48px;color:#fff;opacity:0;pointer-events:none;
+filter:drop-shadow(0 6px 18px rgba(0,0,0,.5))}
+.big-heart svg{width:100%;height:100%;fill:#fff;stroke:none}
+.big-heart.go{animation:bigHeart .9s var(--ease) forwards}
+@keyframes bigHeart{0%{opacity:0;transform:scale(.2)}18%{opacity:1;transform:scale(1.15)}32%{transform:scale(.95)}45%{transform:scale(1)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.1) translateY(-18px)}}
+.sh-lock,.sh-lock body{overflow:hidden}
+.sh{position:fixed;inset:0;z-index:320;display:flex;align-items:center;justify-content:center;padding:20px;
+background:rgba(4,5,12,0);backdrop-filter:blur(0);transition:background .25s,backdrop-filter .25s}
+.sh.open{background:rgba(4,5,12,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.sh-card{width:min(440px,100%);padding:18px 18px 20px;border-radius:24px;background:#12152a;border:1px solid var(--line);
+box-shadow:0 30px 90px -20px rgba(0,0,0,.85);transform:translateY(24px) scale(.97);opacity:0;transition:transform .28s var(--ease),opacity .2s}
+.sh.open .sh-card{transform:none;opacity:1}
+.sh-grab{display:none}
+.sh-head{display:flex;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.sh-head img{width:44px;height:44px;flex:none}
+.sh-head div{display:grid;min-width:0;flex:1}
+.sh-head b{font:700 16px var(--display)}
+.sh-head span{font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-x{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:rgba(255,255,255,.07);color:var(--ink);cursor:pointer;flex:none}
+.sh-x svg{width:18px;height:18px}
+.sh-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px}
+.sh-op{display:grid;justify-items:center;gap:7px;padding:6px 2px;border:0;border-radius:14px;background:none;color:var(--ink2);font:500 12.5px var(--body);cursor:pointer}
+.sh-op:hover{background:rgba(255,255,255,.05);color:var(--ink)}
+.sh-ic{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--c);color:#fff;transition:transform .2s var(--ease)}
+.sh-op:hover .sh-ic{transform:translateY(-3px)}
+.glyph{display:grid;place-items:center}
+.glyph svg{width:26px;height:26px}
+.glyph.txt{font:800 22px/1 var(--body)}
+.sh-link{display:flex;align-items:center;gap:8px;margin-top:16px;padding:6px 6px 6px 12px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid var(--line)}
+.sh-lic svg{width:18px;height:18px;color:var(--ink3);display:block}
+.sh-link input{flex:1;min-width:0;border:0;background:none;color:var(--ink2);font:400 13.5px var(--body);outline:none}
+@media (max-width:640px){
+.sh{align-items:flex-end;padding:0}
+.sh-card{width:100%;border-radius:24px 24px 0 0;padding-bottom:calc(20px + env(safe-area-inset-bottom));transform:translateY(100%)}
+.sh-grab{display:block;width:40px;height:4px;margin:-6px auto 12px;border-radius:4px;background:rgba(255,255,255,.25)}
+}
+#comentarios h2 .cm-total{font:500 .7em var(--body)}
+.cm-list{list-style:none;margin:20px 0;padding:0;display:grid;gap:18px}
+.cm{display:flex;gap:12px;align-items:flex-start}
+.cm.pend{opacity:.75}
+.cm-av{display:grid;place-items:center;width:38px;height:38px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 20%;
+background:linear-gradient(135deg,hsl(var(--h,220) 70% 55%),hsl(calc(var(--h,220) + 50) 70% 45%));color:#fff;font:700 16px var(--display)}
+.cm-c{min-width:0;flex:1}
+.cm-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0}
+.cm-h b{font-size:14.5px}
+.cm-h time{font-size:12.5px;color:var(--ink3)}
+.cm-t{margin:3px 0 0;white-space:pre-line;overflow-wrap:anywhere;color:var(--ink)}
+.cm-pend{display:inline-block;margin-top:6px;font-size:12.5px;color:#fbbf24}
+.cm-rep{display:flex;gap:10px;margin-top:12px;padding:12px;border-radius:14px;background:rgba(79,140,255,.08);border:1px solid rgba(79,140,255,.22)}
+.cm-rep .cm-av{width:32px;height:32px}
+.cm-inst{padding:1px 8px;border-radius:999px;background:linear-gradient(90deg,var(--ms),var(--ms2));color:#fff;font:700 11px var(--body);letter-spacing:.04em;text-transform:uppercase}
+.cm-vazio{padding:16px;border-radius:14px;border:1px dashed var(--line);color:var(--ink2);text-align:center}
+.cm-form{display:flex;gap:12px;align-items:flex-start;padding-top:18px;border-top:1px solid var(--line)}
+.cm-fields{flex:1;min-width:0;display:grid;gap:10px}
+.cm-fields input,.cm-fields textarea{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:13px;border:1px solid var(--line);background:rgba(0,0,0,.3);
+color:var(--ink);font:400 15px/1.5 var(--body);resize:vertical}
+.cm-fields input:focus,.cm-fields textarea:focus{outline:none;border-color:var(--ms);box-shadow:0 0 0 4px rgba(79,140,255,.2)}
+.cm-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
+.cm-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cm-foot small{flex:1;min-width:200px}
+.cm-cont{font-size:12.5px;color:var(--ink3)}
+@media (max-width:640px){.cm-form>.cm-av{display:none}.cm-foot .btn{width:100%}}
+.ig-mini{display:inline-flex;align-items:center;gap:10px;margin-left:auto;font:600 12.5px var(--body);color:var(--ink2)}
+.ig-mini span{display:inline-flex;align-items:center;gap:4px}
+.ig-mini svg{width:15px;height:15px}
+.ig-mini span:first-child svg{color:#ff5a6a}
+.ig-mini .mt svg{fill:#fbbf24;color:#fbbf24}
+@media (prefers-reduced-motion:reduce){.ig-b.pop svg,.big-heart.go{animation:none}.sh,.sh-card{transition:none}}
+.ig-card{margin:2px 0 0}
+.ig-card .ig-row{max-width:none;padding:2px 4px;gap:0;border-radius:12px;background:rgba(255,255,255,.03)}
+.ig-card .ig-b{height:38px;padding:0 8px;gap:5px;font-size:13.5px}
+.ig-card .ig-b svg{width:22px;height:22px}
+.card .ig-card{position:relative;z-index:2}
+.ccard-box{position:relative;display:flex;flex-direction:column;transition:transform .25s var(--ease)}
+.ccard-box[hidden]{display:none}
+.ccard-box > .ccard{flex:1;padding-bottom:62px}
+.ccard-box > .ccard:hover{transform:none}
+.ccard-box:hover{transform:translateY(-4px)}
+.ccard-box > .ig-card{position:absolute;left:10px;right:10px;bottom:10px;margin:0;z-index:2}
+.ccard-box .ig-card .ig-b{height:34px;padding:0 6px}
+.ccard-box .ig-card .ig-b svg{width:20px;height:20px}
+.toast.tem-acao{pointer-events:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:center;border-color:rgba(251,191,36,.45)}
+.toast-acao{padding:7px 12px;border-radius:10px;background:#fbbf24;color:#1a1300;font-weight:700;font-size:13.5px;white-space:nowrap}
+.toast-acao:hover{background:#fcd34d}
+.topbar-acoes{display:flex;align-items:center;gap:8px}
+.meta-atalho{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 12px;border-radius:999px;
+border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.1);color:#fde68a;font-size:13.5px;font-weight:600;white-space:nowrap;transition:.25s var(--ease)}
+.meta-atalho[hidden]{display:none}
+.meta-atalho svg{width:17px;height:17px;fill:#fbbf24;color:#fbbf24}
+.meta-atalho b{min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#fbbf24;color:#1a1300;font-size:12px;display:grid;place-items:center}
+.meta-atalho:hover{background:rgba(251,191,36,.2);border-color:#fbbf24}
+@media (max-width:640px){ .meta-atalho{padding:0 10px} .meta-atalho .ma-txt{display:none} }
+@media (hover:none),(max-width:700px){.ig-b[data-dica]::after{display:none}}
+@media (max-width:640px){
+.hero .reveal,.cert-hero .reveal{transform:none;transition:none}
+.kinetic .kw{transform:none;transition:none}
+html:not(.vivo) .has-stories,html:not(.vivo) .has-stories::before{animation:none!important}
+html:not(.vivo) .topbar *,html:not(.vivo) .topbar *::before,html:not(.vivo) .topbar *::after,
+html:not(.vivo) .hero *,html:not(.vivo) .hero *::before,html:not(.vivo) .hero *::after,
+html:not(.vivo) .avatar::before,html:not(.vivo) .cert-hero *,html:not(.vivo) .cert-hero *::before,html:not(.vivo) .cert-hero *::after{animation-play-state:paused!important}
+}
+.sq-wrap{max-width:820px;margin:0 auto;padding:0 20px}
+.sq-placar{position:sticky;top:70px;z-index:20;margin:0 0 22px;padding:12px 18px;border-radius:16px;background:rgba(13,16,32,.94);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.sq-placar p{display:flex;justify-content:space-between;gap:12px;margin:0 0 8px;font-size:14px;color:var(--ink2)}
+.sq-placar b{color:var(--ink)}
+.sq-trilho{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.sq-trilho i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#4f8cff,#7c5cff);transition:width .3s}
+.sq{margin:0 0 20px;padding:clamp(18px,3vw,28px);border-radius:22px;background:rgba(255,255,255,.035);border:1px solid var(--line);scroll-margin-top:150px}
+.sq small{color:var(--ink3);font-size:13px}
+.sq h2{margin:6px 0 16px;font-size:clamp(18px,2.4vw,22px);line-height:1.35}
+.sq-ops{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.sq-op{display:flex;gap:12px;align-items:center;width:100%;padding:13px 14px;text-align:left;font:inherit;color:var(--ink);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);border-radius:14px;cursor:pointer}
+.sq-op:hover{border-color:#4f8cff}
+.sq-op i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;font:700 15px var(--display);background:rgba(255,255,255,.09)}
+.sq-op[aria-disabled=true]{cursor:default}
+.sq-op.ok{border-color:#34d399;background:rgba(52,211,153,.13)}
+.sq-op.ok i{background:#34d399;color:#07080f}
+.sq-op.erro{border-color:#ff5f6d;background:rgba(255,95,109,.12)}
+.sq-op.erro i{background:#ff5f6d;color:#07080f}
+.sq-aviso{min-height:1.4em;margin:12px 0 6px;font-weight:600}
+.sq details{margin-top:4px;color:var(--ink2)}
+.sq summary{cursor:pointer;color:var(--ms)}
+.sq details ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
+.sq-res{margin:0 0 28px;padding:clamp(22px,4vw,36px);border-radius:24px;border:1px solid rgba(79,140,255,.5);background:rgba(79,140,255,.08);outline:none}
+.um-por-vez .sq:not(.atual){display:none}
+.um-por-vez .sq details{display:none}
+.um-por-vez .sq.respondida details{display:block}
+.sq h2:focus{outline:none}
+.sq-prox{margin:4px 0 14px}
+.sq-prox[hidden],.sq-placar[hidden]{display:none}
+.sq-chamada{margin:0 0 16px}
+.sq h2{margin-bottom:8px}
+.sq-como{margin:0 0 16px;color:var(--ink2);font-size:15px}
+.sq-como b{display:inline-block;margin-right:6px;padding:2px 10px;border-radius:99px;font-size:13px;color:var(--ink);background:rgba(79,140,255,.2);border:1px solid rgba(79,140,255,.45)}
+.sq-op[aria-pressed=true]:not(.ok):not(.erro){border-color:#4f8cff;background:rgba(79,140,255,.18)}
+.sq-op[aria-pressed=true]:not(.ok):not(.erro) i{background:#4f8cff;color:#07080f}
+.sq-conf{margin:16px 0 0}
+.sq-conf[hidden],.sq-peca[hidden]{display:none}
+.sq-conf:disabled{opacity:.45;cursor:not-allowed}
+.sq-partes{display:grid;gap:10px}
+.sq-parte{display:flex;gap:14px;align-items:center;justify-content:space-between;margin:0;padding:12px 14px;min-width:0;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.04)}
+.sq-parte>span{flex:1}
+fieldset.sq-parte legend{float:left;flex:1;padding:0}
+.sq-sn{display:flex;gap:8px;flex:none}
+.sq-sn label{position:relative;cursor:pointer}
+.sq-sn input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sq-sn span{display:block;min-width:58px;padding:10px 12px;text-align:center;font-weight:600;border-radius:10px;border:1px solid rgba(255,255,255,.2)}
+.sq-sn input:checked+span{background:#4f8cff;border-color:#4f8cff;color:#07080f}
+.sq-sn input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
+.sq-sel{flex:none;width:280px;max-width:100%;padding:11px 12px;font:inherit;font-size:16px;color:var(--ink);background:#141830;border:1px solid rgba(255,255,255,.28);border-radius:10px}
+.sq-sel:disabled{opacity:1}
+.sq-sel option{background:#141830;color:#fff}
+.sq-frase{display:block;font-size:17px;line-height:2.4}
+.sq-frase .sq-sel{display:inline-block;width:auto;margin:0 4px;line-height:1.3}
+.sq-pecas{display:flex;flex-wrap:wrap;gap:10px;min-height:70px;margin:0 0 14px;padding:12px;border:1px dashed rgba(255,255,255,.25);border-radius:14px}
+.sq-peca,.sq-vaga.cheia,.sq-fantasma{padding:10px 14px;font:600 15px/1.3 var(--body,inherit);color:var(--ink);background:rgba(79,140,255,.22);border:1px solid #4f8cff;border-radius:10px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.sq-peca[aria-pressed=true]{background:#4f8cff;color:#07080f}
+.sq-vaga{flex:none;width:280px;max-width:100%;min-height:46px;padding:10px 14px;font:inherit;font-size:15px;color:var(--ink3);background:transparent;border:1px dashed rgba(255,255,255,.4);border-radius:10px;cursor:pointer}
+.sq-vaga.sobre{border-color:#fff;background:rgba(79,140,255,.3)}
+.saindo{opacity:.35}
+.sq-peca[aria-disabled=true],.sq-vaga[aria-disabled=true]{cursor:default;touch-action:auto}
+.sq-fantasma{position:fixed;left:0;top:0;z-index:999;max-width:280px;pointer-events:none;background:#23407e;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.sq-parte.ok{border-color:#34d399;background:rgba(52,211,153,.13)}
+.sq-parte.erro{border-color:#ff5f6d;background:rgba(255,95,109,.12)}
+.sq-parte.ok::after{content:"✓";color:#34d399;font-weight:700}
+.sq-parte.erro::after{content:"✗";color:#ff5f6d;font-weight:700}
+.sq-res h3{margin:18px 0 0;font-size:17px}
+@media(max-width:640px){
+.sq-parte:not(.sq-frase){flex-direction:column;align-items:stretch;gap:10px}
+.sq-sel,.sq-vaga{width:100%}
+.sq-frase{line-height:1.5}
+.sq-frase .sq-sel{display:block;width:100%;margin:10px 0 0}
+.sq-parte{position:relative}
+.sq-parte.ok,.sq-parte.erro{padding-right:40px}
+.sq-parte.ok::after,.sq-parte.erro::after{position:absolute;top:12px;right:14px}
+fieldset.sq-parte legend{float:none;width:100%;display:contents}
+.sq-sn label{flex:1}
+}
+.sq-udemy{margin:18px 0;padding:18px;border-radius:16px;border:1px solid rgba(124,92,255,.6);background:rgba(124,92,255,.14)}
+.sq-udemy h3{margin:0 0 6px}
+.sq-udemy p{margin:0 0 14px}
+.sq-nota{display:flex;gap:16px;align-items:center;margin:14px 0 6px}
+.sq-nota b{flex:none;font:700 clamp(40px,8vw,56px)/1 var(--display)}
+.sq-areas{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:18px}
+.sq-areas p{display:flex;justify-content:space-between;gap:14px;margin:0 0 6px}
+.sq-areas small{color:var(--ink3);font-size:13px}
+.sq-barra{height:18px;margin-bottom:4px;border-radius:4px;overflow:hidden;background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(255,255,255,.35) calc(50% - 1px),rgba(255,255,255,.35) calc(50% + 1px),transparent calc(50% + 1px)),rgba(255,255,255,.12)}
+.sq-barra i{display:block;height:100%;background:#4f8cff}
+.sq-escala{display:flex;justify-content:space-between;margin:10px 0 0;color:var(--ink3);font-size:13px}</style>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://raphaelbarreto.com.br/#raphael", "name": "Raphael Barreto", "url": "https://raphaelbarreto.com.br/sobre/", "image": "https://raphaelbarreto.com.br/assets/raphael.webp", "jobTitle": "Microsoft Certified Educator", "description": "Profissional de TI há 21 anos, instrutor no SENAI-RJ (FIRJAN), Microsoft Certified Educator e AWS Academy Educator.", "sameAs": ["https://www.udemy.com/user/raphael-barreto-de-oliveira-2/", "https://www.instagram.com/raphaelbarretopro/", "https://www.linkedin.com/in/raphaelbarretopro/", "https://www.youtube.com/@Raphaelbarretopro"]}, {"@type": "WebSite", "@id": "https://raphaelbarreto.com.br/#site", "name": "Raphael Barreto · Simulados Microsoft", "url": "https://raphaelbarreto.com.br/", "inLanguage": "pt-BR", "publisher": {"@id": "https://raphaelbarreto.com.br/#raphael"}}, {"@type": ["WebPage", "LearningResource"], "@id": "https://raphaelbarreto.com.br/simulado-dp-900/#simulado", "url": "https://raphaelbarreto.com.br/simulado-dp-900/", "name": "Simulado DP-900 grátis em português: 20 questões", "description": "Faça o simulado DP-900 grátis e online: 20 questões em português, em 6 formatos: única, múltipla, sim ou não, listas e arrastar. Resposta explicada e sem cadastro.", "inLanguage": "pt-BR", "learningResourceType": "Simulado", "isAccessibleForFree": true, "author": {"@id": "https://raphaelbarreto.com.br/#raphael"}, "isPartOf": {"@id": "https://raphaelbarreto.com.br/#site"}, "dateModified": "2026-12-03"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://raphaelbarreto.com.br/"}, {"@type": "ListItem", "position": 2, "name": "Guia da DP-900", "item": "https://raphaelbarreto.com.br/certificacoes/dp-900/"}, {"@type": "ListItem", "position": 3, "name": "Simulado DP-900 grátis", "item": "https://raphaelbarreto.com.br/simulado-dp-900/"}]}]}</script>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid"></div><canvas id="agentes"></canvas><div class="spot"></div></div>
+  <div class="demo-bar" id="demoBar" hidden>Modo demonstração · os cupons exibidos são exemplos</div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Início"><span class="brand-mark">RB</span><span class="brand-name">Raphael Barreto</span></a>
+    <nav class="topnav" aria-label="Seções">
+      <a href="/">Simulados</a>
+      <a href="/certificacoes/" class="nav-hot">Certificações <span class="nav-badge">49</span></a>
+      <a href="/certificacoes/#quiz">Qual fazer?</a>
+      <a href="/artigos/">Artigos</a>
+    </nav>
+    <a class="btn btn-sm btn-glow" href="#alerta">Receber cupons</a>
+  </header>
+
+  <main id="topo" data-simulado="dp-900">
+    <section class="hero hero-guide">
+      <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a><span>/</span><a href="/certificacoes/dp-900/">DP-900</a><span>/</span><b>Simulado grátis</b></nav>
+      <h1>Simulado DP-900 <span class="grad">grátis</span></h1>
+      <p class="lead">20 questões em português sobre Fundamentos de dados do Azure. São 6 formatos de questão, como arrastar e soltar, e a explicação aparece na hora. Sem cadastro.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="#q1">Começar →</a><a class="btn btn-ghost" href="/certificacoes/dp-900/">Ler o guia da DP-900</a></div>
+    </section>
+    <div class="sq-wrap">
+      <div class="sq-placar"><p><span>Respondidas: <b><span id="sqFeitas">0</span> de 20</b></span><span>Acertos: <b id="sqCertas">0</b></span></p><div class="sq-trilho" aria-hidden="true"><i id="sqBarra"></i></div></div>
+      
+      <article class="sq" id="q1" data-tipo="arrastar" data-area="0" data-nome="Descrever conceitos fundamentais de dados" data-peso="25–30%" data-certa="1,3,0" data-assunto="Descrever conceitos fundamentais de dados">
+        <small>Questão 1 de 20 · Descrever conceitos fundamentais de dados</small>
+        <h2>Uma clínica guarda três tipos de dados. Ligue cada exemplo ao tipo.</h2>
+        <p class="sq-como"><b>Arrastar e soltar</b> Arraste cada peça para o lugar certo. Ou toque na peça e depois no lugar. Pode sobrar uma peça.</p>
+        <div class="sq-pecas" role="group" aria-label="Peças"><button type="button" class="sq-peca" data-i="0" aria-pressed="false">Não estruturado</button><button type="button" class="sq-peca" data-i="1" aria-pressed="false">Estruturado</button><button type="button" class="sq-peca" data-i="2" aria-pressed="false">Transacional</button><button type="button" class="sq-peca" data-i="3" aria-pressed="false">Semiestruturado</button></div><div class="sq-partes"><div class="sq-parte sq-alvo"><span>Tabela de pacientes com colunas fixas</span><button type="button" class="sq-vaga" data-nome="Tabela de pacientes com colunas fixas">Solte aqui</button></div><div class="sq-parte sq-alvo"><span>Arquivos JSON em que alguns registros têm campos a mais</span><button type="button" class="sq-vaga" data-nome="Arquivos JSON em que alguns registros têm campos a mais">Solte aqui</button></div><div class="sq-parte sq-alvo"><span>Imagens de raio X</span><button type="button" class="sq-vaga" data-nome="Imagens de raio X">Solte aqui</button></div></div>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><ul><li>Tabela de pacientes com colunas fixas: <b>Estruturado</b>, pois todas as linhas seguem as mesmas colunas.</li><li>Arquivos JSON em que alguns registros têm campos a mais: <b>Semiestruturado</b>, pois há uma organização, mas os campos podem variar.</li><li>Imagens de raio X: <b>Não estruturado</b>, pois uma imagem não segue linhas, colunas ou campos.</li></ul><p><a href="https://learn.microsoft.com/pt-br/training/modules/explore-core-data-concepts/" target="_blank" rel="noopener">Saiba mais na Microsoft ↗</a></p></details>
+      </article>
+      <article class="sq" id="q2" data-tipo="unica" data-area="0" data-nome="Descrever conceitos fundamentais de dados" data-peso="25–30%" data-certa="1" data-assunto="Descrever conceitos fundamentais de dados">
+        <small>Questão 2 de 20 · Descrever conceitos fundamentais de dados</small>
+        <h2>Em uma rede de farmácias, quem costuma criar os processos que trazem, limpam e transformam os dados para outras pessoas usarem?</h2>
+        <p class="sq-como"><b>Resposta única</b> Escolha uma alternativa.</p>
+        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Analista de dados</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Engenheiro de dados</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Administrador de banco de dados</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Vendedor da loja</span></button></li></ul>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: B.</b> O engenheiro de dados cria e mantém o caminho dos dados, da origem até o uso.</p><ul><li><b>A.</b> O analista explora os dados e cria visuais e relatórios.</li><li><b>B.</b> Certa: ele cria os processos de integração e limpeza.</li><li><b>C.</b> O administrador cuida de acesso, backup e funcionamento do banco.</li><li><b>D.</b> Vendas usam os dados, mas não constroem esses processos.</li></ul><p><a href="https://learn.microsoft.com/pt-br/training/modules/explore-roles-responsibilities-world-of-data/" target="_blank" rel="noopener">Saiba mais na Microsoft ↗</a></p></details>
+      </article>
+      <article class="sq" id="q3" data-tipo="simnao" data-area="0" data-nome="Descrever conceitos fundamentais de dados" data-peso="25–30%" data-certa="0,1,0" data-assunto="Descrever conceitos fundamentais de dados">
+        <small>Questão 3 de 20 · Descrever conceitos fundamentais de dados</small>
+        <h2>Avalie as frases sobre cargas transacionais (OLTP) e analíticas (OLAP).</h2>
+        <p class="sq-como"><b>Sim ou não</b> Marque Sim ou Não em cada frase.</p>
+        <div class="sq-partes"><fieldset class="sq-parte"><legend>Registrar cada venda no caixa é um exemplo de OLTP.</legend><div class="sq-sn"><label><input type="radio" name="q3p0" value="0"><span>Sim</span></label><label><input type="radio" name="q3p0" value="1"><span>Não</span></label></div></fieldset><fieldset class="sq-parte"><legend>Uma carga OLAP costuma ter muito mais gravações do que leituras.</legend><div class="sq-sn"><label><input type="radio" name="q3p1" value="0"><span>Sim</span></label><label><input type="radio" name="q3p1" value="1"><span>Não</span></label></div></fieldset><fieldset class="sq-parte"><legend>Se uma parte de uma transação atômica falha, a transação inteira é desfeita.</legend><div class="sq-sn"><label><input type="radio" name="q3p2" value="0"><span>Sim</span></label><label><input type="radio" name="q3p2" value="1"><span>Não</span></label></div></fieldset></div>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><ul><li><b>Sim:</b> Registrar cada venda no caixa é um exemplo de OLTP. São muitas operações pequenas do dia a dia.</li><li><b>Não:</b> Uma carga OLAP costuma ter muito mais gravações do que leituras. A OLAP é feita para muita leitura e pouca gravação.</li><li><b>Sim:</b> Se uma parte de uma transação atômica falha, a transação inteira é desfeita. Atomicidade quer dizer tudo ou nada.</li></ul><p><a href="https://learn.microsoft.com/pt-br/azure/architecture/data-guide/relational-data/online-transaction-processing" target="_blank" rel="noopener">Saiba mais na Microsoft ↗</a></p></details>
+      </article>
+      <article class="sq" id="q4" data-tipo="lista" data-area="0" data-nome="Descrever conceitos fundamentais de dados" data-peso="25–30%" data-certa="2" data-assunto="Descrever conceitos fundamentais de dados">
+        <small>Questão 4 de 20 · Descrever conceitos fundamentais de dados</small>
+        <h2>Um arquivo grande será usado em análises que leem só algumas colunas. Complete a frase.</h2>
+        <p class="sq-como"><b>Lista suspensa</b> Abra a lista e complete a frase.</p>
+        <div class="sq-partes"><p class="sq-parte sq-frase">O formato que organiza os dados por coluna é o <select class="sq-sel" aria-label="O formato que organiza os dados por coluna é o …."><option value="">Escolha…</option><option value="0">CSV</option><option value="1">JSON</option><option value="2">Parquet</option><option value="3">XML</option></select></p></div>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: Parquet.</b> O Parquet guarda os dados por coluna. Assim, a análise lê só as colunas de que precisa.</p><ul><li><b>CSV:</b> O CSV guarda uma linha por registro.</li><li><b>JSON:</b> O JSON guarda objetos com campos e valores.</li><li><b>Parquet:</b> Certa: ele é um formato em colunas.</li><li><b>XML:</b> O XML organiza os dados com marcações.</li></ul><p><a href="https://learn.microsoft.com/pt-br/training/modules/explore-core-data-concepts/" target="_blank" rel="noopener">Saiba mais na Microsoft ↗</a></p></details>
+      </article>
+      <article class="sq" id="q5" data-tipo="multipla" data-area="0" data-nome="Descrever conceitos fundamentais de dados" data-peso="25–30%" data-certa="0,2" data-assunto="Descrever conceitos fundamentais de dados">
+        <small>Questão 5 de 20 · Descrever conceitos fundamentais de dados</small>
+        <h2>Quais duas tarefas são típicas de um administrador de banco de dados?</h2>
+        <p class="sq-como"><b>Múltipla escolha</b> Escolha duas alternativas.</p>
+        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0" aria-pressed="false"><i>A</i><span>Fazer backup e restaurar o banco</span></button></li><li><button type="button" class="sq-op" data-i="1" aria-pressed="false"><i>B</i><span>Desenhar a logomarca do relatório</span></button></li><li><button type="button" class="sq-op" data-i="2" aria-pressed="false"><i>C</i><span>Gerenciar as permissões de acesso ao banco</span></button></li><li><button type="button" class="sq-op" data-i="3" aria-pressed="false"><i>D</i><span>Escolher o melhor visual para mostrar as vendas</span></button></li></ul>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: A e C.</b> O administrador cuida da disponibilidade, da segurança e do backup do banco.</p><ul><li><b>A.</b> Isso protege os dados contra perda.</li><li><b>B.</b> Aparência de marca não é tarefa do banco.</li><li><b>C.</b> Ele decide, conforme as regras, quem acessa o quê.</li><li><b>D.</b> Essa é uma tarefa do analista de dados.</li></ul><p><a href="https://learn.microsoft.com/pt-br/training/modules/explore-roles-responsibilities-world-of-data/" target="_blank" rel="noopener">Saiba mais na Microsoft ↗</a></p></details>
+      </article>
+      <article class="sq" id="q6" data-tipo="unica" data-area="0" data-nome="Descrever conceitos fundamentais de dados" data-peso="25–30%" data-certa="3" data-assunto="Descrever conceitos fundamentais de dados">
+        <small>Questão 6 de 20 · Descrever conceitos fundamentais de dados</small>
+        <h2>Uma loja quer guardar o carrinho de cada cliente e buscá-lo rapidamente só pelo código do cliente. Que tipo de banco combina melhor?</h2>
+        <p class="sq-como"><b>Resposta única</b> Escolha uma alternativa.</p>
+        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Banco em grafo</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Data warehouse</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Banco de séries temporais</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Banco de chave-valor</span></button></li></ul>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: D.</b> No banco de chave-valor, uma chave única leva direto ao valor guardado.</p><ul><li><b>A.</b> O grafo é feito para percorrer relações entre itens.</li><li><b>B.</b> O data warehouse é feito para análise de grandes volumes.</li><li><b>C.</b> Ele é feito para valores medidos ao longo do tempo.</li><li><b>D.</b> Certa: o código é a chave, e o carrinho é o valor.</li></ul><p><a href="https://learn.microsoft.com/pt-br/azure/architecture/guide/technology-choices/data-store-overview" target="_blank" rel="noopener">Saiba mais na Microsoft ↗</a></p></details>
+      </article>
+      <article class="sq" id="q7" data-tipo="unica" data-area="1" data-nome="Identificar considerações sobre dados relacionais no Azure" data-peso="20–25%" data-certa="0" data-assunto="Identificar considerações sobre dados relacionais no Azure">
+        <small>Questão 7 de 20 · Identificar considerações sobre dados relacionais no Azure</small>
+        <h2>Uma empresa quer levar um SQL Server para um serviço gerenciado, mudando o mínimo. O sistema usa recursos da instância, como o SQL Server Agent. Qual serviço escolher?</h2>
+        <p class="sq-como"><b>Resposta única</b> Escolha uma alternativa.</p>
+        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Instância Gerenciada de SQL do Azure</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Armazenamento de Tabelas do Azure</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Azure Cosmos DB para NoSQL</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Banco de Dados do Azure para MySQL</span></button></li></ul>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: A.</b> A Instância Gerenciada tem quase 100% de compatibilidade com o mecanismo do SQL Server.</p><ul><li><b>A.</b> Certa: é gerenciada e muito compatível.</li><li><b>B.</b> Guarda dados não relacionais por chave.</li><li><b>C.</b> É um banco não relacional.</li><li><b>D.</b> O MySQL é outro mecanismo de banco.</li></ul><p><a href="https://learn.microsoft.com/pt-br/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview" target="_blank" rel="noopener">Saiba mais na Microsoft ↗</a></p></details>
+      </article>
+      <article class="sq" id="q8" data-tipo="listas" data-area="1" data-nome="Identificar considerações sobre dados relacionais no Azure" data-peso="20–25%" data-certa="0,1,2" data-assunto="Identificar considerações sobre dados relacionais no Azure">
+        <small>Questão 8 de 20 · Identificar considerações sobre dados relacionais no Azure</small>
+        <h2>Escolha a opção que melhor atende a cada necessidade.</h2>
+        <p class="sq-como"><b>Várias listas</b> Escolha uma opção em cada lista.</p>
+        <div class="sq-partes"><div class="sq-parte"><span>Um banco SQL para um aplicativo novo, sem cuidar do sistema operacional</span><select class="sq-sel" aria-label="Um banco SQL para um aplicativo novo, sem cuidar do sistema operacional"><option value="">Escolha…</option><option value="0">Banco de Dados SQL do Azure</option><option value="1">SQL Server em uma máquina virtual do Azure</option><option value="2">Banco de Dados do Azure para PostgreSQL</option></select></div><div class="sq-parte"><span>Controle total do sistema operacional e do SQL Server</span><select class="sq-sel" aria-label="Controle total do sistema operacional e do SQL Server"><option value="">Escolha…</option><option value="0">Banco de Dados SQL do Azure</option><option value="1">SQL Server em uma máquina virtual do Azure</option><option value="2">Banco de Dados do Azure para PostgreSQL</option></select></div><div class="sq-parte"><span>Um serviço gerenciado para um sistema que já usa PostgreSQL</span><select class="sq-sel" aria-label="Um serviço gerenciado para um sistema que já usa PostgreSQL"><option value="">Escolha…</option><option value="0">Banco de Dados SQL do Azure</option><option value="1">SQL Server em uma máquina virtual do Azure</option><option value="2">Banco de Dados do Azure para PostgreSQL</option></select></div></div>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><ul><li>Um banco SQL para um aplicativo novo, sem cuidar do sistema operacional: <b>Banco de Dados SQL do Azure.</b> É um banco gerenciado, oferecido como plataforma (PaaS).</li><li>Controle total do sistema operacional e do SQL Server: <b>SQL Server em uma máquina virtual do Azure.</b> A máquina virtual dá controle do sistema, como infraestrutura (IaaS).</li><li>Um serviço gerenciado para um sistema que já usa PostgreSQL: <b>Banco de Dados do Azure para PostgreSQL.</b> O serviço gerenciado mantém o mecanismo PostgreSQL.</li></ul><p><a href="https://learn.microsoft.com/pt-br/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview" target="_blank" rel="noopener">Saiba mais na Microsoft ↗</a></p></details>
+      </article>
+      <article class="sq" id="q9" data-tipo="unica" data-area="1" data-nome="Identificar considerações sobre dados relacionais no Azure" data-peso="20–25%" data-certa="2" data-assunto="Identificar considerações sobre dados relacionais no Azure">
+        <small>Questão 9 de 20 · Identificar considerações sobre dados relacionais no Azure</small>
+        <h2>O endereço de cada cliente aparece repetido em milhares de pedidos. A equipe cria uma tabela só de clientes e liga os pedidos a ela. O que ela fez?</h2>
+        <p class="sq-como"><b>Resposta única</b> Escolha uma alternativa.</p>
+        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Um backup</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Uma criptografia</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Uma normalização</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Uma réplica geográfica</span></button></li></ul>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: C.</b> A normalização separa os dados em tabelas para reduzir repetições e erros.</p><ul><li><b>A.</b> O backup é uma cópia para recuperar dados.</li><li><b>B.</b> A criptografia protege os dados contra leitura.</li><li><b>C.</b> Certa: o endereço passa a ficar em um só lugar.</li><li><b>D.</b> A réplica geográfica copia o banco para outra região.</li></ul><p><a href="https://learn.microsoft.com/pt-br/training/modules/explore-relational-data-offerings/" target="_blank" rel="noopener">Saiba mais na Microsoft ↗</a></p></details>
+      </article>
+      <article class="sq" id="q10" data-tipo="simnao" data-area="1" data-nome="Identificar considerações sobre dados relacionais no Azure" data-peso="20–25%" data-certa="0,1,0" data-assunto="Identificar considerações sobre dados relacionais no Azure">
+        <small>Questão 10 de 20 · Identificar considerações sobre dados relacionais no Azure</small>
+        <h2>Avalie as frases sobre tabelas e objetos do banco.</h2>
+        <p class="sq-como"><b>Sim ou não</b> Marque Sim ou Não em cada frase.</p>
+        <div class="sq-partes"><fieldset class="sq-parte"><legend>A chave primária identifica cada linha da tabela.</legend><div class="sq-sn"><label><input type="radio" name="q10p0" value="0"><span>Sim</span></label><label><input type="radio" name="q10p0" value="1"><span>Não</span></label></div></fieldset><fieldset class="sq-parte"><legend>Uma exibição (view) comum guarda outra cópia de todos os dados da tabela.</legend><div class="sq-sn"><label><input type="radio" name="q10p1" value="0"><span>Sim</span></label><label><input type="radio" name="q10p1" value="1"><span>Não</span></label></div></fieldset><fieldset class="sq-parte"><legend>Uma chave estrangeira pode ligar uma tabela à chave primária de outra.</legend><div class="sq-sn"><label><input type="radio" name="q10p2" value="0"><span>Sim</span></label><label><input type="radio" name="q10p2" value="1"><span>Não</span></label></div></fieldset></div>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><ul><li><b>Sim:</b> A chave primária identifica cada linha da tabela. O valor dela não se repete.</li><li><b>Não:</b> Uma exibição (view) comum guarda outra cópia de todos os dados da tabela. Ela é uma consulta salva, que mostra os dados das tabelas.</li><li><b>Sim:</b> Uma chave estrangeira pode ligar uma tabela à chave primária de outra. Ela cria a relação entre as tabelas.</li></ul><p><a href="https://learn.microsoft.com/pt-br/sql/relational-databases/tables/primary-and-foreign-key-constraints" target="_blank" rel="noopener">Saiba mais na Microsoft ↗</a></p></details>
+      </article>
+      <article class="sq" id="q11" data-tipo="multipla" data-area="1" data-nome="Identificar considerações sobre dados relacionais no Azure" data-peso="20–25%" data-certa="1,2" data-assunto="Identificar considerações sobre dados relacionais no Azure">
+        <small>Questão 11 de 20 · Identificar considerações sobre dados relacionais no Azure</small>
+        <h2>Quais dois comandos SQL mudam os dados guardados nas linhas de uma tabela?</h2>
+        <p class="sq-como"><b>Múltipla escolha</b> Escolha duas alternativas.</p>
+        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0" aria-pressed="false"><i>A</i><span>SELECT</span></button></li><li><button type="button" class="sq-op" data-i="1" aria-pressed="false"><i>B</i><span>UPDATE</span></button></li><li><button type="button" class="sq-op" data-i="2" aria-pressed="false"><i>C</i><span>INSERT</span></button></li><li><button type="button" class="sq-op" data-i="3" aria-pressed="false"><i>D</i><span>GRANT</span></button></li></ul>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: B e C.</b> INSERT, UPDATE e DELETE são comandos que mudam as linhas.</p><ul><li><b>A.</b> Ele lê os dados.</li><li><b>B.</b> Ele altera linhas que já existem.</li><li><b>C.</b> Ele coloca linhas novas.</li><li><b>D.</b> Ele dá permissões.</li></ul><p><a href="https://learn.microsoft.com/pt-br/training/modules/explore-relational-data-offerings/" target="_blank" rel="noopener">Saiba mais na Microsoft ↗</a></p></details>
+      </article>
+      <article class="sq" id="q12" data-tipo="arrastar" data-area="2" data-nome="Descrever dados não relacionais no Azure" data-peso="15–20%" data-certa="2,3,0" data-assunto="Descrever dados não relacionais no Azure">
+        <small>Questão 12 de 20 · Descrever dados não relacionais no Azure</small>
+        <h2>Uma empresa vai usar o Azure Cosmos DB. Ligue cada necessidade à API.</h2>
+        <p class="sq-como"><b>Arrastar e soltar</b> Arraste cada peça para o lugar certo. Ou toque na peça e depois no lugar. Pode sobrar uma peça.</p>
+        <div class="sq-pecas" role="group" aria-label="Peças"><button type="button" class="sq-peca" data-i="0" aria-pressed="false">API para Cassandra</button><button type="button" class="sq-peca" data-i="1" aria-pressed="false">API para Tabela</button><button type="button" class="sq-peca" data-i="2" aria-pressed="false">API para NoSQL</button><button type="button" class="sq-peca" data-i="3" aria-pressed="false">API para Gremlin</button></div><div class="sq-partes"><div class="sq-parte sq-alvo"><span>Guardar documentos JSON e consultá-los com uma linguagem parecida com SQL</span><button type="button" class="sq-vaga" data-nome="Guardar documentos JSON e consultá-los com uma linguagem parecida com SQL">Solte aqui</button></div><div class="sq-parte sq-alvo"><span>Percorrer quem conhece quem em uma rede social</span><button type="button" class="sq-vaga" data-nome="Percorrer quem conhece quem em uma rede social">Solte aqui</button></div><div class="sq-parte sq-alvo"><span>Usar um aplicativo feito para o Apache Cassandra</span><button type="button" class="sq-vaga" data-nome="Usar um aplicativo feito para o Apache Cassandra">Solte aqui</button></div></div>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><ul><li>Guardar documentos JSON e consultá-los com uma linguagem parecida com SQL: <b>API para NoSQL</b>, pois ela é a API nativa para documentos.</li><li>Percorrer quem conhece quem em uma rede social: <b>API para Gremlin</b>, pois ela trabalha com grafos e relações.</li><li>Usar um aplicativo feito para o Apache Cassandra: <b>API para Cassandra</b>, pois ela entende a linguagem e as ferramentas do Cassandra.</li></ul><p><a href="https://learn.microsoft.com/pt-br/azure/cosmos-db/" target="_blank" rel="noopener">Saiba mais na Microsoft ↗</a></p></details>
+      </article>
+      <article class="sq" id="q13" data-tipo="unica" data-area="2" data-nome="Descrever dados não relacionais no Azure" data-peso="15–20%" data-certa="1" data-assunto="Descrever dados não relacionais no Azure">
+        <small>Questão 13 de 20 · Descrever dados não relacionais no Azure</small>
+        <h2>Vários servidores precisam abrir a mesma pasta de arquivos pela rede, usando o protocolo SMB. Que serviço usar?</h2>
+        <p class="sq-como"><b>Resposta única</b> Escolha uma alternativa.</p>
+        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Armazenamento de Tabelas do Azure</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Arquivos do Azure</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Azure Cosmos DB</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Banco de Dados SQL do Azure</span></button></li></ul>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: B.</b> Arquivos do Azure oferece pastas compartilhadas por SMB e NFS.</p><ul><li><b>A.</b> Guarda entidades com propriedades, e não pastas de rede.</li><li><b>B.</b> Certa: cria compartilhamentos de arquivos na nuvem.</li><li><b>C.</b> É um banco de dados não relacional.</li><li><b>D.</b> É um banco de dados relacional.</li></ul><p><a href="https://learn.microsoft.com/pt-br/azure/storage/files/storage-files-introduction" target="_blank" rel="noopener">Saiba mais na Microsoft ↗</a></p></details>
+      </article>
+      <article class="sq" id="q14" data-tipo="unica" data-area="2" data-nome="Descrever dados não relacionais no Azure" data-peso="15–20%" data-certa="3" data-assunto="Descrever dados não relacionais no Azure">
+        <small>Questão 14 de 20 · Descrever dados não relacionais no Azure</small>
+        <h2>No Armazenamento de Tabelas do Azure, que par de propriedades identifica uma entidade dentro da tabela?</h2>
+        <p class="sq-como"><b>Resposta única</b> Escolha uma alternativa.</p>
+        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Nome do servidor e senha</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Chave estrangeira e exibição</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Linha e página</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>PartitionKey e RowKey</span></button></li></ul>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: D.</b> A chave de partição (PartitionKey) e a chave de linha (RowKey), juntas, identificam a entidade.</p><ul><li><b>A.</b> Esses dados não identificam uma entidade.</li><li><b>B.</b> Esses são conceitos de bancos relacionais.</li><li><b>C.</b> Esse par não é usado como chave.</li><li><b>D.</b> Certa: as duas juntas formam a chave única.</li></ul><p><a href="https://learn.microsoft.com/pt-br/azure/storage/tables/table-storage-overview" target="_blank" rel="noopener">Saiba mais na Microsoft ↗</a></p></details>
+      </article>
+      <article class="sq" id="q15" data-tipo="unica" data-area="2" data-nome="Descrever dados não relacionais no Azure" data-peso="15–20%" data-certa="0" data-assunto="Descrever dados não relacionais no Azure">
+        <small>Questão 15 de 20 · Descrever dados não relacionais no Azure</small>
+        <h2>Um aplicativo grava registros de atividade e só acrescenta linhas no fim do arquivo. Que tipo de blob foi feito para isso?</h2>
+        <p class="sq-como"><b>Resposta única</b> Escolha uma alternativa.</p>
+        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Blob de acréscimo (append)</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Blob de página (page)</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Arquivo compartilhado</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Tabela relacional</span></button></li></ul>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: A.</b> O blob de acréscimo é otimizado para adicionar dados no fim, como em registros de log.</p><ul><li><b>A.</b> Certa: foi feito para acrescentar dados.</li><li><b>B.</b> Foi feito para leitura e gravação em pontos variados, como discos virtuais.</li><li><b>C.</b> É de outro serviço, o Arquivos do Azure.</li><li><b>D.</b> Tabela relacional não é um tipo de blob.</li></ul><p><a href="https://learn.microsoft.com/pt-br/azure/storage/blobs/storage-blobs-introduction" target="_blank" rel="noopener">Saiba mais na Microsoft ↗</a></p></details>
+      </article>
+      <article class="sq" id="q16" data-tipo="simnao" data-area="3" data-nome="Descrever uma carga de trabalho de analytics" data-peso="25–30%" data-certa="0,0,1" data-assunto="Descrever uma carga de trabalho de analytics">
+        <small>Questão 16 de 20 · Descrever uma carga de trabalho de analytics</small>
+        <h2>Avalie as frases sobre processamento em lote e em fluxo.</h2>
+        <p class="sq-como"><b>Sim ou não</b> Marque Sim ou Não em cada frase.</p>
+        <div class="sq-partes"><fieldset class="sq-parte"><legend>Somar as vendas uma vez por dia, durante a madrugada, é processamento em lote.</legend><div class="sq-sn"><label><input type="radio" name="q16p0" value="0"><span>Sim</span></label><label><input type="radio" name="q16p0" value="1"><span>Não</span></label></div></fieldset><fieldset class="sq-parte"><legend>No processamento em fluxo, os dados são tratados à medida que chegam.</legend><div class="sq-sn"><label><input type="radio" name="q16p1" value="0"><span>Sim</span></label><label><input type="radio" name="q16p1" value="1"><span>Não</span></label></div></fieldset><fieldset class="sq-parte"><legend>Um alerta que precisa sair em segundos pede um processamento em lote mensal.</legend><div class="sq-sn"><label><input type="radio" name="q16p2" value="0"><span>Sim</span></label><label><input type="radio" name="q16p2" value="1"><span>Não</span></label></div></fieldset></div>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><ul><li><b>Sim:</b> Somar as vendas uma vez por dia, durante a madrugada, é processamento em lote. Os dados são juntados e processados depois.</li><li><b>Sim:</b> No processamento em fluxo, os dados são tratados à medida que chegam. É útil quando a resposta precisa ser rápida.</li><li><b>Não:</b> Um alerta que precisa sair em segundos pede um processamento em lote mensal. Para isso, o processamento em fluxo é o indicado.</li></ul><p><a href="https://learn.microsoft.com/pt-br/azure/architecture/data-guide/big-data/real-time-processing" target="_blank" rel="noopener">Saiba mais na Microsoft ↗</a></p></details>
+      </article>
+      <article class="sq" id="q17" data-tipo="lista" data-area="3" data-nome="Descrever uma carga de trabalho de analytics" data-peso="25–30%" data-certa="1" data-assunto="Descrever uma carga de trabalho de analytics">
+        <small>Questão 17 de 20 · Descrever uma carga de trabalho de analytics</small>
+        <h2>Sensores de uma fábrica enviam dados sem parar. A equipe usa o Microsoft Fabric. Complete a frase.</h2>
+        <p class="sq-como"><b>Lista suspensa</b> Abra a lista e complete a frase.</p>
+        <div class="sq-partes"><p class="sq-parte sq-frase">Para capturar, transformar e encaminhar esses eventos em tempo real, a equipe pode usar <select class="sq-sel" aria-label="Para capturar, transformar e encaminhar esses eventos em tempo real, a equipe pode usar …."><option value="">Escolha…</option><option value="0">um relatório paginado</option><option value="1">um eventstream</option><option value="2">um rótulo de confidencialidade</option><option value="3">uma planilha impressa</option></select></p></div>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: um eventstream.</b> O eventstream recebe eventos em tempo real, transforma os dados e os envia ao destino.</p><ul><li><b>um relatório paginado:</b> Ele mostra dados prontos para imprimir ou exportar.</li><li><b>um eventstream:</b> Certa: faz parte da Inteligência em Tempo Real do Fabric.</li><li><b>um rótulo de confidencialidade:</b> Ele classifica e protege conteúdo.</li><li><b>uma planilha impressa:</b> Ela não recebe eventos em tempo real.</li></ul><p><a href="https://learn.microsoft.com/pt-br/fabric/real-time-intelligence/overview" target="_blank" rel="noopener">Saiba mais na Microsoft ↗</a></p></details>
+      </article>
+      <article class="sq" id="q18" data-tipo="unica" data-area="3" data-nome="Descrever uma carga de trabalho de analytics" data-peso="25–30%" data-certa="2" data-assunto="Descrever uma carga de trabalho de analytics">
+        <small>Questão 18 de 20 · Descrever uma carga de trabalho de analytics</small>
+        <h2>Em um modelo estrela, a tabela Vendas guarda quantidade, valor e as chaves de produto e de data. Que tipo de tabela é ela?</h2>
+        <p class="sq-como"><b>Resposta única</b> Escolha uma alternativa.</p>
+        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0"><i>A</i><span>Tabela de dimensão</span></button></li><li><button type="button" class="sq-op" data-i="1"><i>B</i><span>Tabela temporária</span></button></li><li><button type="button" class="sq-op" data-i="2"><i>C</i><span>Tabela de fatos</span></button></li><li><button type="button" class="sq-op" data-i="3"><i>D</i><span>Tabela de permissões</span></button></li></ul>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: C.</b> A tabela de fatos guarda os acontecimentos, com números e chaves para as dimensões.</p><ul><li><b>A.</b> A dimensão descreve itens, como produto, cliente e data.</li><li><b>B.</b> Ela guarda dados por pouco tempo.</li><li><b>C.</b> Certa: cada venda é um fato.</li><li><b>D.</b> Esse não é um tipo de tabela do modelo estrela.</li></ul><p><a href="https://learn.microsoft.com/pt-br/power-bi/guidance/star-schema" target="_blank" rel="noopener">Saiba mais na Microsoft ↗</a></p></details>
+      </article>
+      <article class="sq" id="q19" data-tipo="multipla" data-area="3" data-nome="Descrever uma carga de trabalho de analytics" data-peso="25–30%" data-certa="0,2" data-assunto="Descrever uma carga de trabalho de analytics">
+        <small>Questão 19 de 20 · Descrever uma carga de trabalho de analytics</small>
+        <h2>Quais duas frases sobre relatórios e painéis (dashboards) do Power BI estão certas?</h2>
+        <p class="sq-como"><b>Múltipla escolha</b> Escolha duas alternativas.</p>
+        <ul class="sq-ops"><li><button type="button" class="sq-op" data-i="0" aria-pressed="false"><i>A</i><span>Um painel tem uma única página</span></button></li><li><button type="button" class="sq-op" data-i="1" aria-pressed="false"><i>B</i><span>Um relatório só pode ter um visual</span></button></li><li><button type="button" class="sq-op" data-i="2" aria-pressed="false"><i>C</i><span>Um relatório pode ter várias páginas</span></button></li><li><button type="button" class="sq-op" data-i="3" aria-pressed="false"><i>D</i><span>Um painel precisa ter pelo menos duas páginas</span></button></li></ul>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><p><b>Resposta: A e C.</b> O painel tem uma página só. O relatório tem uma ou mais páginas.</p><ul><li><b>A.</b> A página do painel também é chamada de tela.</li><li><b>B.</b> Um relatório pode ter vários visuais.</li><li><b>C.</b> O relatório tem uma ou mais páginas.</li><li><b>D.</b> O painel tem só uma página.</li></ul><p><a href="https://learn.microsoft.com/pt-br/power-bi/consumer/end-user-dashboards" target="_blank" rel="noopener">Saiba mais na Microsoft ↗</a></p></details>
+      </article>
+      <article class="sq" id="q20" data-tipo="listas" data-area="3" data-nome="Descrever uma carga de trabalho de analytics" data-peso="25–30%" data-certa="0,1,2" data-assunto="Descrever uma carga de trabalho de analytics">
+        <small>Questão 20 de 20 · Descrever uma carga de trabalho de analytics</small>
+        <h2>Escolha o visual do Power BI para cada pedido.</h2>
+        <p class="sq-como"><b>Várias listas</b> Escolha uma opção em cada lista.</p>
+        <div class="sq-partes"><div class="sq-parte"><span>Ver como as vendas mudaram mês a mês</span><select class="sq-sel" aria-label="Ver como as vendas mudaram mês a mês"><option value="">Escolha…</option><option value="0">Gráfico de linhas</option><option value="1">Mapa</option><option value="2">Cartão</option></select></div><div class="sq-parte"><span>Comparar as vendas pela localização das cidades</span><select class="sq-sel" aria-label="Comparar as vendas pela localização das cidades"><option value="">Escolha…</option><option value="0">Gráfico de linhas</option><option value="1">Mapa</option><option value="2">Cartão</option></select></div><div class="sq-parte"><span>Destacar um único número: o total do ano</span><select class="sq-sel" aria-label="Destacar um único número: o total do ano"><option value="">Escolha…</option><option value="0">Gráfico de linhas</option><option value="1">Mapa</option><option value="2">Cartão</option></select></div></div>
+        <p class="sq-aviso" role="status"></p>
+        <details><summary>Ver resposta e explicação</summary><ul><li>Ver como as vendas mudaram mês a mês: <b>Gráfico de linhas.</b> A linha mostra bem a mudança ao longo do tempo.</li><li>Comparar as vendas pela localização das cidades: <b>Mapa.</b> O mapa mostra os valores em cada lugar.</li><li>Destacar um único número: o total do ano: <b>Cartão.</b> O cartão mostra um valor em destaque.</li></ul><p><a href="https://learn.microsoft.com/pt-br/power-bi/visuals/power-bi-visualization-types-for-reports-and-q-and-a" target="_blank" rel="noopener">Saiba mais na Microsoft ↗</a></p></details>
+      </article>
+      <section class="sq-res" id="sqResultado" tabindex="-1" hidden></section>
+      <section class="block">
+        <h2>Os 6 formatos deste simulado</h2>
+        <ul><li><b>Resposta única:</b> Só uma alternativa está certa.</li><li><b>Múltipla escolha:</b> Há mais de uma certa, e o enunciado diz quantas marcar.</li><li><b>Sim ou não:</b> Você julga cada frase separadamente.</li><li><b>Lista suspensa:</b> Você completa a frase com uma opção da lista.</li><li><b>Várias listas:</b> Há uma lista para cada pedido.</li><li><b>Arrastar e soltar:</b> Você leva cada peça até o lugar certo.</li></ul>
+        <p>As provas da Microsoft podem trazer vários formatos, e a mistura muda de prova para prova. Nas questões com várias partes, aqui só conta acerto quando todas estão certas.</p>
+      </section>
+      <section class="block">
+        <h2>Sobre este simulado</h2>
+        <p>As 20 questões são inéditas e foram escritas para este site. Elas seguem os assuntos do guia oficial da <a href="/certificacoes/dp-900/">DP-900</a>, mas não são questões da prova da Microsoft.</p>
+        
+      </section>
+    </div>
+
+  <section class="section" id="alerta">
+    <div class="lead-box glass reveal">
+      <div class="lead-copy">
+        <span class="eyebrow">Alerta de cupom</span>
+        <h2>Receba os cupons da <span class="grad">DP-900</span>.</h2>
+        <p>Entre na lista para receber cupons e avisos de novos simulados.</p>
+        <ul class="ticks"><li>Cupom de estreia para quem está na lista</li><li>Aviso no dia do lançamento</li><li>Sem spam. Sai quando quiser.</li></ul>
+      </div>
+      <form class="lead-form" data-lead novalidate>
+        <label>Seu nome<input name="nome" autocomplete="given-name" required placeholder="Como posso te chamar?"></label>
+        <label>WhatsApp ou e-mail<input name="contato" required placeholder="(21) 99999-9999 ou voce@email.com"></label>
+        <input type="hidden" name="interesses" value="DP-900">
+        <label class="consent"><input type="checkbox" name="consent" required><span>Aceito receber cupons e novidades de Raphael Barreto. Veja a <a href="/privacidade/" target="_blank">política de privacidade</a>.</span></label>
+        <input type="text" name="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="btn btn-primary btn-block" type="submit">Quero ser avisado</button>
+        <p class="form-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+  </main>
+  <footer class="footer">
+    <div class="social" id="social"></div>
+    <p>Conteúdo independente baseado no Microsoft Learn, atualizado em dezembro de 2026. Não afiliado à Microsoft.<br>Os selos exibidos são os selos oficiais das certificações e pertencem à Microsoft Corporation.<br>Nomes de exames, datas, idiomas e preços podem mudar: confirme no Microsoft Learn antes de agendar.</p>
+    <p><a href="/certificacoes/">Certificações</a> · <a href="/artigos/">Artigos</a> · <a href="/sobre/">Sobre</a> · <a href="/privacidade/">Privacidade</a></p>
+    <p>© <span id="ano"></span> Raphael Barreto</p>
+  </footer>
+  <div class="dock" id="dock"><a class="btn btn-primary btn-block" href="/certificacoes/#quiz">🎯 Descobrir minha certificação</a></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script id="carrega">(function(l){var f=0;function vai(){if(f)return;f=1;var n=l.length;l.forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;s.onload=s.onerror=function(){--n||dispatchEvent(new Event("rb:pronto"))};document.body.appendChild(s)})}requestAnimationFrame(function(){setTimeout(vai,0)});setTimeout(vai,1500)})(["/assets/dados.js","/assets/comum.js","/assets/efeitos.js","/assets/simulado.js"])</script>
+</body>
+</html>

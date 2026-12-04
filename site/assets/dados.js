@@ -102,7 +102,7 @@ window.SIMULADOS = [
   {
     id: "dp-900", trilha: "microsoft", codigo: "DP-900",
     nome: "Azure Data Fundamentals",
-    resumo: "Dados relacionais, não relacionais e análise no Azure.",
+    resumo: "Dados relacionais, não relacionais e análise no Azure.", simuladoGratis: "/simulado-dp-900/",
     nivel: "Iniciante", status: "em-breve", cursos: []
   },
   {
